@@ -1,4 +1,4 @@
-import { CATEGORIES, type Place } from '../core/place';
+import { CATEGORIES, SEED_REQUIRED, STATUSES, type Place } from '../core/place';
 
 const ID = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
@@ -29,8 +29,25 @@ export function validatePlace(p: unknown): string[] {
   if (!Array.isArray(o.tags) || o.tags.some((t) => typeof t !== 'string' || !ID.test(t)) || new Set(o.tags).size !== o.tags.length)
     e.push('tags must be unique kebab-case strings');
   if (typeof o.dateAdded !== 'string' || !DATE.test(o.dateAdded) || Number.isNaN(Date.parse(o.dateAdded))) e.push('dateAdded must be YYYY-MM-DD');
+  const opt = (k: string, min: number, max: number) => {
+    if (o[k] !== undefined) str(k, min, max);
+  };
+  opt('hook', 10, 140);
+  opt('scale', 5, 160);
+  opt('era', 2, 80);
+  if (o.status !== undefined && !STATUSES.includes(o.status as never)) e.push(`status must be one of ${STATUSES.join(', ')}`);
+  if (o.sizeKm !== undefined && (typeof o.sizeKm !== 'number' || !(o.sizeKm > 0 && o.sizeKm <= 5000))) e.push('sizeKm must be a number between 0 and 5000');
+  if (
+    o.sources !== undefined &&
+    (!Array.isArray(o.sources) || o.sources.length > 5 || o.sources.some((u) => typeof u !== 'string' || !/^https:\/\/\S+$/.test(u)))
+  )
+    e.push('sources must be up to 5 https links');
   const extra = Object.keys(o).filter(
-    (k) => !['id', 'name', 'lat', 'lng', 'country', 'category', 'description', 'whyStrange', 'googleMapsUrl', 'zoom', 'tags', 'dateAdded'].includes(k),
+    (k) =>
+      ![
+        'id', 'name', 'lat', 'lng', 'country', 'category', 'description', 'whyStrange', 'googleMapsUrl', 'zoom', 'tags', 'dateAdded',
+        'hook', 'status', 'scale', 'sizeKm', 'era', 'sources',
+      ].includes(k),
   );
   if (extra.length) e.push(`unknown field(s): ${extra.join(', ')}`);
   return e;
@@ -41,13 +58,14 @@ export function isPlace(p: unknown): p is Place {
 }
 
 /** Checks that need the whole catalogue: unique ids and Maps links that match lat/lng/zoom. */
-export function validateCatalogue(places: unknown[]): string[] {
+export function validateCatalogue(places: unknown[], opts: { seed?: boolean } = {}): string[] {
   const errors: string[] = [];
   const ids = new Set<string>();
   places.forEach((p, i) => {
     const label = `#${i} (${(p as Place)?.id ?? '?'})`;
     for (const err of validatePlace(p)) errors.push(`${label}: ${err}`);
     const place = p as Place;
+    if (opts.seed) for (const k of SEED_REQUIRED) if (place?.[k] === undefined) errors.push(`${label}: ${k} is required in the shared catalogue`);
     if (ids.has(place?.id)) errors.push(`${label}: duplicate id`);
     ids.add(place?.id);
     const m = /@(-?[\d.]+),(-?[\d.]+),(\d+)z$/.exec(place?.googleMapsUrl ?? '');

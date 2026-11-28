@@ -37,9 +37,18 @@ const sample = (over: Partial<Place> = {}): Place => ({
 });
 
 describe('seed data (data/places.json)', () => {
-  it('has about 25 places and passes catalogue validation', () => {
-    expect(places.length).toBeGreaterThanOrEqual(25);
-    expect(validateCatalogue(places)).toEqual([]);
+  it('has 100+ places and passes catalogue validation (including the seed-only fields)', () => {
+    expect(places.length).toBeGreaterThanOrEqual(100);
+    expect(validateCatalogue(places, { seed: true })).toEqual([]);
+  });
+
+  it('gives every place a teaser, a status, a size and a source', () => {
+    for (const p of places) {
+      expect(p.hook, p.id).toMatch(/\?$/);
+      expect(['explained', 'debated', 'unexplained'], p.id).toContain(p.status);
+      expect(p.sizeKm, p.id).toBeGreaterThan(0);
+      expect(p.sources?.[0], p.id).toMatch(/^https:\/\//);
+    }
   });
 
   it('includes the expected well-known places', () => {
@@ -57,6 +66,15 @@ describe('validation', () => {
     expect(validatePlace(sample({ googleMapsUrl: 'https://maps.example' })).join()).toMatch(/googleMapsUrl/);
     expect(validatePlace({ ...sample(), extra: 1 }).join()).toMatch(/unknown field/);
     expect(validatePlace(null)).toEqual(['not an object']);
+  });
+
+  it('checks the optional curiosity fields, and requires them only in the shared catalogue', () => {
+    expect(validatePlace(sample({ hook: 'Why is this here at all?', status: 'debated', sizeKm: 2, sources: ['https://example.org'] }))).toEqual([]);
+    expect(validatePlace(sample({ status: 'weird' as never })).join()).toMatch(/status/);
+    expect(validatePlace(sample({ sizeKm: -1 })).join()).toMatch(/sizeKm/);
+    expect(validatePlace(sample({ sources: ['http://insecure.example'] })).join()).toMatch(/sources/);
+    expect(validateCatalogue([sample()])).toEqual([]);
+    expect(validateCatalogue([sample()], { seed: true }).join()).toMatch(/hook is required/);
   });
 
   it('catches duplicate ids and mismatched Maps links', () => {
@@ -152,12 +170,14 @@ describe('search, filters and sorting', () => {
   it('searches across fields, accent-insensitively', () => {
     expect(filterPlaces(places, { text: 'galesnjak', category: '', tags: [], sort: 'name' })[0].id).toBe('galesnjak');
     expect(filterPlaces(places, { text: 'nuclear', category: '', tags: [], sort: 'name' }).map((p) => p.id)).toContain('sedan-crater');
-    expect(filterPlaces(places, { text: 'pink salt', category: '', tags: [], sort: 'name' }).every((p) => p.category === 'water')).toBe(true);
+    const pink = filterPlaces(places, { text: 'pink salt', category: '', tags: [], sort: 'name' }).map((p) => p.id);
+    expect(pink).toEqual(expect.arrayContaining(['lake-hillier', 'lake-retba', 'hutt-lagoon']));
   });
 
   it('filters by category and tags', () => {
     const forts = filterPlaces(places, { text: '', category: 'fortification', tags: [], sort: 'name' });
-    expect(forts.map((p) => p.id).sort()).toEqual(['bourtange', 'palmanova']);
+    expect(forts.every((p) => p.category === 'fortification')).toBe(true);
+    expect(forts.map((p) => p.id)).toEqual(expect.arrayContaining(['bourtange', 'palmanova', 'goryokaku']));
     const pink = filterPlaces(places, { text: '', category: '', tags: ['pink-lake'], sort: 'name' });
     expect(pink.map((p) => p.id).sort()).toEqual(['lake-hillier', 'lake-retba']);
   });

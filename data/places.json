@@ -6,8 +6,13 @@
     "lng": -11.4017,
     "country": "Mauritania",
     "category": "landform",
+    "hook": "Why is there a 40 km bullseye in the middle of the Sahara?",
     "description": "A set of concentric rock rings about 40 km across, sitting in otherwise flat Saharan desert. From orbit it looks like a giant bullseye.",
     "whyStrange": "It looks like an impact crater but isn't one — it is an eroded dome of layered rock whose hard and soft bands weathered at different rates.",
+    "status": "explained",
+    "scale": "40 km across — wider than Greater London",
+    "sizeKm": 40,
+    "era": "Formed over ~100 million years",
     "googleMapsUrl": "https://www.google.com/maps/@21.124,-11.4017,11z",
     "zoom": 11,
     "tags": [
@@ -15,6 +20,9 @@
       "circular",
       "geology",
       "visible-from-space"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/Richat_Structure"
     ],
     "dateAdded": "2026-10-15"
   },
@@ -25,8 +33,13 @@
     "lng": 123.2027,
     "country": "Australia",
     "category": "water",
+    "hook": "Why is this lake bubblegum pink — and stays pink in a glass?",
     "description": "A small lake on Middle Island off Western Australia, separated from the deep-blue Southern Ocean by a thin strip of sand and eucalyptus forest.",
     "whyStrange": "Its water is often bubble-gum pink, coloured by salt-loving algae and bacteria; the shade changes with season and salinity, so imagery may show it pale.",
+    "status": "explained",
+    "scale": "600 m long — about six football pitches end to end",
+    "sizeKm": 0.6,
+    "era": "Recorded by Matthew Flinders in 1802",
     "googleMapsUrl": "https://www.google.com/maps/@-34.0951,123.2027,15z",
     "zoom": 15,
     "tags": [
@@ -34,6 +47,9 @@
       "colour",
       "island",
       "algae"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/Lake_Hillier"
     ],
     "dateAdded": "2026-10-15"
   },
@@ -44,8 +60,13 @@
     "lng": -1.5666,
     "country": "United Kingdom",
     "category": "geoglyph",
+    "hook": "Who carved a 110 m horse into an English hillside 3,000 years ago?",
     "description": "A highly stylised horse, 110 m long, cut into a chalk hillside in Oxfordshire and filled with crushed white chalk.",
     "whyStrange": "It is roughly 3,000 years old (Bronze Age) and only survives because locals have re-scoured the lines for centuries — and its abstract shape is best appreciated from the air.",
+    "status": "debated",
+    "scale": "110 m long — longer than a football pitch",
+    "sizeKm": 0.11,
+    "era": "Late Bronze Age, c. 1000 BC",
     "googleMapsUrl": "https://www.google.com/maps/@51.57775,-1.5666,17z",
     "zoom": 17,
     "tags": [
@@ -53,6 +74,9 @@
       "chalk",
       "hill-figure",
       "bronze-age"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/Uffington_White_Horse"
     ],
     "dateAdded": "2026-10-15"
   },
@@ -63,8 +87,13 @@
     "lng": -112.66894,
     "country": "United States",
     "category": "art",
+    "hook": "Why does a 460 m rock spiral vanish and reappear in Utah’s Great Salt Lake?",
     "description": "A 460 m coil of black basalt rock and mud winding into the Great Salt Lake, built by artist Robert Smithson in 1970.",
     "whyStrange": "Depending on lake levels it disappears underwater for years, then re-emerges encrusted with white salt crystals.",
+    "status": "explained",
+    "scale": "460 m long coil, 4.6 m wide",
+    "sizeKm": 0.5,
+    "era": "Built 1970",
     "googleMapsUrl": "https://www.google.com/maps/@41.4375,-112.66894,17z",
     "zoom": 17,
     "tags": [
@@ -72,6 +101,9 @@
       "salt",
       "utah",
       "spiral"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/Spiral_Jetty"
     ],
     "dateAdded": "2026-10-15"
   },
@@ -82,8 +114,13 @@
     "lng": 113.99361,
     "country": "Russia",
     "category": "crater",
+    "hook": "Why is helicopter flight banned over this Siberian hole?",
     "description": "An abandoned open-pit diamond mine in Siberia: a terraced hole about 525 m deep and 1.2 km wide, now partly flooded.",
     "whyStrange": "It is one of the largest excavated holes on Earth, and the vortex of air above it was long said to be a hazard for low-flying helicopters.",
+    "status": "explained",
+    "scale": "1.2 km wide, 525 m deep — deeper than the Empire State Building is tall",
+    "sizeKm": 1.2,
+    "era": "Mined 1957–2001",
     "googleMapsUrl": "https://www.google.com/maps/@62.52759,113.99361,15z",
     "zoom": 15,
     "tags": [
@@ -92,6 +129,9 @@
       "siberia",
       "diamond",
       "abandoned"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/Mir_mine"
     ],
     "dateAdded": "2026-10-15"
   },
@@ -102,8 +142,13 @@
     "lng": 58.43966,
     "country": "Turkmenistan",
     "category": "crater",
+    "hook": "What happens when you set fire to a gas leak and wait 50 years?",
     "description": "A collapsed crater in the Karakum Desert, about 70 m wide, where natural gas has been burning continuously for decades.",
     "whyStrange": "It is believed to have been set alight deliberately during Soviet-era drilling to burn off the gas — and it simply never went out.",
+    "status": "explained",
+    "scale": "70 m wide, 20 m deep",
+    "sizeKm": 0.07,
+    "era": "Burning since about 1971",
     "googleMapsUrl": "https://www.google.com/maps/@40.25256,58.43966,17z",
     "zoom": 17,
     "tags": [
@@ -111,6 +156,9 @@
       "desert",
       "gas",
       "soviet"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/Darvaza_gas_crater"
     ],
     "dateAdded": "2026-10-15"
   },
@@ -121,8 +169,13 @@
     "lng": -110.8264,
     "country": "United States",
     "category": "installation",
+    "hook": "Where do 4,000 military aircraft go to wait?",
     "description": "Thousands of retired military aircraft parked in tidy rows on the Arizona desert, stored by the 309th Aerospace Maintenance and Regeneration Group.",
     "whyStrange": "The dry air and alkaline soil slow corrosion, so it doubles as an enormous outdoor parts warehouse — the planes look like a toy collection from above.",
+    "status": "explained",
+    "scale": "10 km² of parked aircraft — about 1,400 football pitches",
+    "sizeKm": 4,
+    "era": "In use since 1946",
     "googleMapsUrl": "https://www.google.com/maps/@32.1515,-110.8264,15z",
     "zoom": 15,
     "tags": [
@@ -130,6 +183,9 @@
       "military",
       "graveyard",
       "arizona"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/309th_Aerospace_Maintenance_and_Regeneration_Group"
     ],
     "dateAdded": "2026-10-15"
   },
@@ -140,8 +196,13 @@
     "lng": 93.39329,
     "country": "China",
     "category": "installation",
+    "hook": "What are these kilometre-long white grids painted in the Gobi?",
     "description": "Huge patterns of pale lines — zigzags, grids and radiating spokes — scraped across the desert of Gansu province.",
     "whyStrange": "They are widely believed to be calibration targets for spy-satellite cameras, but no official explanation has ever been given.",
+    "status": "unexplained",
+    "scale": "Grids several km across",
+    "sizeKm": 2,
+    "era": "Spotted on imagery around 2011",
     "googleMapsUrl": "https://www.google.com/maps/@40.45815,93.39329,15z",
     "zoom": 15,
     "tags": [
@@ -149,6 +210,9 @@
       "mystery",
       "lines",
       "satellite-calibration"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/Gobi_Desert"
     ],
     "dateAdded": "2026-10-15"
   },
@@ -159,8 +223,13 @@
     "lng": -87.5346,
     "country": "Belize",
     "category": "water",
+    "hook": "Why is there a perfectly round, 124 m-deep hole in a Caribbean reef?",
     "description": "A near-perfect circle of deep indigo water about 300 m across, ringed by the pale coral of Lighthouse Reef.",
     "whyStrange": "It is a sinkhole that formed on dry land during the last ice age and was drowned when sea levels rose; stalactites still hang inside it.",
+    "status": "explained",
+    "scale": "318 m across, 124 m deep",
+    "sizeKm": 0.32,
+    "era": "Formed during ice ages, flooded ~10,000 years ago",
     "googleMapsUrl": "https://www.google.com/maps/@17.3157,-87.5346,15z",
     "zoom": 15,
     "tags": [
@@ -168,6 +237,9 @@
       "reef",
       "diving",
       "circular"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/Great_Blue_Hole"
     ],
     "dateAdded": "2026-10-15"
   },
@@ -178,8 +250,13 @@
     "lng": -119.33186,
     "country": "United States",
     "category": "landform",
+    "hook": "How did a botched well become a rainbow-coloured, ever-growing mound?",
     "description": "A small, multicoloured mound in the Nevada desert that sprays hot water from several vents, surrounded by terraced pools.",
     "whyStrange": "It is accidental: a 1960s well drilling punctured a geothermal pocket, and dissolved minerals have been building the brightly coloured cone ever since.",
+    "status": "explained",
+    "scale": "About 3.7 m tall on a 12 m mound",
+    "sizeKm": 0.05,
+    "era": "Accidentally created 1964",
     "googleMapsUrl": "https://www.google.com/maps/@40.85934,-119.33186,18z",
     "zoom": 18,
     "tags": [
@@ -187,6 +264,9 @@
       "geothermal",
       "accidental",
       "colour"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/Fly_Geyser"
     ],
     "dateAdded": "2026-10-15"
   },
@@ -197,8 +277,13 @@
     "lng": -116.04639,
     "country": "United States",
     "category": "crater",
+    "hook": "What blew a 390 m crater into the Nevada desert in one second?",
     "description": "A 390 m wide, 100 m deep crater on the Nevada National Security Site.",
     "whyStrange": "It was blasted in 1962 by a 104-kiloton nuclear test exploring whether bombs could be used for excavation — it is the largest man-made crater in the US.",
+    "status": "explained",
+    "scale": "390 m across, 100 m deep",
+    "sizeKm": 0.39,
+    "era": "6 July 1962",
     "googleMapsUrl": "https://www.google.com/maps/@37.17722,-116.04639,16z",
     "zoom": 16,
     "tags": [
@@ -206,6 +291,9 @@
       "test-site",
       "crater",
       "cold-war"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/Sedan_(nuclear_test)"
     ],
     "dateAdded": "2026-10-15"
   },
@@ -216,8 +304,13 @@
     "lng": 105.95,
     "country": "China",
     "category": "installation",
+    "hook": "Why did China build a 1:500 copy of a disputed Himalayan border region in the desert?",
     "description": "A walled compound near Yinchuan holding a roughly 900 × 700 m scale model of mountainous terrain.",
     "whyStrange": "Satellite watchers matched it to the disputed Aksai Chin region on the China–India border; its purpose is presumed to be military training.",
+    "status": "debated",
+    "scale": "900 × 700 m model of a 450 × 350 km region",
+    "sizeKm": 0.9,
+    "era": "Spotted on imagery in 2006",
     "googleMapsUrl": "https://www.google.com/maps/@38.265,105.95,14z",
     "zoom": 14,
     "tags": [
@@ -225,6 +318,9 @@
       "scale-model",
       "mystery",
       "border"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/Aksai_Chin"
     ],
     "dateAdded": "2026-10-15"
   },
@@ -235,8 +331,13 @@
     "lng": -115.8158,
     "country": "United States",
     "category": "installation",
+    "hook": "What is really tested at the end of the world’s longest unofficial runway?",
     "description": "A dry lakebed in the Nevada desert flanked by long runways, hangars and support buildings.",
     "whyStrange": "It is the famously secretive Area 51 test site — long denied officially and the subject of endless UFO lore.",
+    "status": "debated",
+    "scale": "Main runway about 3.6 km long",
+    "sizeKm": 6,
+    "era": "Operating since 1955",
     "googleMapsUrl": "https://www.google.com/maps/@37.239,-115.8158,13z",
     "zoom": 13,
     "tags": [
@@ -244,6 +345,9 @@
       "military",
       "airbase",
       "ufo"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/Area_51"
     ],
     "dateAdded": "2026-10-15"
   },
@@ -254,8 +358,13 @@
     "lng": 12.97147,
     "country": "Italy",
     "category": "art",
+    "hook": "Why is a whole Sicilian town buried under white concrete?",
     "description": "A field of white concrete blocks covering the ruins of old Gibellina in Sicily, cut through by narrow walkable lanes.",
     "whyStrange": "Artist Alberto Burri entombed the earthquake-destroyed town under concrete; the lanes follow the old streets, making it a town-sized memorial.",
+    "status": "explained",
+    "scale": "80,000 m² — about 11 football pitches",
+    "sizeKm": 0.35,
+    "era": "1984–1989, completed 2015",
     "googleMapsUrl": "https://www.google.com/maps/@37.78819,12.97147,16z",
     "zoom": 16,
     "tags": [
@@ -263,6 +372,9 @@
       "earthquake",
       "memorial",
       "ruins"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/Cretto_di_Burri"
     ],
     "dateAdded": "2026-10-15"
   },
@@ -273,14 +385,22 @@
     "lng": 15.3825,
     "country": "Croatia",
     "category": "landform",
+    "hook": "How did a Croatian island end up shaped like a perfect heart?",
     "description": "A tiny uninhabited island in the Pašman Channel off the Dalmatian coast.",
     "whyStrange": "It is naturally shaped like an almost perfect heart — first noticed when the island appeared in aerial imagery.",
+    "status": "explained",
+    "scale": "540 m across",
+    "sizeKm": 0.54,
+    "era": "Natural; mapped since the 1800s",
     "googleMapsUrl": "https://www.google.com/maps/@43.97806,15.3825,16z",
     "zoom": 16,
     "tags": [
       "heart",
       "island",
       "natural-shape"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/Gale%C5%A1njak"
     ],
     "dateAdded": "2026-10-15"
   },
@@ -291,8 +411,13 @@
     "lng": 55.165,
     "country": "United Arab Emirates",
     "category": "artificial-island",
+    "hook": "What happened to the archipelago shaped like a map of the world?",
     "description": "Around 300 artificial islands off Dubai, arranged to form a map of the world's continents.",
     "whyStrange": "Built from dredged sand in the 2000s, most of the islands remain undeveloped years later, slowly reshaped by the sea.",
+    "status": "explained",
+    "scale": "9 × 6 km of 300 artificial islands",
+    "sizeKm": 9,
+    "era": "Built 2003–2008",
     "googleMapsUrl": "https://www.google.com/maps/@25.2235,55.165,13z",
     "zoom": 13,
     "tags": [
@@ -300,6 +425,9 @@
       "dubai",
       "megaproject",
       "map"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/The_World_(archipelago)"
     ],
     "dateAdded": "2026-10-15"
   },
@@ -310,8 +438,13 @@
     "lng": 30.06556,
     "country": "Ukraine",
     "category": "abandoned",
+    "hook": "What was the “Russian Woodpecker” that tapped on radios worldwide?",
     "description": "A rusting wall of antennas, roughly 150 m tall and 500 m long, hidden in the forest of the Chernobyl Exclusion Zone.",
     "whyStrange": "This Soviet over-the-horizon radar broadcast a repetitive tapping signal worldwide, nicknamed the 'Russian Woodpecker' by radio listeners.",
+    "status": "explained",
+    "scale": "150 m tall, 750 m long",
+    "sizeKm": 0.75,
+    "era": "1976–1989",
     "googleMapsUrl": "https://www.google.com/maps/@51.30528,30.06556,16z",
     "zoom": 16,
     "tags": [
@@ -319,6 +452,9 @@
       "radar",
       "chernobyl",
       "cold-war"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/Duga_radar"
     ],
     "dateAdded": "2026-10-15"
   },
@@ -329,8 +465,13 @@
     "lng": 7.19194,
     "country": "Netherlands",
     "category": "fortification",
+    "hook": "Why is a Dutch village shaped like a five-pointed star?",
     "description": "A five-pointed star fortress surrounded by double moats in the north-east of the Netherlands.",
     "whyStrange": "Restored to its 18th-century layout, the whole village sits inside a geometric star that only really makes sense from above.",
+    "status": "explained",
+    "scale": "700 m across including moats",
+    "sizeKm": 0.7,
+    "era": "Built 1593",
     "googleMapsUrl": "https://www.google.com/maps/@53.00694,7.19194,16z",
     "zoom": 16,
     "tags": [
@@ -338,6 +479,9 @@
       "moat",
       "geometry",
       "history"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/Bourtange"
     ],
     "dateAdded": "2026-10-15"
   },
@@ -348,8 +492,13 @@
     "lng": -110.83814,
     "country": "United States",
     "category": "water",
+    "hook": "What paints this hot spring in rainbow rings?",
     "description": "The largest hot spring in the United States, in Yellowstone National Park, about 110 m across.",
     "whyStrange": "Bands of heat-loving microbes paint it in rings from deep blue through green and yellow to orange — like a giant eye.",
+    "status": "explained",
+    "scale": "113 m across — larger than a football pitch",
+    "sizeKm": 0.25,
+    "era": "Described by explorers in 1871",
     "googleMapsUrl": "https://www.google.com/maps/@44.52512,-110.83814,16z",
     "zoom": 16,
     "tags": [
@@ -357,6 +506,9 @@
       "colour",
       "microbes",
       "yellowstone"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/Grand_Prismatic_Spring"
     ],
     "dateAdded": "2026-10-15"
   },
@@ -367,8 +519,13 @@
     "lng": 15.2312,
     "country": "Namibia",
     "category": "abandoned",
+    "hook": "Why are houses in this Namibian town filled to the windows with sand?",
     "description": "A former diamond-mining town in the Namib Desert, abandoned in the 1950s.",
     "whyStrange": "Sand dunes have marched into the houses: rooms are filled to the windowsills with sand while the buildings still stand.",
+    "status": "explained",
+    "scale": "About 600 m across",
+    "sizeKm": 0.6,
+    "era": "Diamond town 1908, abandoned 1956",
     "googleMapsUrl": "https://www.google.com/maps/@-26.7032,15.2312,17z",
     "zoom": 17,
     "tags": [
@@ -376,6 +533,9 @@
       "desert",
       "diamond",
       "sand"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/Kolmanskop"
     ],
     "dateAdded": "2026-10-15"
   },
@@ -386,8 +546,13 @@
     "lng": 40.3,
     "country": "Ethiopia",
     "category": "landform",
+    "hook": "Why does a corner of Ethiopia look like the surface of another planet?",
     "description": "A hydrothermal field in the Danakil Depression, more than 100 m below sea level.",
     "whyStrange": "Acidic hot springs and salt deposits create neon yellow, green and orange pools — one of the most alien-looking places on the planet.",
+    "status": "explained",
+    "scale": "About 1.5 km across",
+    "sizeKm": 1.5,
+    "era": "Active today; formed by a 1926 eruption",
     "googleMapsUrl": "https://www.google.com/maps/@14.2417,40.3,16z",
     "zoom": 16,
     "tags": [
@@ -396,6 +561,9 @@
       "colour",
       "salt",
       "hot"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/Dallol_(hydrothermal_system)"
     ],
     "dateAdded": "2026-10-15"
   },
@@ -406,8 +574,13 @@
     "lng": 13.3101,
     "country": "Italy",
     "category": "fortification",
+    "hook": "Why was an entire Italian town built as a nine-pointed star?",
     "description": "A Renaissance town in Friuli built inside a nine-pointed star of fortifications, with streets radiating from a hexagonal central square.",
     "whyStrange": "It was planned from scratch in 1593 as an 'ideal city' — its perfect radial symmetry is unmistakable from above.",
+    "status": "explained",
+    "scale": "1.6 km across",
+    "sizeKm": 1.6,
+    "era": "Founded 1593",
     "googleMapsUrl": "https://www.google.com/maps/@45.9055,13.3101,15z",
     "zoom": 15,
     "tags": [
@@ -415,6 +588,9 @@
       "ideal-city",
       "renaissance",
       "geometry"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/Palmanova"
     ],
     "dateAdded": "2026-10-15"
   },
@@ -425,8 +601,13 @@
     "lng": -17.2342,
     "country": "Senegal",
     "category": "water",
+    "hook": "Why is this lake beside the Atlantic the colour of strawberry milk?",
     "description": "A shallow, very salty lake just behind the dunes of Senegal's Atlantic coast, near Dakar.",
     "whyStrange": "Its water can turn strawberry pink thanks to salt-loving algae, especially in the dry season; workers harvest salt from its bed by hand.",
+    "status": "explained",
+    "scale": "5 km long",
+    "sizeKm": 5,
+    "era": "Natural; salt harvested since the 1970s",
     "googleMapsUrl": "https://www.google.com/maps/@14.8389,-17.2342,14z",
     "zoom": 14,
     "tags": [
@@ -434,6 +615,9 @@
       "salt",
       "colour",
       "algae"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/Lake_Retba"
     ],
     "dateAdded": "2026-10-15"
   },
@@ -444,8 +628,13 @@
     "lng": 129.7386,
     "country": "Japan",
     "category": "abandoned",
+    "hook": "Why did 5,000 people live on a 6-hectare rock — and then all leave in 1974?",
     "description": "A small island off Nagasaki entirely covered in concrete apartment blocks and a sea wall.",
     "whyStrange": "It once housed a coal-mining community among the densest populations ever recorded, then was abandoned overnight in 1974; its silhouette resembles a warship.",
+    "status": "explained",
+    "scale": "480 × 150 m",
+    "sizeKm": 0.48,
+    "era": "Coal mine 1887–1974",
     "googleMapsUrl": "https://www.google.com/maps/@32.6278,129.7386,16z",
     "zoom": 16,
     "tags": [
@@ -453,6 +642,9 @@
       "island",
       "coal",
       "concrete"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/Hashima_Island"
     ],
     "dateAdded": "2026-10-15"
   },
@@ -463,8 +655,13 @@
     "lng": -112.15,
     "country": "United States",
     "category": "crater",
+    "hook": "How deep can people dig a hole in a mountain?",
     "description": "A vast open-pit copper mine near Salt Lake City, over 4 km wide and around 1.2 km deep.",
     "whyStrange": "Its stepped terraces form a giant spiral amphitheatre — it is one of the largest human-made excavations in the world.",
+    "status": "explained",
+    "scale": "4 km wide, 1.2 km deep — the Burj Khalifa would fit inside",
+    "sizeKm": 4,
+    "era": "Mined since 1906",
     "googleMapsUrl": "https://www.google.com/maps/@40.523,-112.15,14z",
     "zoom": 14,
     "tags": [
@@ -472,6 +669,9 @@
       "copper",
       "pit",
       "terraces"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/Bingham_Canyon_Mine"
     ],
     "dateAdded": "2026-10-15"
   },
@@ -482,8 +682,13 @@
     "lng": -75.14888,
     "country": "Peru",
     "category": "geoglyph",
+    "hook": "Who drew a 93 m hummingbird that only makes sense from the sky?",
     "description": "One of the Nazca geoglyphs: a hummingbird roughly 90 m long, drawn by removing dark surface stones to reveal lighter ground.",
     "whyStrange": "Made around 2,000 years ago, the figures are hard to recognise from the ground; the surrounding plain is criss-crossed by long straight lines and trapezoids visible in imagery.",
+    "status": "debated",
+    "scale": "93 m long",
+    "sizeKm": 0.1,
+    "era": "Nazca culture, c. 500 BC – AD 500",
     "googleMapsUrl": "https://www.google.com/maps/@-14.69207,-75.14888,17z",
     "zoom": 17,
     "tags": [
@@ -492,6 +697,2835 @@
       "desert",
       "unesco"
     ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/Nazca_lines"
+    ],
     "dateAdded": "2026-10-15"
+  },
+  {
+    "id": "zhangye-danxia",
+    "name": "Zhangye Danxia (Rainbow Mountains)",
+    "lat": 38.958,
+    "lng": 100.06,
+    "country": "China",
+    "category": "landform",
+    "hook": "Why are these Chinese mountains striped like a layer cake?",
+    "description": "Rolling ridges of red, orange, yellow and green sandstone in Gansu province, striped in bands that run across whole hillsides.",
+    "whyStrange": "Each colour is a different layer of sediment and mineral, laid flat over millions of years and then tilted up by the same collision that built the Himalaya.",
+    "status": "explained",
+    "scale": "Striped hills spread over about 50 km²",
+    "sizeKm": 5,
+    "era": "Sandstone laid down ~100 million years ago",
+    "googleMapsUrl": "https://www.google.com/maps/@38.958,100.06,14z",
+    "zoom": 14,
+    "tags": [
+      "colour",
+      "geology",
+      "mountains",
+      "unesco"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/Zhangye_National_Geopark"
+    ],
+    "dateAdded": "2026-11-28"
+  },
+  {
+    "id": "salar-de-uyuni",
+    "name": "Salar de Uyuni",
+    "lat": -20.1338,
+    "lng": -67.4891,
+    "country": "Bolivia",
+    "category": "landform",
+    "hook": "How can 10,000 km² of land be flatter than a snooker table?",
+    "description": "The largest salt flat on Earth, a white crust several metres thick high in the Andes. After rain it becomes a giant mirror reflecting the sky.",
+    "whyStrange": "It is so flat and reflective that satellites use it to calibrate their altimeters, and it sits on top of a large share of the world’s lithium.",
+    "status": "explained",
+    "scale": "10,582 km² — bigger than Lebanon, and flat to within one metre",
+    "sizeKm": 100,
+    "era": "Prehistoric lakes dried out ~40,000 years ago",
+    "googleMapsUrl": "https://www.google.com/maps/@-20.1338,-67.4891,9z",
+    "zoom": 9,
+    "tags": [
+      "salt",
+      "desert",
+      "andes",
+      "visible-from-space",
+      "mirror"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/Salar_de_Uyuni"
+    ],
+    "dateAdded": "2026-11-28"
+  },
+  {
+    "id": "lencois-maranhenses",
+    "name": "Lençóis Maranhenses",
+    "lat": -2.4859,
+    "lng": -43.1279,
+    "country": "Brazil",
+    "category": "landform",
+    "hook": "Why is a desert full of turquoise lagoons?",
+    "description": "A sea of white sand dunes on Brazil’s north coast, with thousands of clear blue lagoons sitting between the crests each rainy season.",
+    "whyStrange": "It looks like a desert but gets plenty of rain. An impermeable rock layer under the sand holds rainwater in the hollows, and fish appear in the pools each year.",
+    "status": "explained",
+    "scale": "1,550 km² of dunes — about the size of Greater London",
+    "sizeKm": 50,
+    "era": "Dunes shaped over thousands of years",
+    "googleMapsUrl": "https://www.google.com/maps/@-2.4859,-43.1279,13z",
+    "zoom": 13,
+    "tags": [
+      "dunes",
+      "colour",
+      "water",
+      "coast"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/Len%C3%A7%C3%B3is_Maranhenses_National_Park"
+    ],
+    "dateAdded": "2026-11-28"
+  },
+  {
+    "id": "uluru",
+    "name": "Uluru",
+    "lat": -25.3444,
+    "lng": 131.0369,
+    "country": "Australia",
+    "category": "landform",
+    "hook": "How does a single rock rise 348 m out of perfectly flat desert?",
+    "description": "A huge sandstone monolith in the middle of Australia that glows red at sunrise and sunset. It is sacred to the Anangu people.",
+    "whyStrange": "Most of the rock is underground. What you see is the tip of a tilted slab that resisted erosion while everything around it wore away.",
+    "status": "explained",
+    "scale": "3.6 km long, 348 m tall — taller than the Eiffel Tower",
+    "sizeKm": 3.6,
+    "era": "Sandstone ~550 million years old",
+    "googleMapsUrl": "https://www.google.com/maps/@-25.3444,131.0369,13z",
+    "zoom": 13,
+    "tags": [
+      "desert",
+      "sacred",
+      "geology",
+      "unesco"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/Uluru"
+    ],
+    "dateAdded": "2026-11-28"
+  },
+  {
+    "id": "devils-tower",
+    "name": "Devils Tower",
+    "lat": 44.5902,
+    "lng": -104.7146,
+    "country": "United States",
+    "category": "landform",
+    "hook": "What carved these giant stone columns standing alone above Wyoming?",
+    "description": "A flat-topped tower of hexagonal rock columns rising out of the plains. It was the first US national monument, in 1906.",
+    "whyStrange": "Geologists agree it is cooled magma exposed by erosion, but they still argue about what kind of intrusion it was.",
+    "status": "debated",
+    "scale": "265 m tall, columns up to 2.5 m wide",
+    "sizeKm": 0.3,
+    "era": "Formed ~40 million years ago",
+    "googleMapsUrl": "https://www.google.com/maps/@44.5902,-104.7146,15z",
+    "zoom": 15,
+    "tags": [
+      "geology",
+      "columns",
+      "volcanic"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/Devils_Tower"
+    ],
+    "dateAdded": "2026-11-28"
+  },
+  {
+    "id": "giants-causeway",
+    "name": "Giant’s Causeway",
+    "lat": 55.2408,
+    "lng": -6.5116,
+    "country": "United Kingdom",
+    "category": "landform",
+    "hook": "Who laid 40,000 hexagonal stepping stones into the sea?",
+    "description": "Interlocking stone columns, mostly hexagonal, stepping down into the sea on the coast of Northern Ireland.",
+    "whyStrange": "Legend credits the giant Finn McCool. In fact a thick lava flow cracked into regular columns as it cooled and shrank, like mud drying in the sun.",
+    "status": "explained",
+    "scale": "About 40,000 basalt columns",
+    "sizeKm": 0.3,
+    "era": "Lava flows ~55 million years ago",
+    "googleMapsUrl": "https://www.google.com/maps/@55.2408,-6.5116,17z",
+    "zoom": 17,
+    "tags": [
+      "geology",
+      "columns",
+      "coast",
+      "volcanic",
+      "unesco"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/Giant's_Causeway"
+    ],
+    "dateAdded": "2026-11-28"
+  },
+  {
+    "id": "chocolate-hills",
+    "name": "Chocolate Hills",
+    "lat": 9.9167,
+    "lng": 124.1667,
+    "country": "Philippines",
+    "category": "landform",
+    "hook": "Why are 1,260 nearly identical hills scattered across one island?",
+    "description": "Rounded, grass-covered mounds spread over 50 km² of Bohol. In the dry season the grass turns brown, like chocolate drops.",
+    "whyStrange": "They are thought to be weathered limestone, but how such uniform cones formed is still argued about.",
+    "status": "debated",
+    "scale": "At least 1,260 near-identical hills, 30–50 m tall",
+    "sizeKm": 10,
+    "era": "Limestone uplifted over ~2 million years",
+    "googleMapsUrl": "https://www.google.com/maps/@9.9167,124.1667,14z",
+    "zoom": 14,
+    "tags": [
+      "hills",
+      "geology",
+      "karst"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/Chocolate_Hills"
+    ],
+    "dateAdded": "2026-11-28"
+  },
+  {
+    "id": "tsingy-de-bemaraha",
+    "name": "Tsingy de Bemaraha",
+    "lat": -18.72,
+    "lng": 44.815,
+    "country": "Madagascar",
+    "category": "landform",
+    "hook": "Why is this forest made of stone knives?",
+    "description": "A maze of razor-sharp limestone pinnacles in western Madagascar, so jagged that lemurs and people cross them on rope bridges.",
+    "whyStrange": "“Tsingy” means “where one cannot walk barefoot”. Rainwater dissolved the limestone along cracks, leaving knife-edged blades.",
+    "status": "explained",
+    "scale": "Blade-like pinnacles up to 70 m tall",
+    "sizeKm": 15,
+    "era": "Limestone ~200 million years old",
+    "googleMapsUrl": "https://www.google.com/maps/@-18.72,44.815,15z",
+    "zoom": 15,
+    "tags": [
+      "karst",
+      "geology",
+      "forest",
+      "unesco"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/Tsingy_de_Bemaraha_Strict_Nature_Reserve"
+    ],
+    "dateAdded": "2026-11-28"
+  },
+  {
+    "id": "deadvlei",
+    "name": "Deadvlei",
+    "lat": -24.7593,
+    "lng": 15.2924,
+    "country": "Namibia",
+    "category": "landform",
+    "hook": "Why are 700-year-old dead trees still standing in this clay pan?",
+    "description": "A white clay pan dotted with black, dead camel-thorn trees, surrounded by red dunes up to 400 m tall.",
+    "whyStrange": "The trees died when dunes cut off the river. The air is so dry that they never decomposed.",
+    "status": "explained",
+    "scale": "Clay pan 500 m across, ringed by some of the tallest dunes on Earth",
+    "sizeKm": 0.5,
+    "era": "Trees died ~600–700 years ago",
+    "googleMapsUrl": "https://www.google.com/maps/@-24.7593,15.2924,16z",
+    "zoom": 16,
+    "tags": [
+      "desert",
+      "dunes",
+      "trees"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/Deadvlei"
+    ],
+    "dateAdded": "2026-11-28"
+  },
+  {
+    "id": "racetrack-playa",
+    "name": "Racetrack Playa",
+    "lat": 36.6814,
+    "lng": -117.5628,
+    "country": "United States",
+    "category": "landform",
+    "hook": "How do rocks slide across a desert with nobody pushing them?",
+    "description": "A dead-flat dry lake in Death Valley where rocks weighing up to 300 kg leave long trails behind them across the mud.",
+    "whyStrange": "For decades nobody saw them move. In 2014 time-lapse cameras showed thin sheets of ice, pushed by light winds, carrying them along.",
+    "status": "explained",
+    "scale": "4.5 km long dry lakebed",
+    "sizeKm": 4.5,
+    "era": "Rocks first studied in the 1940s",
+    "googleMapsUrl": "https://www.google.com/maps/@36.6814,-117.5628,14z",
+    "zoom": 14,
+    "tags": [
+      "desert",
+      "mystery-solved",
+      "rocks"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/Racetrack_Playa"
+    ],
+    "dateAdded": "2026-11-28"
+  },
+  {
+    "id": "the-wave-arizona",
+    "name": "The Wave",
+    "lat": 36.9959,
+    "lng": -112.0063,
+    "country": "United States",
+    "category": "landform",
+    "hook": "How did ancient sand dunes freeze into rippling stripes?",
+    "description": "Swirling bands of red and orange sandstone in a hidden gully on the Arizona–Utah border. Only a few dozen visitors are allowed each day, chosen by lottery.",
+    "whyStrange": "These are Jurassic dunes turned to stone, with their internal layers cut open by wind and water.",
+    "status": "explained",
+    "scale": "About 100 m across",
+    "sizeKm": 0.1,
+    "era": "Dunes turned to stone ~190 million years ago",
+    "googleMapsUrl": "https://www.google.com/maps/@36.9959,-112.0063,18z",
+    "zoom": 18,
+    "tags": [
+      "desert",
+      "sandstone",
+      "colour"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/The_Wave_(Arizona)"
+    ],
+    "dateAdded": "2026-11-28"
+  },
+  {
+    "id": "mount-roraima",
+    "name": "Mount Roraima",
+    "lat": 5.1433,
+    "lng": -60.7625,
+    "country": "Venezuela",
+    "category": "landform",
+    "hook": "Is there a lost world on top of this table mountain?",
+    "description": "A flat-topped tepui where Venezuela, Brazil and Guyana meet. Its summit is often above the clouds.",
+    "whyStrange": "Isolated by sheer cliffs, its summit has plants found nowhere else, and it inspired Arthur Conan Doyle’s “The Lost World”.",
+    "status": "explained",
+    "scale": "31 km² summit ringed by 400 m cliffs",
+    "sizeKm": 14,
+    "era": "Sandstone ~2 billion years old",
+    "googleMapsUrl": "https://www.google.com/maps/@5.1433,-60.7625,12z",
+    "zoom": 12,
+    "tags": [
+      "tepui",
+      "cliffs",
+      "endemic",
+      "clouds"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/Mount_Roraima"
+    ],
+    "dateAdded": "2026-11-28"
+  },
+  {
+    "id": "badlands-guardian",
+    "name": "Badlands Guardian",
+    "lat": 50.0099,
+    "lng": -110.1139,
+    "country": "Canada",
+    "category": "other",
+    "hook": "Is that a giant face wearing earbuds?",
+    "description": "An eroded valley in Alberta that, from above, looks exactly like a person in a feathered headdress listening to earphones.",
+    "whyStrange": "It is pareidolia. Erosion shaped the “face”, and the “earphones” are an oil-well access road and a well pad.",
+    "status": "explained",
+    "scale": "Head about 250 m long",
+    "sizeKm": 0.25,
+    "era": "Spotted on Google Earth in 2005",
+    "googleMapsUrl": "https://www.google.com/maps/@50.0099,-110.1139,15z",
+    "zoom": 15,
+    "tags": [
+      "pareidolia",
+      "erosion",
+      "face"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/Badlands_Guardian"
+    ],
+    "dateAdded": "2026-11-28"
+  },
+  {
+    "id": "surtsey",
+    "name": "Surtsey",
+    "lat": 63.3031,
+    "lng": -20.6044,
+    "country": "Iceland",
+    "category": "landform",
+    "hook": "What happens to an island born in 1963 that nobody is allowed to visit?",
+    "description": "A volcanic island that rose out of the North Atlantic in an eruption lasting until 1967.",
+    "whyStrange": "Only scientists may land, so it is a natural experiment in how life colonises new land. A tomato plant once sprouted from a researcher’s lunch.",
+    "status": "explained",
+    "scale": "1.3 km² — and shrinking",
+    "sizeKm": 1.3,
+    "era": "Born from the sea 14 November 1963",
+    "googleMapsUrl": "https://www.google.com/maps/@63.3031,-20.6044,14z",
+    "zoom": 14,
+    "tags": [
+      "volcanic",
+      "island",
+      "science",
+      "unesco"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/Surtsey"
+    ],
+    "dateAdded": "2026-11-28"
+  },
+  {
+    "id": "balls-pyramid",
+    "name": "Ball’s Pyramid",
+    "lat": -31.7542,
+    "lng": 159.2514,
+    "country": "Australia",
+    "category": "landform",
+    "hook": "How did an insect “extinct” for 80 years turn up on a bare sea stack?",
+    "description": "The tallest volcanic stack in the world, a blade of rock rising out of the Tasman Sea.",
+    "whyStrange": "In 2001 a tiny population of Lord Howe Island stick insects, thought extinct since 1920, was found under one bush on its cliffs.",
+    "status": "explained",
+    "scale": "562 m tall, 300 m wide",
+    "sizeKm": 0.3,
+    "era": "Volcanic remnant ~7 million years old",
+    "googleMapsUrl": "https://www.google.com/maps/@-31.7542,159.2514,15z",
+    "zoom": 15,
+    "tags": [
+      "volcanic",
+      "island",
+      "wildlife",
+      "sea-stack"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/Ball's_Pyramid"
+    ],
+    "dateAdded": "2026-11-28"
+  },
+  {
+    "id": "rockall",
+    "name": "Rockall",
+    "lat": 57.5964,
+    "lng": -13.6872,
+    "country": "United Kingdom",
+    "category": "landform",
+    "hook": "Why do four countries care about one rock you can barely stand on?",
+    "description": "A tiny granite islet in the North Atlantic, 300 km from the nearest inhabited land and often swept by waves.",
+    "whyStrange": "Its ownership affects fishing and seabed rights, so the UK, Ireland, Iceland and Denmark have all made claims. Adventurers have camped on it to strengthen them.",
+    "status": "debated",
+    "scale": "25 m wide, 17 m tall",
+    "sizeKm": 0.03,
+    "era": "Eroded volcanic plug",
+    "googleMapsUrl": "https://www.google.com/maps/@57.5964,-13.6872,17z",
+    "zoom": 17,
+    "tags": [
+      "island",
+      "border",
+      "remote"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/Rockall"
+    ],
+    "dateAdded": "2026-11-28"
+  },
+  {
+    "id": "ellsworth-pyramid",
+    "name": "The Antarctic “Pyramid”",
+    "lat": -79.9772,
+    "lng": -81.9575,
+    "country": "Antarctica",
+    "category": "landform",
+    "hook": "Is there a pyramid in Antarctica?",
+    "description": "An unnamed four-sided peak in the Ellsworth Mountains that went viral as a supposed ancient pyramid.",
+    "whyStrange": "It is a nunatak, a peak poking through the ice. Its sides were split off by frost along joints in the rock, the same process that shapes the Matterhorn.",
+    "status": "explained",
+    "scale": "Roughly 1 km at the base",
+    "sizeKm": 1,
+    "era": "Shaped by freeze-thaw erosion",
+    "googleMapsUrl": "https://www.google.com/maps/@-79.9772,-81.9575,11z",
+    "zoom": 11,
+    "tags": [
+      "ice",
+      "pareidolia",
+      "mountains",
+      "antarctica"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/Ellsworth_Mountains"
+    ],
+    "dateAdded": "2026-11-28"
+  },
+  {
+    "id": "hunga-tonga",
+    "name": "Hunga Tonga–Hunga Haʻapai",
+    "lat": -20.545,
+    "lng": -175.385,
+    "country": "Tonga",
+    "category": "landform",
+    "hook": "Where did the biggest explosion of the 21st century happen?",
+    "description": "A submarine volcano whose 2022 eruption sent a plume 57 km high and pressure waves around the globe several times.",
+    "whyStrange": "It blew away most of the island it built in 2015 and injected enough water vapour into the stratosphere to measurably affect the climate.",
+    "status": "explained",
+    "scale": "Blast heard 10,000 km away in Alaska",
+    "sizeKm": 5,
+    "era": "Erupted January 2022",
+    "googleMapsUrl": "https://www.google.com/maps/@-20.545,-175.385,13z",
+    "zoom": 13,
+    "tags": [
+      "volcanic",
+      "island",
+      "ocean"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/2022_Hunga_Tonga%E2%80%93Hunga_Ha%CA%BBapai_eruption_and_tsunami"
+    ],
+    "dateAdded": "2026-11-28"
+  },
+  {
+    "id": "erta-ale",
+    "name": "Erta Ale",
+    "lat": 13.6,
+    "lng": 40.67,
+    "country": "Ethiopia",
+    "category": "landform",
+    "hook": "What does a hole into the Earth’s mantle look like?",
+    "description": "A shield volcano in the Danakil Depression whose summit has held a churning lava lake for over a century.",
+    "whyStrange": "Persistent lava lakes are extremely rare; only a handful exist on Earth at any time.",
+    "status": "explained",
+    "scale": "Summit crater about 1.6 km long",
+    "sizeKm": 1.6,
+    "era": "Lava lake active since at least 1906",
+    "googleMapsUrl": "https://www.google.com/maps/@13.6,40.67,15z",
+    "zoom": 15,
+    "tags": [
+      "volcanic",
+      "lava",
+      "desert"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/Erta_Ale"
+    ],
+    "dateAdded": "2026-11-28"
+  },
+  {
+    "id": "spotted-lake",
+    "name": "Spotted Lake (Kłlilxw)",
+    "lat": 49.0786,
+    "lng": -119.5664,
+    "country": "Canada",
+    "category": "water",
+    "hook": "Why does this lake break into hundreds of coloured polka dots each summer?",
+    "description": "A mineral lake in British Columbia that dries into hundreds of separate pools ringed by walkable mineral ridges.",
+    "whyStrange": "It holds some of the highest concentrations of magnesium sulfate in the world. As the water evaporates, each pool takes its own colour from its minerals.",
+    "status": "explained",
+    "scale": "Hundreds of pools across 15 hectares",
+    "sizeKm": 0.5,
+    "era": "Sacred to the Syilx Okanagan people",
+    "googleMapsUrl": "https://www.google.com/maps/@49.0786,-119.5664,17z",
+    "zoom": 17,
+    "tags": [
+      "colour",
+      "minerals",
+      "sacred"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/Spotted_Lake"
+    ],
+    "dateAdded": "2026-11-28"
+  },
+  {
+    "id": "lake-natron",
+    "name": "Lake Natron",
+    "lat": -2.4167,
+    "lng": 36,
+    "country": "Tanzania",
+    "category": "water",
+    "hook": "Does this red lake really turn animals to stone?",
+    "description": "A shallow, caustic soda lake in the Rift Valley, red from salt-loving microbes and the breeding ground of most of the world’s lesser flamingos.",
+    "whyStrange": "Its water reaches pH 10.5. Birds that die in it are preserved by the salts, which made them look like statues in famous photographs.",
+    "status": "explained",
+    "scale": "57 km long",
+    "sizeKm": 57,
+    "era": "Fed by hot springs at the foot of an active volcano",
+    "googleMapsUrl": "https://www.google.com/maps/@-2.4167,36,10z",
+    "zoom": 10,
+    "tags": [
+      "colour",
+      "salt",
+      "flamingos",
+      "rift-valley"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/Lake_Natron"
+    ],
+    "dateAdded": "2026-11-28"
+  },
+  {
+    "id": "blood-falls",
+    "name": "Blood Falls",
+    "lat": -77.72,
+    "lng": 162.27,
+    "country": "Antarctica",
+    "category": "water",
+    "hook": "Why is a glacier bleeding?",
+    "description": "A plume of rust-red water seeping out of the Taylor Glacier onto the ice of Lake Bonney.",
+    "whyStrange": "It comes from a salty lake trapped under the ice for over a million years. Its iron rusts on contact with air, and microbes live in it without light or oxygen.",
+    "status": "explained",
+    "scale": "Five-storey streak down a glacier face",
+    "sizeKm": 0.05,
+    "era": "Discovered 1911",
+    "googleMapsUrl": "https://www.google.com/maps/@-77.72,162.27,12z",
+    "zoom": 12,
+    "tags": [
+      "ice",
+      "colour",
+      "microbes",
+      "antarctica"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/Blood_Falls"
+    ],
+    "dateAdded": "2026-11-28"
+  },
+  {
+    "id": "deans-blue-hole",
+    "name": "Dean’s Blue Hole",
+    "lat": 23.1064,
+    "lng": -75.0088,
+    "country": "Bahamas",
+    "category": "water",
+    "hook": "How deep can a hole in the beach go?",
+    "description": "A sinkhole in a quiet bay on Long Island, opening straight from shallow sand into deep blue water.",
+    "whyStrange": "It is the second deepest known blue hole and the venue for free-diving world records.",
+    "status": "explained",
+    "scale": "202 m deep, 30 m across at the surface",
+    "sizeKm": 0.03,
+    "era": "Formed during ice-age low sea levels",
+    "googleMapsUrl": "https://www.google.com/maps/@23.1064,-75.0088,17z",
+    "zoom": 17,
+    "tags": [
+      "sinkhole",
+      "diving",
+      "blue"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/Dean's_Blue_Hole"
+    ],
+    "dateAdded": "2026-11-28"
+  },
+  {
+    "id": "laguna-colorada",
+    "name": "Laguna Colorada",
+    "lat": -22.2,
+    "lng": -67.78,
+    "country": "Bolivia",
+    "category": "water",
+    "hook": "Why is this lake blood red with white islands?",
+    "description": "A shallow lake high in the Andes, coloured red by algae, with drifting white borax islands and thousands of flamingos.",
+    "whyStrange": "The colour changes through the day with wind and temperature as the algae and sediment get stirred up.",
+    "status": "explained",
+    "scale": "60 km², about 35 cm deep",
+    "sizeKm": 10,
+    "era": "Natural, 4,278 m above sea level",
+    "googleMapsUrl": "https://www.google.com/maps/@-22.2,-67.78,13z",
+    "zoom": 13,
+    "tags": [
+      "colour",
+      "flamingos",
+      "andes",
+      "salt"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/Laguna_Colorada"
+    ],
+    "dateAdded": "2026-11-28"
+  },
+  {
+    "id": "lake-nyos",
+    "name": "Lake Nyos",
+    "lat": 6.4383,
+    "lng": 10.2986,
+    "country": "Cameroon",
+    "category": "water",
+    "hook": "How did a peaceful crater lake kill 1,746 people in one night?",
+    "description": "A deep crater lake in a volcanic field. In 1986 it suddenly released a huge cloud of carbon dioxide that flowed into valleys and suffocated villages.",
+    "whyStrange": "It is one of only three lakes known to be saturated with gas. Pipes now vent the CO₂ from the depths to stop it happening again.",
+    "status": "explained",
+    "scale": "1.8 km long, 208 m deep",
+    "sizeKm": 1.8,
+    "era": "Disaster of 21 August 1986",
+    "googleMapsUrl": "https://www.google.com/maps/@6.4383,10.2986,15z",
+    "zoom": 15,
+    "tags": [
+      "volcanic",
+      "disaster",
+      "lake"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/Lake_Nyos"
+    ],
+    "dateAdded": "2026-11-28"
+  },
+  {
+    "id": "boiling-lake",
+    "name": "Boiling Lake",
+    "lat": 15.3183,
+    "lng": -61.2967,
+    "country": "Dominica",
+    "category": "water",
+    "hook": "What does a lake that is always boiling look like?",
+    "description": "A flooded fumarole in Dominica’s rainforest, permanently shrouded in steam with a grey-blue boiling surface.",
+    "whyStrange": "It is the second-largest hot lake in the world. It has suddenly drained several times, most recently in 2016.",
+    "status": "explained",
+    "scale": "60 m across",
+    "sizeKm": 0.06,
+    "era": "Described in 1870",
+    "googleMapsUrl": "https://www.google.com/maps/@15.3183,-61.2967,17z",
+    "zoom": 17,
+    "tags": [
+      "volcanic",
+      "hot-spring",
+      "rainforest"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/Boiling_Lake"
+    ],
+    "dateAdded": "2026-11-28"
+  },
+  {
+    "id": "rio-tinto",
+    "name": "Río Tinto",
+    "lat": 37.7,
+    "lng": -6.59,
+    "country": "Spain",
+    "category": "water",
+    "hook": "Why is this Spanish river blood red — and why does NASA care?",
+    "description": "A river in Andalusia running red-orange through old mines, with water as acidic as lemon juice.",
+    "whyStrange": "The colour comes from dissolved iron, and microbes thrive in it. NASA studies it as a model for life on Mars.",
+    "status": "explained",
+    "scale": "100 km long river",
+    "sizeKm": 3,
+    "era": "Mined for 5,000 years",
+    "googleMapsUrl": "https://www.google.com/maps/@37.7,-6.59,15z",
+    "zoom": 15,
+    "tags": [
+      "colour",
+      "acid",
+      "mining",
+      "astrobiology"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/R%C3%ADo_Tinto_(river)"
+    ],
+    "dateAdded": "2026-11-28"
+  },
+  {
+    "id": "champagne-pool",
+    "name": "Champagne Pool",
+    "lat": -38.3617,
+    "lng": 176.3697,
+    "country": "New Zealand",
+    "category": "water",
+    "hook": "Why does this hot spring have an orange rim?",
+    "description": "A steaming, fizzing hot spring in the Wai-O-Tapu geothermal area, with a bright orange rim and a green-grey centre.",
+    "whyStrange": "The orange is antimony and arsenic compounds settling out of the 74 °C water, and the bubbles are carbon dioxide.",
+    "status": "explained",
+    "scale": "65 m across",
+    "sizeKm": 0.065,
+    "era": "Formed ~900 years ago",
+    "googleMapsUrl": "https://www.google.com/maps/@-38.3617,176.3697,18z",
+    "zoom": 18,
+    "tags": [
+      "hot-spring",
+      "colour",
+      "geothermal"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/Champagne_Pool"
+    ],
+    "dateAdded": "2026-11-28"
+  },
+  {
+    "id": "berkeley-pit",
+    "name": "Berkeley Pit",
+    "lat": 46.0172,
+    "lng": -112.5103,
+    "country": "United States",
+    "category": "water",
+    "hook": "Why did 3,000 snow geese die after landing on this lake?",
+    "description": "A former copper pit in Butte, Montana that has filled with acidic, metal-laden groundwater.",
+    "whyStrange": "The water is so toxic that it is pumped and treated forever, and lights and noise scare birds off. In 2016 thousands of geese died after landing in it.",
+    "status": "explained",
+    "scale": "1.6 km long, 540 m deep",
+    "sizeKm": 1.6,
+    "era": "Mined 1955–1982, flooding since",
+    "googleMapsUrl": "https://www.google.com/maps/@46.0172,-112.5103,14z",
+    "zoom": 14,
+    "tags": [
+      "mining",
+      "toxic",
+      "pit-lake"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/Berkeley_Pit"
+    ],
+    "dateAdded": "2026-11-28"
+  },
+  {
+    "id": "lake-peigneur",
+    "name": "Lake Peigneur",
+    "lat": 29.98,
+    "lng": -91.98,
+    "country": "United States",
+    "category": "water",
+    "hook": "What happens when you drill through a lake into a salt mine?",
+    "description": "A Louisiana lake that was drained in a few hours in 1980, when an oil rig punched into a salt mine below it.",
+    "whyStrange": "The lake swallowed the rig, 11 barges and part of an island. For a while a canal ran backwards and formed a 50 m waterfall. Nobody died.",
+    "status": "explained",
+    "scale": "Once 3 m deep; now 400 m deep in places",
+    "sizeKm": 3,
+    "era": "Disaster of 20 November 1980",
+    "googleMapsUrl": "https://www.google.com/maps/@29.98,-91.98,14z",
+    "zoom": 14,
+    "tags": [
+      "disaster",
+      "sinkhole",
+      "drilling"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/Lake_Peigneur"
+    ],
+    "dateAdded": "2026-11-28"
+  },
+  {
+    "id": "lake-karachay",
+    "name": "Lake Karachay",
+    "lat": 55.6797,
+    "lng": 60.8053,
+    "country": "Russia",
+    "category": "water",
+    "hook": "Where is the most radioactive place on Earth?",
+    "description": "A small lake near the Mayak nuclear complex in the Urals, once used as a dump for liquid radioactive waste.",
+    "whyStrange": "In the 1990s an hour on its shore could deliver a lethal dose. It has since been filled with concrete blocks and soil.",
+    "status": "explained",
+    "scale": "About 0.5 km across",
+    "sizeKm": 0.5,
+    "era": "Used for nuclear waste 1951–2015",
+    "googleMapsUrl": "https://www.google.com/maps/@55.6797,60.8053,14z",
+    "zoom": 14,
+    "tags": [
+      "nuclear",
+      "toxic",
+      "cold-war"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/Lake_Karachay"
+    ],
+    "dateAdded": "2026-11-28"
+  },
+  {
+    "id": "aral-sea",
+    "name": "Aral Sea",
+    "lat": 45,
+    "lng": 60,
+    "country": "Kazakhstan / Uzbekistan",
+    "category": "water",
+    "hook": "Where did the world’s fourth-largest lake go?",
+    "description": "A vast inland sea in Central Asia that has largely dried up, leaving fishing boats stranded far out in the desert.",
+    "whyStrange": "Soviet irrigation diverted the rivers that fed it to grow cotton. A dam has since helped part of the northern basin recover.",
+    "status": "explained",
+    "scale": "Once 68,000 km²; about 10% remains",
+    "sizeKm": 300,
+    "era": "Shrinking since the 1960s",
+    "googleMapsUrl": "https://www.google.com/maps/@45,60,7z",
+    "zoom": 7,
+    "tags": [
+      "disaster",
+      "desert",
+      "visible-from-space",
+      "shipwrecks"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/Aral_Sea"
+    ],
+    "dateAdded": "2026-11-28"
+  },
+  {
+    "id": "salton-sea",
+    "name": "Salton Sea",
+    "lat": 33.3,
+    "lng": -115.8,
+    "country": "United States",
+    "category": "water",
+    "hook": "How did a canal accident create California’s largest lake?",
+    "description": "A shallow, salty lake in the desert, formed when the Colorado River broke through an irrigation canal for two years.",
+    "whyStrange": "In the 1950s it was a resort. Today it is saltier than the ocean, and its shrinking shoreline is littered with fish bones and abandoned towns.",
+    "status": "explained",
+    "scale": "35 × 15 km",
+    "sizeKm": 25,
+    "era": "Created by accident in 1905",
+    "googleMapsUrl": "https://www.google.com/maps/@33.3,-115.8,10z",
+    "zoom": 10,
+    "tags": [
+      "accident",
+      "desert",
+      "salt"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/Salton_Sea"
+    ],
+    "dateAdded": "2026-11-28"
+  },
+  {
+    "id": "mono-lake",
+    "name": "Mono Lake",
+    "lat": 38.0167,
+    "lng": -119,
+    "country": "United States",
+    "category": "water",
+    "hook": "Why are there stone towers growing out of this lake?",
+    "description": "An ancient salty lake east of Yosemite, ringed by tufa towers that formed underwater and were exposed when the water level fell.",
+    "whyStrange": "Los Angeles diverted its streams from 1941. The lake dropped 14 m before a court ruling in 1994 forced a partial recovery.",
+    "status": "explained",
+    "scale": "16 km across",
+    "sizeKm": 16,
+    "era": "At least 760,000 years old",
+    "googleMapsUrl": "https://www.google.com/maps/@38.0167,-119,11z",
+    "zoom": 11,
+    "tags": [
+      "salt",
+      "tufa",
+      "lake"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/Mono_Lake"
+    ],
+    "dateAdded": "2026-11-28"
+  },
+  {
+    "id": "great-salt-lake-causeway",
+    "name": "Great Salt Lake Causeway",
+    "lat": 41.22,
+    "lng": -112.67,
+    "country": "United States",
+    "category": "water",
+    "hook": "Why is one half of this lake pink and the other half blue?",
+    "description": "A railway causeway that cuts the Great Salt Lake in two. From above, the north arm is pink-red and the south arm blue-green.",
+    "whyStrange": "The causeway stops the water mixing. The north arm gets little fresh river water and is twice as salty, so red salt-loving microbes take over.",
+    "status": "explained",
+    "scale": "32 km railway causeway",
+    "sizeKm": 32,
+    "era": "Causeway built 1959",
+    "googleMapsUrl": "https://www.google.com/maps/@41.22,-112.67,10z",
+    "zoom": 10,
+    "tags": [
+      "colour",
+      "salt",
+      "railway",
+      "visible-from-space"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/Lucin_Cutoff"
+    ],
+    "dateAdded": "2026-11-28"
+  },
+  {
+    "id": "hutt-lagoon",
+    "name": "Hutt Lagoon",
+    "lat": -28.17,
+    "lng": 114.25,
+    "country": "Australia",
+    "category": "water",
+    "hook": "Why is there a farm growing pink in this lagoon?",
+    "description": "A long salt lagoon on Western Australia’s coast that turns pink, lilac or red depending on the season and the time of day.",
+    "whyStrange": "Its colour comes from the alga Dunaliella salina, which is farmed here for beta-carotene, a food colouring.",
+    "status": "explained",
+    "scale": "14 km long",
+    "sizeKm": 14,
+    "era": "Natural; algae farmed since the 1990s",
+    "googleMapsUrl": "https://www.google.com/maps/@-28.17,114.25,12z",
+    "zoom": 12,
+    "tags": [
+      "colour",
+      "salt",
+      "pink",
+      "coast"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/Hutt_Lagoon"
+    ],
+    "dateAdded": "2026-11-28"
+  },
+  {
+    "id": "barringer-crater",
+    "name": "Meteor Crater (Barringer Crater)",
+    "lat": 35.0275,
+    "lng": -111.0225,
+    "country": "United States",
+    "category": "crater",
+    "hook": "How did scientists prove that rocks from space leave craters?",
+    "description": "A bowl-shaped crater in the Arizona desert, the first ever confirmed as a meteorite impact.",
+    "whyStrange": "An iron meteorite about 50 m wide hit at roughly 13 km/s. Apollo astronauts trained in it.",
+    "status": "explained",
+    "scale": "1.2 km wide, 170 m deep",
+    "sizeKm": 1.2,
+    "era": "Impact ~50,000 years ago",
+    "googleMapsUrl": "https://www.google.com/maps/@35.0275,-111.0225,15z",
+    "zoom": 15,
+    "tags": [
+      "impact",
+      "desert",
+      "space"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/Meteor_Crater"
+    ],
+    "dateAdded": "2026-11-28"
+  },
+  {
+    "id": "wolfe-creek-crater",
+    "name": "Wolfe Creek Crater",
+    "lat": -19.1719,
+    "lng": 127.7953,
+    "country": "Australia",
+    "category": "crater",
+    "hook": "Why is there a perfect ring in the Western Australian outback?",
+    "description": "A well-preserved meteorite crater in the Great Sandy Desert, its floor now covered in wind-blown sand.",
+    "whyStrange": "Known to the Djaru people as Kandimalal; it was first described by outsiders only in 1947, from the air.",
+    "status": "explained",
+    "scale": "880 m across",
+    "sizeKm": 0.88,
+    "era": "Impact ~120,000 years ago",
+    "googleMapsUrl": "https://www.google.com/maps/@-19.1719,127.7953,15z",
+    "zoom": 15,
+    "tags": [
+      "impact",
+      "desert",
+      "outback"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/Wolfe_Creek_Crater"
+    ],
+    "dateAdded": "2026-11-28"
+  },
+  {
+    "id": "pingualuit-crater",
+    "name": "Pingualuit Crater",
+    "lat": 61.2775,
+    "lng": -73.66,
+    "country": "Canada",
+    "category": "crater",
+    "hook": "Why is the water in this Arctic crater some of the clearest on Earth?",
+    "description": "A circular crater lake in northern Quebec, fed only by rain and snow.",
+    "whyStrange": "With no inflowing streams, its water is extraordinarily pure. Inuit called it the “Crystal Eye of Nunavik”.",
+    "status": "explained",
+    "scale": "3.4 km wide, lake about 250 m deep",
+    "sizeKm": 3.4,
+    "era": "Impact ~1.4 million years ago",
+    "googleMapsUrl": "https://www.google.com/maps/@61.2775,-73.66,13z",
+    "zoom": 13,
+    "tags": [
+      "impact",
+      "arctic",
+      "lake"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/Pingualuit_crater"
+    ],
+    "dateAdded": "2026-11-28"
+  },
+  {
+    "id": "manicouagan",
+    "name": "Manicouagan Reservoir",
+    "lat": 51.3833,
+    "lng": -68.7,
+    "country": "Canada",
+    "category": "crater",
+    "hook": "Why is there a giant ring-shaped lake in Quebec, seen by astronauts?",
+    "description": "An annular lake marking the eroded remains of one of the largest known impact craters on Earth.",
+    "whyStrange": "Astronauts call it the “Eye of Quebec”. Its central island, René-Levasseur, is the uplifted centre of the crater.",
+    "status": "explained",
+    "scale": "Ring lake about 70 km across",
+    "sizeKm": 100,
+    "era": "Impact ~214 million years ago",
+    "googleMapsUrl": "https://www.google.com/maps/@51.3833,-68.7,8z",
+    "zoom": 8,
+    "tags": [
+      "impact",
+      "lake",
+      "visible-from-space"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/Manicouagan_Reservoir"
+    ],
+    "dateAdded": "2026-11-28"
+  },
+  {
+    "id": "lonar-lake",
+    "name": "Lonar Lake",
+    "lat": 19.9767,
+    "lng": 76.5086,
+    "country": "India",
+    "category": "crater",
+    "hook": "Why did this crater lake turn pink overnight in 2020?",
+    "description": "A salty, alkaline crater lake in Maharashtra, one of the few impact craters in basalt rock.",
+    "whyStrange": "In June 2020 it turned pink within days, as salt-loving microbes bloomed when evaporation raised the salt level.",
+    "status": "explained",
+    "scale": "1.2 km wide",
+    "sizeKm": 1.2,
+    "era": "Impact ~50,000 years ago",
+    "googleMapsUrl": "https://www.google.com/maps/@19.9767,76.5086,14z",
+    "zoom": 14,
+    "tags": [
+      "impact",
+      "lake",
+      "colour"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/Lonar_Lake"
+    ],
+    "dateAdded": "2026-11-28"
+  },
+  {
+    "id": "batagaika-crater",
+    "name": "Batagaika Crater",
+    "lat": 67.58,
+    "lng": 134.77,
+    "country": "Russia",
+    "category": "crater",
+    "hook": "Why is a hole in Siberia growing by tens of metres a year?",
+    "description": "A huge, tadpole-shaped slump in the Siberian forest, locals call it the “gateway to the underworld”.",
+    "whyStrange": "Clearing the forest let the permafrost thaw, and the ground collapsed. It exposes 650,000 years of frozen soil, with ancient animals inside.",
+    "status": "explained",
+    "scale": "Over 1 km long and growing",
+    "sizeKm": 1,
+    "era": "Opening since the 1960s",
+    "googleMapsUrl": "https://www.google.com/maps/@67.58,134.77,14z",
+    "zoom": 14,
+    "tags": [
+      "permafrost",
+      "climate",
+      "arctic"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/Batagaika_crater"
+    ],
+    "dateAdded": "2026-11-28"
+  },
+  {
+    "id": "kimberley-big-hole",
+    "name": "The Big Hole, Kimberley",
+    "lat": -28.7383,
+    "lng": 24.7583,
+    "country": "South Africa",
+    "category": "crater",
+    "hook": "Could this really have been dug by hand?",
+    "description": "An open mine dug largely with picks and shovels by up to 50,000 miners during a diamond rush.",
+    "whyStrange": "It produced 2,722 kg of diamonds and gave rise to the De Beers company. It is now partly flooded.",
+    "status": "explained",
+    "scale": "463 m wide, 240 m deep",
+    "sizeKm": 0.46,
+    "era": "Dug by hand 1871–1914",
+    "googleMapsUrl": "https://www.google.com/maps/@-28.7383,24.7583,16z",
+    "zoom": 16,
+    "tags": [
+      "mining",
+      "diamonds",
+      "pit"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/Big_Hole"
+    ],
+    "dateAdded": "2026-11-28"
+  },
+  {
+    "id": "chagan-atomic-lake",
+    "name": "Lake Chagan (Atomic Lake)",
+    "lat": 49.9353,
+    "lng": 79.0089,
+    "country": "Kazakhstan",
+    "category": "crater",
+    "hook": "Can a lake be made with a nuclear bomb?",
+    "description": "A circular lake at the Semipalatinsk test site, made by a nuclear explosion to test whether bombs could dig reservoirs.",
+    "whyStrange": "Soviet scientists planned to use nuclear blasts for civil engineering. The lake is still radioactive.",
+    "status": "explained",
+    "scale": "400 m crater",
+    "sizeKm": 0.4,
+    "era": "Blasted 15 January 1965",
+    "googleMapsUrl": "https://www.google.com/maps/@49.9353,79.0089,15z",
+    "zoom": 15,
+    "tags": [
+      "nuclear",
+      "cold-war",
+      "lake"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/Lake_Chagan"
+    ],
+    "dateAdded": "2026-11-28"
+  },
+  {
+    "id": "castle-bravo-crater",
+    "name": "Castle Bravo Crater, Bikini Atoll",
+    "lat": 11.6967,
+    "lng": 165.2717,
+    "country": "Marshall Islands",
+    "category": "crater",
+    "hook": "What made this dark hole in a Pacific reef?",
+    "description": "A deep blue hole in the reef of Bikini Atoll left by the largest US nuclear test ever conducted.",
+    "whyStrange": "The bomb yielded 15 megatons, two and a half times what was expected. Fallout reached inhabited islands and a Japanese fishing boat.",
+    "status": "explained",
+    "scale": "2 km wide, 76 m deep",
+    "sizeKm": 2,
+    "era": "Test of 1 March 1954",
+    "googleMapsUrl": "https://www.google.com/maps/@11.6967,165.2717,14z",
+    "zoom": 14,
+    "tags": [
+      "nuclear",
+      "cold-war",
+      "reef"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/Castle_Bravo"
+    ],
+    "dateAdded": "2026-11-28"
+  },
+  {
+    "id": "aorounga-crater",
+    "name": "Aorounga Crater",
+    "lat": 19.1,
+    "lng": 19.25,
+    "country": "Chad",
+    "category": "crater",
+    "hook": "Is this one crater — or a row of three?",
+    "description": "An eroded impact crater in the Sahara, scoured by wind into parallel ridges.",
+    "whyStrange": "Radar images from the Space Shuttle suggested two more buried craters in a row, hinting that a broken asteroid hit here.",
+    "status": "explained",
+    "scale": "12.6 km wide",
+    "sizeKm": 12.6,
+    "era": "Impact ~345 million years ago",
+    "googleMapsUrl": "https://www.google.com/maps/@19.1,19.25,12z",
+    "zoom": 12,
+    "tags": [
+      "impact",
+      "desert",
+      "visible-from-space"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/Aorounga_crater"
+    ],
+    "dateAdded": "2026-11-28"
+  },
+  {
+    "id": "marree-man",
+    "name": "Marree Man",
+    "lat": -29.5297,
+    "lng": 137.4656,
+    "country": "Australia",
+    "category": "geoglyph",
+    "hook": "Who secretly drew a 4 km man in the outback — and how?",
+    "description": "A huge outline of an Aboriginal hunter throwing a boomerang or stick, ploughed into a plateau in South Australia and spotted by a passing charter pilot.",
+    "whyStrange": "Nobody has ever admitted to making it. Anonymous faxes with American spellings pointed investigators in odd directions, and the case remains unsolved.",
+    "status": "unexplained",
+    "scale": "4.2 km tall — one of the largest figures ever drawn on Earth",
+    "sizeKm": 4.2,
+    "era": "Discovered 26 June 1998",
+    "googleMapsUrl": "https://www.google.com/maps/@-29.5297,137.4656,14z",
+    "zoom": 14,
+    "tags": [
+      "mystery",
+      "desert",
+      "outback",
+      "visible-from-space"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/Marree_Man"
+    ],
+    "dateAdded": "2026-11-28"
+  },
+  {
+    "id": "atacama-giant",
+    "name": "Atacama Giant",
+    "lat": -19.9486,
+    "lng": -69.6339,
+    "country": "Chile",
+    "category": "geoglyph",
+    "hook": "Was this desert giant an ancient calendar?",
+    "description": "A huge figure with a rectangular head and rays coming out of it, made of dark stones on the slope of Cerro Unita.",
+    "whyStrange": "One theory is that it worked as an astronomical calendar: the moon’s position relative to its head may have marked seasons for caravans crossing the desert.",
+    "status": "debated",
+    "scale": "119 m tall — the largest prehistoric human figure known",
+    "sizeKm": 0.12,
+    "era": "c. AD 1000–1400",
+    "googleMapsUrl": "https://www.google.com/maps/@-19.9486,-69.6339,16z",
+    "zoom": 16,
+    "tags": [
+      "desert",
+      "ancient",
+      "astronomy"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/Atacama_Giant"
+    ],
+    "dateAdded": "2026-11-28"
+  },
+  {
+    "id": "cerne-abbas-giant",
+    "name": "Cerne Abbas Giant",
+    "lat": 50.8137,
+    "lng": -2.4747,
+    "country": "United Kingdom",
+    "category": "geoglyph",
+    "hook": "How old is the rude chalk giant of Dorset?",
+    "description": "A naked giant with a club, cut into a chalk hillside in Dorset and famously anatomically correct.",
+    "whyStrange": "He was long thought prehistoric or Roman. Soil tests in 2021 suggested late Saxon, but historians still argue about who cut him and why.",
+    "status": "debated",
+    "scale": "55 m tall",
+    "sizeKm": 0.055,
+    "era": "Dated to c. AD 700–1100 in 2021",
+    "googleMapsUrl": "https://www.google.com/maps/@50.8137,-2.4747,17z",
+    "zoom": 17,
+    "tags": [
+      "chalk",
+      "hill-figure",
+      "ancient"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/Cerne_Abbas_Giant"
+    ],
+    "dateAdded": "2026-11-28"
+  },
+  {
+    "id": "long-man-of-wilmington",
+    "name": "Long Man of Wilmington",
+    "lat": 50.81,
+    "lng": 0.1878,
+    "country": "United Kingdom",
+    "category": "geoglyph",
+    "hook": "Who is the giant holding two staves on the South Downs?",
+    "description": "An outline of a figure holding two staffs, laid into the chalk of Windover Hill.",
+    "whyStrange": "Once thought prehistoric, the figure has been dated to the 1500s or 1600s. What it represents is unknown.",
+    "status": "debated",
+    "scale": "72 m tall",
+    "sizeKm": 0.07,
+    "era": "Probably 16th–17th century",
+    "googleMapsUrl": "https://www.google.com/maps/@50.81,0.1878,17z",
+    "zoom": 17,
+    "tags": [
+      "chalk",
+      "hill-figure",
+      "mystery"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/Long_Man_of_Wilmington"
+    ],
+    "dateAdded": "2026-11-28"
+  },
+  {
+    "id": "ushtogay-square",
+    "name": "Ushtogay Square (Steppe Geoglyphs)",
+    "lat": 50.8328,
+    "lng": 65.3267,
+    "country": "Kazakhstan",
+    "category": "geoglyph",
+    "hook": "Who built giant squares, crosses and swastikas across the Kazakh steppe?",
+    "description": "A square of earthen mounds, one of about 260 steppe geoglyphs spotted on Google Earth in 2007 by an economist.",
+    "whyStrange": "Some may be 8,000 years old, which would make them older than the Nazca lines. Their purpose is unknown; one idea is solar observatories.",
+    "status": "unexplained",
+    "scale": "287 m square of 101 mounds",
+    "sizeKm": 0.29,
+    "era": "Possibly c. 7000 BC",
+    "googleMapsUrl": "https://www.google.com/maps/@50.8328,65.3267,15z",
+    "zoom": 15,
+    "tags": [
+      "ancient",
+      "steppe",
+      "mystery",
+      "google-earth"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/Steppe_Geoglyphs"
+    ],
+    "dateAdded": "2026-11-28"
+  },
+  {
+    "id": "desert-breath",
+    "name": "Desert Breath",
+    "lat": 27.3786,
+    "lng": 33.6319,
+    "country": "Egypt",
+    "category": "art",
+    "hook": "Who left a giant spiral of cones in the Egyptian desert?",
+    "description": "Two interlocking spirals of sand cones and pits near the Red Sea, made by the Greek art group D.A.ST. Arteam.",
+    "whyStrange": "It was built to be slowly erased by the desert. Nearly 30 years later it is still faintly visible.",
+    "status": "explained",
+    "scale": "100,000 m² double spiral",
+    "sizeKm": 0.36,
+    "era": "Built 1997",
+    "googleMapsUrl": "https://www.google.com/maps/@27.3786,33.6319,17z",
+    "zoom": 17,
+    "tags": [
+      "desert",
+      "spiral",
+      "art"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/Desert_Breath"
+    ],
+    "dateAdded": "2026-11-28"
+  },
+  {
+    "id": "roden-crater",
+    "name": "Roden Crater",
+    "lat": 35.4225,
+    "lng": -111.2544,
+    "country": "United States",
+    "category": "art",
+    "hook": "Why has an artist spent 45 years hollowing out a volcano?",
+    "description": "An extinct cinder cone in Arizona that James Turrell is turning into a naked-eye observatory of tunnels and chambers.",
+    "whyStrange": "Its spaces are aligned to frame the sky and celestial events, some of which happen only once every 18.6 years.",
+    "status": "explained",
+    "scale": "A whole extinct volcano turned into an observatory",
+    "sizeKm": 0.8,
+    "era": "Under construction since 1979",
+    "googleMapsUrl": "https://www.google.com/maps/@35.4225,-111.2544,15z",
+    "zoom": 15,
+    "tags": [
+      "volcanic",
+      "astronomy",
+      "art"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/Roden_Crater"
+    ],
+    "dateAdded": "2026-11-28"
+  },
+  {
+    "id": "mano-del-desierto",
+    "name": "Mano del Desierto",
+    "lat": -24.1586,
+    "lng": -70.1564,
+    "country": "Chile",
+    "category": "art",
+    "hook": "Why is a giant hand reaching up out of the Atacama?",
+    "description": "A concrete hand by Mario Irarrázabal rising out of the desert beside the Pan-American Highway.",
+    "whyStrange": "It sits 75 km from the nearest town. The artist meant it to express injustice, loneliness and helplessness.",
+    "status": "explained",
+    "scale": "11 m tall",
+    "sizeKm": 0.011,
+    "era": "Built 1992",
+    "googleMapsUrl": "https://www.google.com/maps/@-24.1586,-70.1564,17z",
+    "zoom": 17,
+    "tags": [
+      "desert",
+      "sculpture",
+      "art"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/Mano_del_Desierto"
+    ],
+    "dateAdded": "2026-11-28"
+  },
+  {
+    "id": "svalbard-seed-vault",
+    "name": "Svalbard Global Seed Vault",
+    "lat": 78.2357,
+    "lng": 15.4912,
+    "country": "Norway",
+    "category": "installation",
+    "hook": "Where does humanity keep its backup for the end of the world?",
+    "description": "A tunnel into an Arctic mountain storing backup seeds of the world’s crops, kept at −18 °C.",
+    "whyStrange": "It is built to survive power cuts and sea-level rise. Its first withdrawal, in 2015, was by Syrian scientists after the war destroyed their gene bank.",
+    "status": "explained",
+    "scale": "Holds over 1.3 million seed samples",
+    "sizeKm": 0.15,
+    "era": "Opened 2008",
+    "googleMapsUrl": "https://www.google.com/maps/@78.2357,15.4912,17z",
+    "zoom": 17,
+    "tags": [
+      "arctic",
+      "doomsday",
+      "seeds"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/Svalbard_Global_Seed_Vault"
+    ],
+    "dateAdded": "2026-11-28"
+  },
+  {
+    "id": "pine-gap",
+    "name": "Pine Gap",
+    "lat": -23.799,
+    "lng": 133.737,
+    "country": "Australia",
+    "category": "installation",
+    "hook": "What are the giant golf balls in the middle of Australia listening to?",
+    "description": "A joint US–Australian satellite surveillance station near Alice Springs, full of white radomes.",
+    "whyStrange": "Officially it is a “joint defence facility”. Leaks suggest it controls spy satellites and helps target drone strikes.",
+    "status": "debated",
+    "scale": "About 40 radomes and antennas",
+    "sizeKm": 1.5,
+    "era": "Operating since 1970",
+    "googleMapsUrl": "https://www.google.com/maps/@-23.799,133.737,16z",
+    "zoom": 16,
+    "tags": [
+      "military",
+      "radome",
+      "secret",
+      "outback"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/Pine_Gap"
+    ],
+    "dateAdded": "2026-11-28"
+  },
+  {
+    "id": "menwith-hill",
+    "name": "RAF Menwith Hill",
+    "lat": 54.0089,
+    "lng": -1.6899,
+    "country": "United Kingdom",
+    "category": "installation",
+    "hook": "What is behind the giant golf balls in the Yorkshire Dales?",
+    "description": "A cluster of white radomes on the moors near Harrogate, operated for the US National Security Agency.",
+    "whyStrange": "It is believed to be one of the largest electronic listening stations in the world.",
+    "status": "debated",
+    "scale": "Over 30 radomes",
+    "sizeKm": 2,
+    "era": "Operating since 1954",
+    "googleMapsUrl": "https://www.google.com/maps/@54.0089,-1.6899,16z",
+    "zoom": 16,
+    "tags": [
+      "military",
+      "radome",
+      "secret",
+      "surveillance"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/RAF_Menwith_Hill"
+    ],
+    "dateAdded": "2026-11-28"
+  },
+  {
+    "id": "very-large-array",
+    "name": "Very Large Array",
+    "lat": 34.0784,
+    "lng": -107.6184,
+    "country": "United States",
+    "category": "installation",
+    "hook": "Why are 27 giant dishes standing in a Y in the New Mexico desert?",
+    "description": "Radio telescope dishes on rail tracks in a Y shape on the Plains of San Agustin.",
+    "whyStrange": "Working together they act like a single 36 km telescope. The dishes are moved along the tracks every few months to change its resolution.",
+    "status": "explained",
+    "scale": "27 dishes, each 25 m wide, spread across 36 km",
+    "sizeKm": 36,
+    "era": "Built 1973–1980",
+    "googleMapsUrl": "https://www.google.com/maps/@34.0784,-107.6184,13z",
+    "zoom": 13,
+    "tags": [
+      "telescope",
+      "astronomy",
+      "desert",
+      "science"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/Very_Large_Array"
+    ],
+    "dateAdded": "2026-11-28"
+  },
+  {
+    "id": "fast-telescope",
+    "name": "FAST Radio Telescope",
+    "lat": 25.6529,
+    "lng": 106.8566,
+    "country": "China",
+    "category": "installation",
+    "hook": "Why fill a mountain valley with a giant mirror?",
+    "description": "The world’s largest single-dish radio telescope, built into a natural karst sinkhole in Guizhou.",
+    "whyStrange": "Its 4,450 panels change shape to aim at different parts of the sky. About 9,000 nearby residents were moved to keep the area radio-quiet.",
+    "status": "explained",
+    "scale": "500 m dish — 30 football pitches",
+    "sizeKm": 0.5,
+    "era": "Completed 2016",
+    "googleMapsUrl": "https://www.google.com/maps/@25.6529,106.8566,16z",
+    "zoom": 16,
+    "tags": [
+      "telescope",
+      "astronomy",
+      "karst",
+      "science"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/Five-hundred-meter_Aperture_Spherical_Telescope"
+    ],
+    "dateAdded": "2026-11-28"
+  },
+  {
+    "id": "ivanpah-solar",
+    "name": "Ivanpah Solar Power Facility",
+    "lat": 35.5568,
+    "lng": -115.4685,
+    "country": "United States",
+    "category": "installation",
+    "hook": "Why do birds catch fire flying over this desert power plant?",
+    "description": "Three towers in the Mojave surrounded by huge rings of mirrors that focus sunlight on boilers.",
+    "whyStrange": "The focused light is so intense that birds flying through it can be singed. Workers call them “streamers”.",
+    "status": "explained",
+    "scale": "173,500 mirrors over 14 km²",
+    "sizeKm": 4,
+    "era": "Opened 2014",
+    "googleMapsUrl": "https://www.google.com/maps/@35.5568,-115.4685,14z",
+    "zoom": 14,
+    "tags": [
+      "solar",
+      "desert",
+      "energy"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/Ivanpah_Solar_Power_Facility"
+    ],
+    "dateAdded": "2026-11-28"
+  },
+  {
+    "id": "gemasolar",
+    "name": "Gemasolar",
+    "lat": 37.5603,
+    "lng": -5.3317,
+    "country": "Spain",
+    "category": "installation",
+    "hook": "Why does this solar plant look like a giant sunflower?",
+    "description": "A concentrated-solar power plant near Seville whose mirrors form a circle around a central tower.",
+    "whyStrange": "It stores heat in molten salt, so it was the first solar plant able to make electricity 24 hours a day.",
+    "status": "explained",
+    "scale": "2,650 mirrors in a 1.5 km circle",
+    "sizeKm": 1.5,
+    "era": "Opened 2011",
+    "googleMapsUrl": "https://www.google.com/maps/@37.5603,-5.3317,15z",
+    "zoom": 15,
+    "tags": [
+      "solar",
+      "energy",
+      "circle"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/Gemasolar_Thermosolar_Plant"
+    ],
+    "dateAdded": "2026-11-28"
+  },
+  {
+    "id": "kansas-center-pivots",
+    "name": "Center-Pivot Fields, Kansas",
+    "lat": 37.9,
+    "lng": -100.9,
+    "country": "United States",
+    "category": "installation",
+    "hook": "Why is the Great Plains covered in green polka dots?",
+    "description": "Thousands of circular fields near Garden City, each watered by a long sprinkler rotating around a central well.",
+    "whyStrange": "The wells draw from the Ogallala Aquifer, which is being drained far faster than rain can refill it.",
+    "status": "explained",
+    "scale": "Each circle about 800 m across",
+    "sizeKm": 0.8,
+    "era": "Spread from the 1950s",
+    "googleMapsUrl": "https://www.google.com/maps/@37.9,-100.9,12z",
+    "zoom": 12,
+    "tags": [
+      "farming",
+      "circles",
+      "water",
+      "visible-from-space"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/Center-pivot_irrigation"
+    ],
+    "dateAdded": "2026-11-28"
+  },
+  {
+    "id": "gagarins-start",
+    "name": "Gagarin’s Start, Baikonur",
+    "lat": 45.9203,
+    "lng": 63.3422,
+    "country": "Kazakhstan",
+    "category": "installation",
+    "hook": "Which launch pad sent the first satellite and the first human into space?",
+    "description": "Site 1 at the Baikonur Cosmodrome, with a huge flame pit dug into the steppe.",
+    "whyStrange": "Sputnik launched here in 1957, and Yuri Gagarin in 1961. Russia still rents the cosmodrome from Kazakhstan.",
+    "status": "explained",
+    "scale": "Launch pit about 250 m long",
+    "sizeKm": 0.5,
+    "era": "Used 1957–2019",
+    "googleMapsUrl": "https://www.google.com/maps/@45.9203,63.3422,16z",
+    "zoom": 16,
+    "tags": [
+      "space",
+      "rocket",
+      "cold-war"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/Gagarin's_Start"
+    ],
+    "dateAdded": "2026-11-28"
+  },
+  {
+    "id": "launch-complex-39a",
+    "name": "Launch Complex 39A",
+    "lat": 28.6083,
+    "lng": -80.6041,
+    "country": "United States",
+    "category": "installation",
+    "hook": "Where did humans leave for the Moon?",
+    "description": "A launch pad at Kennedy Space Center that sent Apollo 11 to the Moon, then the Space Shuttle, and now SpaceX rockets.",
+    "whyStrange": "Its octagon was built for the Saturn V. Rockets on it have carried more astronauts than any other pad.",
+    "status": "explained",
+    "scale": "Octagonal pad about 0.5 km wide",
+    "sizeKm": 0.5,
+    "era": "Built 1965",
+    "googleMapsUrl": "https://www.google.com/maps/@28.6083,-80.6041,16z",
+    "zoom": 16,
+    "tags": [
+      "space",
+      "rocket",
+      "moon"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/Kennedy_Space_Center_Launch_Complex_39A"
+    ],
+    "dateAdded": "2026-11-28"
+  },
+  {
+    "id": "cheyenne-mountain",
+    "name": "Cheyenne Mountain Complex",
+    "lat": 38.7442,
+    "lng": -104.8461,
+    "country": "United States",
+    "category": "installation",
+    "hook": "Why is there a military base inside a granite mountain?",
+    "description": "A Cold War command centre carved into a Colorado mountain behind 25-tonne blast doors.",
+    "whyStrange": "Its buildings sit on giant steel springs so they can ride out a nuclear blast. It still tracks objects in orbit.",
+    "status": "explained",
+    "scale": "Buildings on 1,319 giant springs inside a mountain",
+    "sizeKm": 0.5,
+    "era": "Operational since 1966",
+    "googleMapsUrl": "https://www.google.com/maps/@38.7442,-104.8461,16z",
+    "zoom": 16,
+    "tags": [
+      "military",
+      "cold-war",
+      "bunker"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/Cheyenne_Mountain_Complex"
+    ],
+    "dateAdded": "2026-11-28"
+  },
+  {
+    "id": "diego-garcia",
+    "name": "Diego Garcia",
+    "lat": -7.3133,
+    "lng": 72.4111,
+    "country": "British Indian Ocean Territory",
+    "category": "installation",
+    "hook": "Why was everyone moved off a tropical island?",
+    "description": "A remote, V-shaped coral atoll in the Indian Ocean hosting a large US–UK military base.",
+    "whyStrange": "Its Chagossian population was expelled to make way for the base. Sovereignty has been agreed to pass to Mauritius, with the base leased back.",
+    "status": "debated",
+    "scale": "V-shaped atoll 24 km long",
+    "sizeKm": 24,
+    "era": "Base built 1971",
+    "googleMapsUrl": "https://www.google.com/maps/@-7.3133,72.4111,11z",
+    "zoom": 11,
+    "tags": [
+      "military",
+      "atoll",
+      "island",
+      "remote"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/Diego_Garcia"
+    ],
+    "dateAdded": "2026-11-28"
+  },
+  {
+    "id": "coronado-swastika-building",
+    "name": "Coronado Naval Base Building",
+    "lat": 32.6766,
+    "lng": -117.1576,
+    "country": "United States",
+    "category": "structure",
+    "hook": "Why did the US Navy build a swastika — and spend $600,000 hiding it?",
+    "description": "A barracks complex at Naval Amphibious Base Coronado whose four L-shaped wings, seen from the air, form a swastika.",
+    "whyStrange": "Nobody noticed until Google Earth appeared. In 2007 the Navy spent $600,000 on landscaping and walkways to disguise the shape.",
+    "status": "explained",
+    "scale": "Four L-shaped wings, about 100 m across",
+    "sizeKm": 0.1,
+    "era": "Built 1967–1970",
+    "googleMapsUrl": "https://www.google.com/maps/@32.6766,-117.1576,18z",
+    "zoom": 18,
+    "tags": [
+      "military",
+      "pareidolia",
+      "google-earth"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/Naval_Amphibious_Base_Coronado"
+    ],
+    "dateAdded": "2026-11-28"
+  },
+  {
+    "id": "kijong-dong",
+    "name": "Kijŏng-dong (“Peace Village”)",
+    "lat": 37.9417,
+    "lng": 126.6528,
+    "country": "North Korea",
+    "category": "structure",
+    "hook": "Why does this village have no people — and a gigantic flagpole?",
+    "description": "A village just inside the Korean Demilitarized Zone, with a 160 m flagpole carrying a 270 kg flag.",
+    "whyStrange": "South Korea calls it a propaganda village of empty shells with painted windows. The flagpole was once the tallest in the world.",
+    "status": "debated",
+    "scale": "Flagpole 160 m tall",
+    "sizeKm": 1,
+    "era": "Built 1950s",
+    "googleMapsUrl": "https://www.google.com/maps/@37.9417,126.6528,16z",
+    "zoom": 16,
+    "tags": [
+      "border",
+      "propaganda",
+      "dmz"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/Kij%C5%8Fng-dong"
+    ],
+    "dateAdded": "2026-11-28"
+  },
+  {
+    "id": "sun-city-arizona",
+    "name": "Sun City, Arizona",
+    "lat": 33.6,
+    "lng": -112.27,
+    "country": "United States",
+    "category": "structure",
+    "hook": "Why is this town made of perfect circles?",
+    "description": "A retirement community near Phoenix laid out as circular streets wrapped around golf courses and shopping centres.",
+    "whyStrange": "It was one of America’s first planned retirement towns. Its circular layout keeps through-traffic out of the neighbourhoods.",
+    "status": "explained",
+    "scale": "Ringed neighbourhoods about 1.5 km wide",
+    "sizeKm": 4,
+    "era": "Founded 1960",
+    "googleMapsUrl": "https://www.google.com/maps/@33.6,-112.27,13z",
+    "zoom": 13,
+    "tags": [
+      "town-planning",
+      "circles",
+      "desert"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/Sun_City,_Arizona"
+    ],
+    "dateAdded": "2026-11-28"
+  },
+  {
+    "id": "nahalal",
+    "name": "Nahalal",
+    "lat": 32.6886,
+    "lng": 35.1972,
+    "country": "Israel",
+    "category": "structure",
+    "hook": "Why is this farming village laid out like a wagon wheel?",
+    "description": "A cooperative farming village where houses sit in an inner ring with fields fanning out behind them.",
+    "whyStrange": "Architect Richard Kauffmann designed it so every farmer had a house near the centre and a strip of land of equal size.",
+    "status": "explained",
+    "scale": "1 km circle",
+    "sizeKm": 1,
+    "era": "Founded 1921",
+    "googleMapsUrl": "https://www.google.com/maps/@32.6886,35.1972,15z",
+    "zoom": 15,
+    "tags": [
+      "town-planning",
+      "circles",
+      "farming"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/Nahalal"
+    ],
+    "dateAdded": "2026-11-28"
+  },
+  {
+    "id": "shibam",
+    "name": "Shibam",
+    "lat": 15.9264,
+    "lng": 48.6267,
+    "country": "Yemen",
+    "category": "structure",
+    "hook": "How did people build skyscrapers out of mud 500 years ago?",
+    "description": "A walled desert town of tightly packed mud-brick tower houses, called the “Manhattan of the Desert”.",
+    "whyStrange": "It is one of the oldest examples of building upwards, and it was built to protect residents from Bedouin raids and floods.",
+    "status": "explained",
+    "scale": "500 mud-brick towers up to 30 m tall",
+    "sizeKm": 0.5,
+    "era": "Mostly 16th century",
+    "googleMapsUrl": "https://www.google.com/maps/@15.9264,48.6267,17z",
+    "zoom": 17,
+    "tags": [
+      "mud-brick",
+      "desert",
+      "unesco",
+      "towers"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/Shibam"
+    ],
+    "dateAdded": "2026-11-28"
+  },
+  {
+    "id": "chand-baori",
+    "name": "Chand Baori",
+    "lat": 27.0072,
+    "lng": 76.6067,
+    "country": "India",
+    "category": "structure",
+    "hook": "Who built a well with 3,500 steps?",
+    "description": "A square stepwell in Rajasthan whose walls are a dizzying zigzag of staircases leading down to the water.",
+    "whyStrange": "Stepwells let people reach water whatever its level. The air at the bottom is several degrees cooler than at the surface.",
+    "status": "explained",
+    "scale": "3,500 steps, 13 storeys, 30 m deep",
+    "sizeKm": 0.035,
+    "era": "9th century",
+    "googleMapsUrl": "https://www.google.com/maps/@27.0072,76.6067,19z",
+    "zoom": 19,
+    "tags": [
+      "stepwell",
+      "water",
+      "ancient",
+      "geometry"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/Chand_Baori"
+    ],
+    "dateAdded": "2026-11-28"
+  },
+  {
+    "id": "lalibela-st-george",
+    "name": "Church of St George, Lalibela",
+    "lat": 12.0317,
+    "lng": 39.0411,
+    "country": "Ethiopia",
+    "category": "structure",
+    "hook": "How do you build a church by digging downwards?",
+    "description": "A church shaped like a cross, carved down into solid volcanic rock and standing in its own trench.",
+    "whyStrange": "It is one of eleven monolithic churches at Lalibela, each cut from a single block, said to have been built as a “New Jerusalem”.",
+    "status": "explained",
+    "scale": "25 m cross carved 12 m deep into rock",
+    "sizeKm": 0.025,
+    "era": "c. 13th century",
+    "googleMapsUrl": "https://www.google.com/maps/@12.0317,39.0411,19z",
+    "zoom": 19,
+    "tags": [
+      "church",
+      "rock-cut",
+      "unesco",
+      "ancient"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/Church_of_Saint_George,_Lalibela"
+    ],
+    "dateAdded": "2026-11-28"
+  },
+  {
+    "id": "stonehenge",
+    "name": "Stonehenge",
+    "lat": 51.1789,
+    "lng": -1.8262,
+    "country": "United Kingdom",
+    "category": "structure",
+    "hook": "Why did people drag stones 225 km to build this?",
+    "description": "A ring of standing stones on Salisbury Plain, aligned to the midsummer sunrise and midwinter sunset.",
+    "whyStrange": "Some bluestones came from Wales, and in 2024 the Altar Stone was traced to Scotland. Its purpose (temple, calendar or burial site) is still debated.",
+    "status": "debated",
+    "scale": "33 m stone circle inside a 110 m bank",
+    "sizeKm": 0.11,
+    "era": "c. 3000–2000 BC",
+    "googleMapsUrl": "https://www.google.com/maps/@51.1789,-1.8262,18z",
+    "zoom": 18,
+    "tags": [
+      "ancient",
+      "stones",
+      "astronomy",
+      "unesco"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/Stonehenge"
+    ],
+    "dateAdded": "2026-11-28"
+  },
+  {
+    "id": "gobekli-tepe",
+    "name": "Göbekli Tepe",
+    "lat": 37.2233,
+    "lng": 38.9224,
+    "country": "Turkey",
+    "category": "structure",
+    "hook": "Who built temples 6,000 years before Stonehenge?",
+    "description": "Rings of carved stone pillars on a hilltop, decorated with foxes, boars, vultures and scorpions.",
+    "whyStrange": "It was built by people thought to be hunter-gatherers, before farming and writing. That overturned ideas about what came first, cities or temples.",
+    "status": "debated",
+    "scale": "Stone pillars up to 5.5 m tall",
+    "sizeKm": 0.3,
+    "era": "c. 9500 BC",
+    "googleMapsUrl": "https://www.google.com/maps/@37.2233,38.9224,18z",
+    "zoom": 18,
+    "tags": [
+      "ancient",
+      "stones",
+      "unesco",
+      "mystery"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/G%C3%B6bekli_Tepe"
+    ],
+    "dateAdded": "2026-11-28"
+  },
+  {
+    "id": "nan-madol",
+    "name": "Nan Madol",
+    "lat": 6.8442,
+    "lng": 158.335,
+    "country": "Micronesia",
+    "category": "abandoned",
+    "hook": "How were 750,000 tonnes of basalt stacked on a reef?",
+    "description": "A ruined city of stone platforms built on a coral reef and linked by canals, called the “Venice of the Pacific”.",
+    "whyStrange": "It was the seat of the Saudeleur dynasty. How the huge basalt columns were moved is unknown; legend says sorcerers flew them in.",
+    "status": "debated",
+    "scale": "92 artificial islets",
+    "sizeKm": 1.5,
+    "era": "Built c. AD 1180–1628",
+    "googleMapsUrl": "https://www.google.com/maps/@6.8442,158.335,16z",
+    "zoom": 16,
+    "tags": [
+      "ancient",
+      "ruins",
+      "reef",
+      "unesco"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/Nan_Madol"
+    ],
+    "dateAdded": "2026-11-28"
+  },
+  {
+    "id": "ahu-tongariki",
+    "name": "Ahu Tongariki",
+    "lat": -27.1258,
+    "lng": -109.2769,
+    "country": "Chile",
+    "category": "structure",
+    "hook": "How did people move 80-tonne statues without wheels?",
+    "description": "The largest ceremonial platform on Rapa Nui (Easter Island), with fifteen moai standing with their backs to the sea.",
+    "whyStrange": "Experiments show the moai could be “walked” upright with ropes. A tsunami threw them inland in 1960, and they were re-erected in the 1990s.",
+    "status": "debated",
+    "scale": "15 moai on a 100 m platform",
+    "sizeKm": 0.2,
+    "era": "c. AD 1250–1650",
+    "googleMapsUrl": "https://www.google.com/maps/@-27.1258,-109.2769,17z",
+    "zoom": 17,
+    "tags": [
+      "ancient",
+      "statues",
+      "island",
+      "unesco"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/Ahu_Tongariki"
+    ],
+    "dateAdded": "2026-11-28"
+  },
+  {
+    "id": "runit-dome",
+    "name": "Runit Dome",
+    "lat": 11.5536,
+    "lng": 162.3478,
+    "country": "Marshall Islands",
+    "category": "structure",
+    "hook": "What is buried under the concrete “Tomb” on this atoll?",
+    "description": "A concrete cap over a nuclear test crater on Enewetak Atoll, holding about 85,000 m³ of radioactive debris.",
+    "whyStrange": "The crater was never lined, so the sea can seep in underneath, and rising sea levels threaten the cracked dome.",
+    "status": "explained",
+    "scale": "115 m concrete dome",
+    "sizeKm": 0.115,
+    "era": "Sealed 1980",
+    "googleMapsUrl": "https://www.google.com/maps/@11.5536,162.3478,17z",
+    "zoom": 17,
+    "tags": [
+      "nuclear",
+      "cold-war",
+      "island"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/Runit_Island"
+    ],
+    "dateAdded": "2026-11-28"
+  },
+  {
+    "id": "pripyat",
+    "name": "Pripyat",
+    "lat": 51.4045,
+    "lng": 30.0542,
+    "country": "Ukraine",
+    "category": "abandoned",
+    "hook": "What does a city look like after 40 years with nobody in it?",
+    "description": "A Soviet city built for Chernobyl workers, evacuated in a few hours after the reactor exploded.",
+    "whyStrange": "Its Ferris wheel never officially opened. Forest has reclaimed its streets, and wolves and wild horses now live there.",
+    "status": "explained",
+    "scale": "Home to 49,000 people",
+    "sizeKm": 3,
+    "era": "Evacuated 27 April 1986",
+    "googleMapsUrl": "https://www.google.com/maps/@51.4045,30.0542,15z",
+    "zoom": 15,
+    "tags": [
+      "nuclear",
+      "ghost-town",
+      "soviet"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/Pripyat"
+    ],
+    "dateAdded": "2026-11-28"
+  },
+  {
+    "id": "varosha",
+    "name": "Varosha",
+    "lat": 35.0983,
+    "lng": 33.96,
+    "country": "Cyprus",
+    "category": "abandoned",
+    "hook": "Why was a glamorous beach resort fenced off for 50 years?",
+    "description": "A quarter of Famagusta that was a celebrity resort until 1974, then sealed off by the Turkish army.",
+    "whyStrange": "For decades nobody could enter, and hotels stood with sunbeds still on their balconies. Parts reopened to visitors in 2020.",
+    "status": "explained",
+    "scale": "6 km² of empty hotels",
+    "sizeKm": 3,
+    "era": "Abandoned August 1974",
+    "googleMapsUrl": "https://www.google.com/maps/@35.0983,33.96,16z",
+    "zoom": 16,
+    "tags": [
+      "ghost-town",
+      "beach",
+      "border",
+      "conflict"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/Varosha,_Famagusta"
+    ],
+    "dateAdded": "2026-11-28"
+  },
+  {
+    "id": "craco",
+    "name": "Craco",
+    "lat": 40.3797,
+    "lng": 16.4397,
+    "country": "Italy",
+    "category": "abandoned",
+    "hook": "Why did a whole hilltop village slide into ruin?",
+    "description": "A medieval hill town in Basilicata, abandoned after landslides, an earthquake and a flood.",
+    "whyStrange": "It is a favourite film set and appears in “The Passion of the Christ” and “Quantum of Solace”.",
+    "status": "explained",
+    "scale": "Medieval village on a 400 m cliff",
+    "sizeKm": 0.5,
+    "era": "Abandoned 1963–1980",
+    "googleMapsUrl": "https://www.google.com/maps/@40.3797,16.4397,17z",
+    "zoom": 17,
+    "tags": [
+      "ghost-town",
+      "medieval",
+      "landslide"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/Craco"
+    ],
+    "dateAdded": "2026-11-28"
+  },
+  {
+    "id": "buzludzha",
+    "name": "Buzludzha Monument",
+    "lat": 42.7356,
+    "lng": 25.3936,
+    "country": "Bulgaria",
+    "category": "abandoned",
+    "hook": "Why is there a flying saucer on a Bulgarian mountain?",
+    "description": "A Communist Party congress hall shaped like a UFO on top of a 1,441 m peak, now a ruin.",
+    "whyStrange": "It was abandoned after communism fell and stripped of everything valuable. Its mosaics are being restored.",
+    "status": "explained",
+    "scale": "Saucer-shaped hall with a 70 m tower",
+    "sizeKm": 0.07,
+    "era": "Opened 1981, abandoned 1989",
+    "googleMapsUrl": "https://www.google.com/maps/@42.7356,25.3936,17z",
+    "zoom": 17,
+    "tags": [
+      "soviet",
+      "brutalism",
+      "mountain"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/Buzludzha_monument"
+    ],
+    "dateAdded": "2026-11-28"
+  },
+  {
+    "id": "teufelsberg",
+    "name": "Teufelsberg",
+    "lat": 52.4975,
+    "lng": 13.2408,
+    "country": "Germany",
+    "category": "abandoned",
+    "hook": "What lies under the Cold War spy domes in Berlin?",
+    "description": "An artificial hill made from the rubble of 400,000 Berlin buildings bombed in the Second World War, topped by a US listening station.",
+    "whyStrange": "Underneath is a Nazi military college that was too strong to demolish, so it was buried instead.",
+    "status": "explained",
+    "scale": "An 80 m hill made of rubble",
+    "sizeKm": 0.3,
+    "era": "Listening station 1963–1991",
+    "googleMapsUrl": "https://www.google.com/maps/@52.4975,13.2408,17z",
+    "zoom": 17,
+    "tags": [
+      "cold-war",
+      "radome",
+      "rubble",
+      "graffiti"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/Teufelsberg"
+    ],
+    "dateAdded": "2026-11-28"
+  },
+  {
+    "id": "kola-superdeep-borehole",
+    "name": "Kola Superdeep Borehole",
+    "lat": 69.3964,
+    "lng": 30.6086,
+    "country": "Russia",
+    "category": "abandoned",
+    "hook": "How deep have humans ever dug?",
+    "description": "The deepest artificial point on Earth, now capped with a rusty steel lid in a ruined Arctic research station.",
+    "whyStrange": "At 180 °C the rock behaved more like plastic and drilling stopped. Microscopic fossils were found 6 km down.",
+    "status": "explained",
+    "scale": "12,262 m deep but only 23 cm wide",
+    "sizeKm": 0.2,
+    "era": "Drilled 1970–1992",
+    "googleMapsUrl": "https://www.google.com/maps/@69.3964,30.6086,17z",
+    "zoom": 17,
+    "tags": [
+      "drilling",
+      "soviet",
+      "arctic",
+      "science"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/Kola_Superdeep_Borehole"
+    ],
+    "dateAdded": "2026-11-28"
+  },
+  {
+    "id": "centralia",
+    "name": "Centralia",
+    "lat": 40.8042,
+    "lng": -76.3403,
+    "country": "United States",
+    "category": "abandoned",
+    "hook": "Why has a town been on fire underground for 60 years?",
+    "description": "A Pennsylvania mining town abandoned because a coal-seam fire burns beneath it.",
+    "whyStrange": "Smoke still seeps from cracks in the ground. Experts estimate the fire could burn for another 250 years.",
+    "status": "explained",
+    "scale": "Fire across 1.6 km² of mine tunnels",
+    "sizeKm": 1.5,
+    "era": "Fire burning since 1962",
+    "googleMapsUrl": "https://www.google.com/maps/@40.8042,-76.3403,16z",
+    "zoom": 16,
+    "tags": [
+      "fire",
+      "mining",
+      "ghost-town"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/Centralia,_Pennsylvania"
+    ],
+    "dateAdded": "2026-11-28"
+  },
+  {
+    "id": "bodie",
+    "name": "Bodie",
+    "lat": 38.2122,
+    "lng": -119.0119,
+    "country": "United States",
+    "category": "abandoned",
+    "hook": "Why is a Wild West town frozen exactly as it was left?",
+    "description": "A gold-rush town in California’s Sierra Nevada, preserved in “arrested decay” with goods still on shelves.",
+    "whyStrange": "Rangers maintain it but do not restore it. Visitors who take a souvenir are said to suffer the “Bodie curse”.",
+    "status": "explained",
+    "scale": "About 110 buildings",
+    "sizeKm": 1,
+    "era": "Gold rush 1876–1880s",
+    "googleMapsUrl": "https://www.google.com/maps/@38.2122,-119.0119,17z",
+    "zoom": 17,
+    "tags": [
+      "ghost-town",
+      "gold-rush",
+      "wild-west"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/Bodie,_California"
+    ],
+    "dateAdded": "2026-11-28"
+  },
+  {
+    "id": "rubjerg-knude",
+    "name": "Rubjerg Knude Lighthouse",
+    "lat": 57.4492,
+    "lng": 9.7744,
+    "country": "Denmark",
+    "category": "abandoned",
+    "hook": "Why did Denmark put a lighthouse on wheels?",
+    "description": "A lighthouse on a cliff top, gradually swallowed by moving dunes and then threatened by the eroding cliff.",
+    "whyStrange": "In 2019 the whole tower was rolled 70 m inland on rails to keep it from falling into the sea.",
+    "status": "explained",
+    "scale": "23 m tower moved 70 m on rails",
+    "sizeKm": 0.1,
+    "era": "Lit 1900, closed 1968",
+    "googleMapsUrl": "https://www.google.com/maps/@57.4492,9.7744,17z",
+    "zoom": 17,
+    "tags": [
+      "dunes",
+      "coast",
+      "lighthouse"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/Rubjerg_Knude_Lighthouse"
+    ],
+    "dateAdded": "2026-11-28"
+  },
+  {
+    "id": "alang-shipbreaking",
+    "name": "Alang Ship-Breaking Yard",
+    "lat": 21.4066,
+    "lng": 72.1956,
+    "country": "India",
+    "category": "abandoned",
+    "hook": "Where do giant ships go to be torn apart?",
+    "description": "A stretch of Gujarat coast where ocean liners and tankers are driven onto the beach at high tide and cut up by hand.",
+    "whyStrange": "It breaks up a large share of the world’s old ships. Most of the work is done by hand, on open sand, without dry docks.",
+    "status": "explained",
+    "scale": "10 km of beach lined with ships",
+    "sizeKm": 10,
+    "era": "Since 1983",
+    "googleMapsUrl": "https://www.google.com/maps/@21.4066,72.1956,16z",
+    "zoom": 16,
+    "tags": [
+      "ships",
+      "coast",
+      "industry"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/Alang_Ship_Breaking_Yard"
+    ],
+    "dateAdded": "2026-11-28"
+  },
+  {
+    "id": "lun-ekranoplan",
+    "name": "Lun-class Ekranoplan",
+    "lat": 41.9408,
+    "lng": 48.3794,
+    "country": "Russia",
+    "category": "abandoned",
+    "hook": "What is a 380-tonne “Caspian Sea Monster” doing on a beach?",
+    "description": "A Soviet wing-in-ground-effect warship, part plane and part ship, now on the shore near Derbent in Dagestan.",
+    "whyStrange": "It skimmed metres above the sea at 500 km/h carrying six anti-ship missiles. When US analysts first saw these craft on spy-satellite images, they nicknamed them the “Caspian Sea Monster”.",
+    "status": "explained",
+    "scale": "74 m long, 8 jet engines",
+    "sizeKm": 0.074,
+    "era": "Built 1987; beached 2020",
+    "googleMapsUrl": "https://www.google.com/maps/@41.9408,48.3794,17z",
+    "zoom": 17,
+    "tags": [
+      "soviet",
+      "military",
+      "aircraft",
+      "beach"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/Lun-class_ekranoplan"
+    ],
+    "dateAdded": "2026-11-28"
+  },
+  {
+    "id": "arecibo-observatory",
+    "name": "Arecibo Observatory",
+    "lat": 18.3442,
+    "lng": -66.7528,
+    "country": "Puerto Rico (US)",
+    "category": "abandoned",
+    "hook": "What happened to the telescope that sent a message to the stars?",
+    "description": "A giant radio dish set into a karst sinkhole. In 2020 its 900-tonne platform fell onto it.",
+    "whyStrange": "In 1974 it beamed the Arecibo message towards a star cluster 25,000 light years away. It also starred in “GoldenEye”.",
+    "status": "explained",
+    "scale": "305 m dish in a sinkhole",
+    "sizeKm": 0.305,
+    "era": "Built 1963, collapsed 2020",
+    "googleMapsUrl": "https://www.google.com/maps/@18.3442,-66.7528,16z",
+    "zoom": 16,
+    "tags": [
+      "telescope",
+      "astronomy",
+      "karst",
+      "science"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/Arecibo_Telescope"
+    ],
+    "dateAdded": "2026-11-28"
+  },
+  {
+    "id": "fort-jefferson",
+    "name": "Fort Jefferson, Dry Tortugas",
+    "lat": 24.6285,
+    "lng": -82.8732,
+    "country": "United States",
+    "category": "fortification",
+    "hook": "Why is there a huge brick fortress on a tiny island in the sea?",
+    "description": "A hexagonal fort that fills a small island in the Gulf of Mexico, surrounded by a moat.",
+    "whyStrange": "It is the largest brick masonry structure in the Americas and was never finished. Lincoln’s assassination conspirators were imprisoned here.",
+    "status": "explained",
+    "scale": "16 million bricks, 110 km from Key West",
+    "sizeKm": 0.4,
+    "era": "Built 1846–1875",
+    "googleMapsUrl": "https://www.google.com/maps/@24.6285,-82.8732,16z",
+    "zoom": 16,
+    "tags": [
+      "fort",
+      "island",
+      "hexagon"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/Fort_Jefferson_(Florida)"
+    ],
+    "dateAdded": "2026-11-28"
+  },
+  {
+    "id": "goryokaku",
+    "name": "Goryōkaku",
+    "lat": 41.7969,
+    "lng": 140.7569,
+    "country": "Japan",
+    "category": "fortification",
+    "hook": "Why is there a European-style star fort in Japan?",
+    "description": "A five-pointed star fort in Hakodate, designed from Western military books after Japan opened to the world.",
+    "whyStrange": "In 1869 it was the last stronghold of the short-lived Republic of Ezo. Today it is a park with 1,600 cherry trees.",
+    "status": "explained",
+    "scale": "Star 600 m across",
+    "sizeKm": 0.6,
+    "era": "Completed 1866",
+    "googleMapsUrl": "https://www.google.com/maps/@41.7969,140.7569,16z",
+    "zoom": 16,
+    "tags": [
+      "fort",
+      "star",
+      "cherry-blossom"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/Gory%C5%8Dkaku"
+    ],
+    "dateAdded": "2026-11-28"
+  },
+  {
+    "id": "fort-boyard",
+    "name": "Fort Boyard",
+    "lat": 45.9997,
+    "lng": -1.2139,
+    "country": "France",
+    "category": "fortification",
+    "hook": "Why is a fort sitting in the middle of the sea?",
+    "description": "An oval stone fort on a sandbank between two islands off western France, now famous from a TV game show.",
+    "whyStrange": "It took 50 years to build. By the time it was finished, cannons could fire far enough that it was no longer needed.",
+    "status": "explained",
+    "scale": "68 × 31 m",
+    "sizeKm": 0.068,
+    "era": "Completed 1857",
+    "googleMapsUrl": "https://www.google.com/maps/@45.9997,-1.2139,18z",
+    "zoom": 18,
+    "tags": [
+      "fort",
+      "sea",
+      "tv"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/Fort_Boyard_(fortification)"
+    ],
+    "dateAdded": "2026-11-28"
+  },
+  {
+    "id": "palm-jumeirah",
+    "name": "Palm Jumeirah",
+    "lat": 25.1124,
+    "lng": 55.139,
+    "country": "United Arab Emirates",
+    "category": "artificial-island",
+    "hook": "How do you build a palm tree from 94 million m³ of sand?",
+    "description": "An artificial archipelago in the shape of a palm tree, with a crescent breakwater, off Dubai.",
+    "whyStrange": "Sand was sprayed into place from ships (“rainbowing”) and positioned using GPS. No concrete or steel was used in the islands.",
+    "status": "explained",
+    "scale": "5 × 5 km",
+    "sizeKm": 5,
+    "era": "Built 2001–2006",
+    "googleMapsUrl": "https://www.google.com/maps/@25.1124,55.139,13z",
+    "zoom": 13,
+    "tags": [
+      "island",
+      "dubai",
+      "visible-from-space"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/Palm_Jumeirah"
+    ],
+    "dateAdded": "2026-11-28"
+  },
+  {
+    "id": "kansai-airport",
+    "name": "Kansai International Airport",
+    "lat": 34.4347,
+    "lng": 135.244,
+    "country": "Japan",
+    "category": "artificial-island",
+    "hook": "Why is this airport slowly sinking into the sea?",
+    "description": "An airport built on an artificial island in Osaka Bay.",
+    "whyStrange": "The island has sunk over 12 m since construction as the seabed clay compresses. The terminal stands on jacks so it can be adjusted.",
+    "status": "explained",
+    "scale": "4 km long island — and sinking",
+    "sizeKm": 4,
+    "era": "Opened 1994",
+    "googleMapsUrl": "https://www.google.com/maps/@34.4347,135.244,13z",
+    "zoom": 13,
+    "tags": [
+      "island",
+      "airport",
+      "engineering"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/Kansai_International_Airport"
+    ],
+    "dateAdded": "2026-11-28"
+  },
+  {
+    "id": "uros-islands",
+    "name": "Uros Floating Islands",
+    "lat": -15.815,
+    "lng": -69.9725,
+    "country": "Peru",
+    "category": "artificial-island",
+    "hook": "How do you live on an island you have to rebuild every few weeks?",
+    "description": "Islands made of dried totora reeds floating on Lake Titicaca, home to the Uros people.",
+    "whyStrange": "The reeds rot from below, so new layers are added on top every few weeks. The islands were first built to escape conflict on shore.",
+    "status": "explained",
+    "scale": "About 120 reed islands",
+    "sizeKm": 0.05,
+    "era": "Pre-Inca origins",
+    "googleMapsUrl": "https://www.google.com/maps/@-15.815,-69.9725,16z",
+    "zoom": 16,
+    "tags": [
+      "island",
+      "lake",
+      "reeds",
+      "indigenous"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/Uru_people"
+    ],
+    "dateAdded": "2026-11-28"
+  },
+  {
+    "id": "fiery-cross-reef",
+    "name": "Fiery Cross Reef",
+    "lat": 9.5497,
+    "lng": 112.8897,
+    "country": "Disputed (South China Sea)",
+    "category": "artificial-island",
+    "hook": "How did a submerged reef become a military airbase in one year?",
+    "description": "A reef in the Spratly Islands turned into an artificial island with a runway, hangars and radar.",
+    "whyStrange": "Dredgers piled sand onto the reef to create the island. Ownership is claimed by China, Taiwan, Vietnam and the Philippines.",
+    "status": "debated",
+    "scale": "2.7 km² with a 3 km runway",
+    "sizeKm": 3,
+    "era": "Expanded 2014–2015",
+    "googleMapsUrl": "https://www.google.com/maps/@9.5497,112.8897,14z",
+    "zoom": 14,
+    "tags": [
+      "island",
+      "military",
+      "dispute",
+      "reef"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/Fiery_Cross_Reef"
+    ],
+    "dateAdded": "2026-11-28"
+  },
+  {
+    "id": "santa-cruz-del-islote",
+    "name": "Santa Cruz del Islote",
+    "lat": 9.7863,
+    "lng": -75.8596,
+    "country": "Colombia",
+    "category": "artificial-island",
+    "hook": "How do 1,200 people fit on an island the size of two football pitches?",
+    "description": "A tiny island off Colombia’s Caribbean coast that may be the most densely populated island in the world.",
+    "whyStrange": "It was extended with coral and rubbish over generations. There are no cars and no police, and fresh water arrives by navy boat.",
+    "status": "explained",
+    "scale": "1.2 hectares, about 1,200 people",
+    "sizeKm": 0.012,
+    "era": "Settled in the 1870s",
+    "googleMapsUrl": "https://www.google.com/maps/@9.7863,-75.8596,17z",
+    "zoom": 17,
+    "tags": [
+      "island",
+      "crowded",
+      "caribbean"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/Santa_Cruz_del_Islote"
+    ],
+    "dateAdded": "2026-11-28"
+  },
+  {
+    "id": "null-island",
+    "name": "Null Island",
+    "lat": 0,
+    "lng": 0,
+    "country": "International waters",
+    "category": "other",
+    "hook": "Why do millions of bad GPS records end up at 0°, 0°?",
+    "description": "The spot where the equator meets the prime meridian, in the Gulf of Guinea. All that is there is a weather buoy.",
+    "whyStrange": "Software that fails to geocode a place often defaults to 0,0, so “Null Island” is apparently the busiest place on Earth in many databases.",
+    "status": "explained",
+    "scale": "A single weather buoy",
+    "sizeKm": 0.003,
+    "era": "Named by cartographers c. 2011",
+    "googleMapsUrl": "https://www.google.com/maps/@0,0,6z",
+    "zoom": 6,
+    "tags": [
+      "joke",
+      "gps",
+      "ocean",
+      "data"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/Null_Island"
+    ],
+    "dateAdded": "2026-11-28"
+  },
+  {
+    "id": "point-nemo",
+    "name": "Point Nemo",
+    "lat": -48.8767,
+    "lng": -123.3933,
+    "country": "International waters",
+    "category": "other",
+    "hook": "Where is the loneliest point in the ocean — and why are spaceships buried there?",
+    "description": "The oceanic pole of inaccessibility, the point in the sea farthest from any land.",
+    "whyStrange": "The nearest humans are often astronauts on the ISS overhead. Space agencies crash old spacecraft here, including the Mir station.",
+    "status": "explained",
+    "scale": "2,688 km from the nearest land",
+    "sizeKm": 0.001,
+    "era": "Calculated in 1992",
+    "googleMapsUrl": "https://www.google.com/maps/@-48.8767,-123.3933,6z",
+    "zoom": 6,
+    "tags": [
+      "ocean",
+      "remote",
+      "space"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/Pole_of_inaccessibility"
+    ],
+    "dateAdded": "2026-11-28"
+  },
+  {
+    "id": "bir-tawil",
+    "name": "Bir Tawil",
+    "lat": 21.8667,
+    "lng": 33.7,
+    "country": "Unclaimed (Egypt / Sudan)",
+    "category": "other",
+    "hook": "Why does no country want this land?",
+    "description": "A trapezoid of desert between Egypt and Sudan that neither country claims.",
+    "whyStrange": "Two different border lines exist. Each country claims the one that gives it the more valuable Halaib Triangle, so Bir Tawil belongs to nobody.",
+    "status": "explained",
+    "scale": "2,060 km²",
+    "sizeKm": 50,
+    "era": "Unclaimed since 1902",
+    "googleMapsUrl": "https://www.google.com/maps/@21.8667,33.7,10z",
+    "zoom": 10,
+    "tags": [
+      "border",
+      "desert",
+      "terra-nullius"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/Bir_Tawil"
+    ],
+    "dateAdded": "2026-11-28"
+  },
+  {
+    "id": "baarle-hertog",
+    "name": "Baarle-Hertog & Baarle-Nassau",
+    "lat": 51.4417,
+    "lng": 4.9289,
+    "country": "Belgium / Netherlands",
+    "category": "other",
+    "hook": "Which country is your front door in?",
+    "description": "Two towns tangled together, with Belgian enclaves inside Dutch territory, and Dutch enclaves inside those.",
+    "whyStrange": "The border runs through houses, cafés and shops. A house’s nationality is decided by where its front door is.",
+    "status": "explained",
+    "scale": "22 Belgian enclaves inside the Netherlands",
+    "sizeKm": 2,
+    "era": "Borders from 12th-century treaties",
+    "googleMapsUrl": "https://www.google.com/maps/@51.4417,4.9289,17z",
+    "zoom": 17,
+    "tags": [
+      "border",
+      "enclave",
+      "town"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/Baarle-Hertog"
+    ],
+    "dateAdded": "2026-11-28"
+  },
+  {
+    "id": "pheasant-island",
+    "name": "Pheasant Island",
+    "lat": 43.3428,
+    "lng": -1.7653,
+    "country": "France / Spain",
+    "category": "other",
+    "hook": "Which island switches country every six months?",
+    "description": "An uninhabited island in the Bidasoa river that is French for half the year and Spanish for the other half.",
+    "whyStrange": "It was where the Treaty of the Pyrenees was signed in 1659. It is the world’s smallest condominium.",
+    "status": "explained",
+    "scale": "200 m long",
+    "sizeKm": 0.2,
+    "era": "Condominium since 1659",
+    "googleMapsUrl": "https://www.google.com/maps/@43.3428,-1.7653,18z",
+    "zoom": 18,
+    "tags": [
+      "border",
+      "island",
+      "treaty"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/Pheasant_Island"
+    ],
+    "dateAdded": "2026-11-28"
+  },
+  {
+    "id": "market-island",
+    "name": "Märket",
+    "lat": 60.3011,
+    "lng": 19.1311,
+    "country": "Finland / Sweden",
+    "category": "other",
+    "hook": "Why does the border cross this tiny island in a zigzag?",
+    "description": "A small rocky island in the Baltic, split between Finland and Sweden by an S-shaped border.",
+    "whyStrange": "A lighthouse was accidentally built on the Swedish side in 1885. In 1985 the border was redrawn so it was on the Finnish side without changing either country’s area.",
+    "status": "explained",
+    "scale": "350 m long",
+    "sizeKm": 0.35,
+    "era": "Border redrawn 1985",
+    "googleMapsUrl": "https://www.google.com/maps/@60.3011,19.1311,17z",
+    "zoom": 17,
+    "tags": [
+      "border",
+      "island",
+      "lighthouse"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/M%C3%A4rket"
+    ],
+    "dateAdded": "2026-11-28"
+  },
+  {
+    "id": "diomede-islands",
+    "name": "Diomede Islands",
+    "lat": 65.78,
+    "lng": -169,
+    "country": "Russia / United States",
+    "category": "other",
+    "hook": "Can you see tomorrow from here?",
+    "description": "Two islands in the Bering Strait, one Russian and one American, separated by the International Date Line.",
+    "whyStrange": "Big Diomede is almost a day ahead of Little Diomede, so they are nicknamed “Tomorrow Island” and “Yesterday Island”.",
+    "status": "explained",
+    "scale": "3.8 km apart, 21 hours apart",
+    "sizeKm": 10,
+    "era": "Border set 1867",
+    "googleMapsUrl": "https://www.google.com/maps/@65.78,-169,12z",
+    "zoom": 12,
+    "tags": [
+      "border",
+      "island",
+      "date-line",
+      "arctic"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/Diomede_Islands"
+    ],
+    "dateAdded": "2026-11-28"
+  },
+  {
+    "id": "bimini-road",
+    "name": "Bimini Road",
+    "lat": 25.7672,
+    "lng": -79.2797,
+    "country": "Bahamas",
+    "category": "other",
+    "hook": "Is this underwater road a remnant of Atlantis?",
+    "description": "A straight line of flat, rectangular limestone blocks under 5 m of water off North Bimini.",
+    "whyStrange": "Some claim it is a road or wall from a lost civilisation. Geologists say it is naturally cracked beachrock, but the debate refuses to die.",
+    "status": "debated",
+    "scale": "0.8 km line of limestone blocks",
+    "sizeKm": 0.8,
+    "era": "Found 1968",
+    "googleMapsUrl": "https://www.google.com/maps/@25.7672,-79.2797,17z",
+    "zoom": 17,
+    "tags": [
+      "underwater",
+      "atlantis",
+      "mystery"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/Bimini_Road"
+    ],
+    "dateAdded": "2026-11-28"
+  },
+  {
+    "id": "sajama-lines",
+    "name": "Sajama Lines",
+    "lat": -18.277,
+    "lng": -68.692,
+    "country": "Bolivia",
+    "category": "geoglyph",
+    "hook": "Who walked 16,000 km of perfectly straight lines across the Bolivian plateau?",
+    "description": "A web of thousands of straight paths cut into the high plateau around Sajama volcano, many running for kilometres without bending.",
+    "whyStrange": "They cover an area far larger than the Nazca lines. They are thought to be sacred pilgrimage routes linking shrines and burial towers, but nobody is sure.",
+    "status": "debated",
+    "scale": "About 16,000 km of dead-straight lines across 22,000 km²",
+    "sizeKm": 20,
+    "era": "Possibly c. AD 1000–1500",
+    "googleMapsUrl": "https://www.google.com/maps/@-18.277,-68.692,14z",
+    "zoom": 14,
+    "tags": [
+      "ancient",
+      "andes",
+      "lines",
+      "mystery"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/Sajama_Lines"
+    ],
+    "dateAdded": "2026-11-28"
   }
 ]

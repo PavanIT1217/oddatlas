@@ -1,6 +1,8 @@
+import expeditionsData from '../data/expeditions.json';
 import seed from '../data/places.json';
 import { dailyPick, formatKm, nextUnseen, related } from './core/discover';
 import type { Place } from './core/place';
+import { type Expedition, scaleReference } from './core/play';
 import { FieldLog } from './data/fieldLog';
 import { distanceKm } from './data/query';
 import { Catalogue, parseImport } from './data/store';
@@ -12,6 +14,8 @@ import { PlaceForm } from './ui/form';
 import { ListView } from './ui/listView';
 import { initTheme } from './ui/theme';
 import { Transmission } from './ui/transmission';
+import { Expeditions } from './ui/expeditions';
+import { GuessGame } from './ui/guess';
 
 type View = 'map' | 'list';
 const DESKTOP = matchMedia('(min-width: 960px)');
@@ -26,6 +30,8 @@ export class App {
   private readonly card: Card;
   private readonly form: PlaceForm;
   private readonly transmission: Transmission;
+  private readonly guess: GuessGame;
+  private readonly expeditions: Expeditions;
   private selected: Place | null = null;
 
   constructor() {
@@ -51,6 +57,7 @@ export class App {
       onShare: (p) => void this.share(p),
       onNext: () => this.next(),
       onPick: (id) => this.select(id),
+      onScale: (p) => this.toggleScale(p),
     });
     this.form = new PlaceForm({
       mapCenter: () => this.map.center(),
@@ -63,6 +70,16 @@ export class App {
       },
     });
     this.transmission = new Transmission((p) => this.select(p.id));
+    this.guess = new GuessGame(
+      () => this.catalogue.all(),
+      (id) => this.select(id),
+    );
+    this.expeditions = new Expeditions(
+      expeditionsData as Expedition[],
+      (id) => this.catalogue.get(id),
+      (id) => this.select(id, true, true),
+      (id) => this.log.has(id),
+    );
     this.catalogue.subscribe(() => this.refresh());
     this.bindChrome();
     this.bindReadout();
@@ -118,13 +135,15 @@ export class App {
     });
   }
 
-  private select(id: string, fly = true): void {
+  private select(id: string, fly = true, fromTour = false): void {
     const p = this.catalogue.get(id);
     if (!p) return;
+    if (!fromTour) this.expeditions.onSelect(id);
     if (this.transmission.visible) this.transmission.hide();
     this.selected = p;
     if (!DESKTOP.matches) this.setView('map');
     const first = this.log.add(p.id);
+    this.card.peek(false);
     this.showCard(p, first);
     this.map.focus(p, { fly, inset: this.card.inset() });
     this.list.setSelected(p.id);
@@ -148,6 +167,18 @@ export class App {
       total: all.length,
       related: related(p, all),
     });
+  }
+
+  private toggleScale(p: Place): void {
+    if (this.map.scaleShown) {
+      this.map.hideScale();
+      this.card.peek(false);
+      this.map.focus(p, { inset: this.card.inset() });
+      return;
+    }
+    const ref = scaleReference(p.sizeKm ?? 0.1);
+    this.card.peek(true);
+    this.map.showScale(p, ref, this.card.inset());
   }
 
   private deselect(): void {
@@ -224,6 +255,8 @@ export class App {
     byId('btn-add-top').addEventListener('click', () => this.form.open());
     byId('btn-random').addEventListener('click', () => this.next());
     byId('btn-scan').addEventListener('click', () => this.next());
+    byId('btn-guess').addEventListener('click', () => this.guess.open());
+    byId('btn-expeditions').addEventListener('click', () => this.expeditions.open());
 
     const menu = byId('menu');
     const menuBtn = byId<HTMLButtonElement>('btn-menu');
@@ -269,6 +302,8 @@ export class App {
         }
       }
       if (action === 'nearby') this.nearby();
+      if (action === 'guess') this.guess.open();
+      if (action === 'expeditions') this.expeditions.open();
       if (action === 'add') this.form.open();
       if (action === 'export') void this.exportCatalogue();
       if (action === 'import') fileInput.click();

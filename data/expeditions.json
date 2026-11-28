@@ -1,0 +1,50 @@
+[
+  {
+    "id": "cold-war-relics",
+    "title": "Cold War Relics",
+    "blurb": "Listening posts, test craters and launch pads left behind by the nuclear standoff.",
+    "stops": ["duga-radar", "teufelsberg", "sedan-crater", "chagan-atomic-lake", "castle-bravo-crater", "runit-dome", "gagarins-start", "cheyenne-mountain", "lun-ekranoplan"]
+  },
+  {
+    "id": "pink-and-blood-red",
+    "title": "Pink & Blood-Red Water",
+    "blurb": "Lakes, rivers and glaciers that are coloured by life you can't see.",
+    "stops": ["lake-hillier", "lake-retba", "hutt-lagoon", "great-salt-lake-causeway", "laguna-colorada", "lake-natron", "rio-tinto", "blood-falls", "lonar-lake"]
+  },
+  {
+    "id": "looks-fake-isnt",
+    "title": "Looks Man-Made, Isn't",
+    "blurb": "Perfect circles, hearts, faces and pyramids made by nature alone.",
+    "stops": ["richat-structure", "galesnjak", "badlands-guardian", "ellsworth-pyramid", "giants-causeway", "devils-tower", "great-blue-hole", "chocolate-hills"]
+  },
+  {
+    "id": "unsolved",
+    "title": "Still Unsolved",
+    "blurb": "Places where the experts still disagree, or have no answer at all.",
+    "stops": ["marree-man", "ushtogay-square", "gobi-desert-grids", "sajama-lines", "atacama-giant", "gobekli-tepe", "nan-madol", "bimini-road", "cerne-abbas-giant", "huangyangtan-terrain-model"]
+  },
+  {
+    "id": "holes-in-the-earth",
+    "title": "Holes in the Earth",
+    "blurb": "Mines, sinkholes and craters, from a 50 m blue hole to a 100 km impact scar.",
+    "stops": ["deans-blue-hole", "darvaza-gas-crater", "kimberley-big-hole", "mir-mine", "bingham-canyon-mine", "barringer-crater", "batagaika-crater", "kola-superdeep-borehole", "manicouagan"]
+  },
+  {
+    "id": "ghost-towns",
+    "title": "Ghost Towns",
+    "blurb": "Places people left in a hurry, and what moved in after them.",
+    "stops": ["kolmanskop", "hashima-island", "pripyat", "varosha", "craco", "bodie", "centralia", "buzludzha"]
+  },
+  {
+    "id": "lines-on-the-land",
+    "title": "Lines on the Land",
+    "blurb": "Figures and lines drawn on a scale only birds — and satellites — can appreciate.",
+    "stops": ["nazca-hummingbird", "uffington-white-horse", "cerne-abbas-giant", "long-man-of-wilmington", "atacama-giant", "marree-man", "sajama-lines", "spiral-jetty", "desert-breath"]
+  },
+  {
+    "id": "border-weirdness",
+    "title": "Border Weirdness",
+    "blurb": "Land nobody wants, islands that switch countries, and a front door that decides your nationality.",
+    "stops": ["bir-tawil", "pheasant-island", "baarle-hertog", "market-island", "diomede-islands", "rockall", "kijong-dong", "null-island"]
+  }
+]

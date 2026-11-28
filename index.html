@@ -66,6 +66,8 @@
         </button>
         <div id="menu" class="menu" role="menu" hidden>
           <button role="menuitem" type="button" data-action="today">Today’s transmission</button>
+          <button role="menuitem" type="button" data-action="guess">Guess the anomaly</button>
+          <button role="menuitem" type="button" data-action="expeditions">Expeditions</button>
           <button role="menuitem" type="button" data-action="nearby">Nearest anomaly to me</button>
           <button role="menuitem" type="button" data-action="add">Add a place</button>
           <button role="menuitem" type="button" data-action="export">Export catalogue (JSON)</button>
@@ -87,6 +89,10 @@
           <div class="tile"><dt>Logged</dt><dd id="stat-logged">—</dd></div>
           <div class="tile"><dt>Unsolved</dt><dd id="stat-unsolved">—</dd></div>
         </dl>
+        <div class="modes">
+          <button id="btn-guess" type="button" class="mode"><b>Guess the anomaly</b><small>Daily 5-target scan</small></button>
+          <button id="btn-expeditions" type="button" class="mode"><b>Expeditions</b><small>Guided tours</small></button>
+        </div>
         <div class="filters">
           <label class="search">
             <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-search" /></svg>
@@ -126,6 +132,7 @@
         <div class="hud-overlay" aria-hidden="true"><span class="crosshair"></span></div>
         <div id="readout" class="readout" aria-hidden="true"></div>
         <aside id="transmission" class="transmission" hidden aria-labelledby="tx-title"></aside>
+        <div id="tour" class="tour" hidden role="region" aria-label="Expedition"></div>
         <article id="card" class="card" hidden aria-live="polite"></article>
       </section>
     </main>
@@ -172,6 +179,29 @@
           <button class="btn ghost" value="cancel" formnovalidate>Cancel</button>
           <button id="form-submit" class="btn primary" value="save">Save place</button>
         </footer>
+      </form>
+    </dialog>
+
+    <dialog id="guess-dialog" class="dialog guess" aria-label="Guess the anomaly">
+      <form method="dialog">
+        <header class="dialog-head">
+          <h2>Guess the anomaly</h2>
+          <button class="icon-btn" value="close" aria-label="Close"><svg viewBox="0 0 24 24"><use href="#i-x" /></svg></button>
+        </header>
+        <div id="guess-body" class="dialog-body"></div>
+      </form>
+    </dialog>
+
+    <dialog id="expeditions-dialog" class="dialog" aria-labelledby="exp-title">
+      <form method="dialog">
+        <header class="dialog-head">
+          <h2 id="exp-title">Expeditions</h2>
+          <button class="icon-btn" value="close" aria-label="Close"><svg viewBox="0 0 24 24"><use href="#i-x" /></svg></button>
+        </header>
+        <div class="dialog-body">
+          <p class="small">Guided tours through the atlas. The map flies from stop to stop; each card tells the story.</p>
+          <ul id="expeditions-list" class="expeditions"></ul>
+        </div>
       </form>
     </dialog>
 

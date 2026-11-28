@@ -1,0 +1,148 @@
+import L from 'leaflet';
+import { dayNumber } from '../core/discover';
+import type { Place } from '../core/place';
+import { type Round, guessRounds, resultLine } from '../core/play';
+import { SATELLITE_URL, SATELLITE_ATTRIBUTION } from '../map/mapView';
+import { shareText } from '../platform/files';
+import { byId, h, svgIcon, toast } from './dom';
+
+const KEY = 'oddatlas:guess';
+
+/**
+ * Guess the anomaly: five satellite crops, four names each. The daily game is the same for everyone
+ * (seeded by date) and its result can be shared as an emoji line.
+ */
+export class GuessGame {
+  private readonly dialog = byId<HTMLDialogElement>('guess-dialog');
+  private readonly body = byId('guess-body');
+  private map: L.Map | null = null;
+  private rounds: Round[] = [];
+  private hits: boolean[] = [];
+  private daily = true;
+
+  constructor(
+    private readonly places: () => Place[],
+    private readonly onExplore: (id: string) => void,
+  ) {
+    this.dialog.addEventListener('close', () => {
+      this.map?.remove();
+      this.map = null;
+    });
+  }
+
+  open(daily = true): void {
+    this.daily = daily;
+    const today = new Date().toISOString().slice(0, 10);
+    this.rounds = guessRounds(this.places(), daily ? `daily:${today}` : `free:${Math.random()}`);
+    this.hits = [];
+    if (!this.dialog.open) this.dialog.showModal();
+    const played = daily ? this.playedToday() : null;
+    if (played) this.renderResult(played);
+    else this.renderRound();
+  }
+
+  private renderRound(): void {
+    const i = this.hits.length;
+    const round = this.rounds[i];
+    const mapEl = h('div', { class: 'guess-map', role: 'img', 'aria-label': 'Satellite view of the mystery place' });
+    const choices = round.choices.map((c) => {
+      const b = h('button', { type: 'button', class: 'guess-choice' }, c.name);
+      b.addEventListener('click', () => this.answer(c, choices, round));
+      return b;
+    });
+    this.body.replaceChildren(
+      h('div', { class: 'guess-head' }, h('span', {}, `${this.daily ? `Daily scan #${dayNumber(new Date())}` : 'Free scan'} · Target ${i + 1}/${this.rounds.length}`), h('span', { class: 'guess-score' }, resultLine(this.hits))),
+      mapEl,
+      h('p', { class: 'guess-q' }, 'What are you looking at?'),
+      h('div', { class: 'guess-choices' }, ...choices),
+      h('div', { id: 'guess-reveal', class: 'guess-reveal', 'aria-live': 'polite' }),
+    );
+    this.map?.remove();
+    this.map = L.map(mapEl, { zoomControl: false, attributionControl: true, center: [round.answer.lat, round.answer.lng], zoom: round.answer.zoom, minZoom: 3 });
+    L.tileLayer(SATELLITE_URL, { maxZoom: 19, maxNativeZoom: 18, attribution: SATELLITE_ATTRIBUTION }).addTo(this.map);
+    L.control.zoom({ position: 'topright' }).addTo(this.map);
+    requestAnimationFrame(() => this.map?.invalidateSize());
+    choices[0].focus({ preventScroll: true });
+  }
+
+  private answer(choice: Place, buttons: HTMLButtonElement[], round: Round): void {
+    const ok = choice.id === round.answer.id;
+    this.hits.push(ok);
+    buttons.forEach((b, i) => {
+      b.disabled = true;
+      if (round.choices[i].id === round.answer.id) b.classList.add('right');
+      else if (round.choices[i].id === choice.id) b.classList.add('wrong');
+    });
+    const last = this.hits.length === this.rounds.length;
+    const next = h('button', { type: 'button', class: 'btn primary' }, last ? 'See result' : 'Next target', svgIcon('i-arrow'));
+    next.addEventListener('click', () => (last ? this.finish() : this.renderRound()));
+    byId('guess-reveal').replaceChildren(
+      h(
+        'div',
+        {},
+        h('p', { class: ok ? 'ok' : 'err' }, ok ? 'Correct — ' : 'Not quite — ', h('b', {}, round.answer.name), `, ${round.answer.country}.`),
+        round.answer.hook ? h('p', { class: 'small' }, round.answer.hook) : null,
+      ),
+      next,
+    );
+    this.map?.flyTo([round.answer.lat, round.answer.lng], Math.max(3, round.answer.zoom - 4), { duration: 1.2 });
+    next.focus({ preventScroll: true });
+  }
+
+  private finish(): void {
+    const result = { date: new Date().toISOString().slice(0, 10), hits: this.hits, ids: this.rounds.map((r) => r.answer.id) };
+    if (this.daily) {
+      try {
+        localStorage.setItem(KEY, JSON.stringify(result));
+      } catch {
+        /* ignore */
+      }
+    }
+    this.renderResult(result);
+  }
+
+  private renderResult(r: { hits: boolean[]; ids: string[] }): void {
+    this.map?.remove();
+    this.map = null;
+    const score = r.hits.filter(Boolean).length;
+    const line = resultLine(r.hits);
+    const title = this.daily ? `OddAtlas daily scan #${dayNumber(new Date())}` : 'OddAtlas free scan';
+    const share = h('button', { type: 'button', class: 'btn primary' }, 'Share result');
+    share.addEventListener('click', async () => {
+      const res = await shareText(`${title}: ${score}/${r.hits.length}\n${line}`, location.origin + location.pathname);
+      if (res === 'copied') toast('Result copied');
+    });
+    const again = h('button', { type: 'button', class: 'btn ghost' }, 'Free play');
+    again.addEventListener('click', () => this.open(false));
+    const places = this.places();
+    this.body.replaceChildren(
+      h('div', { class: 'guess-head' }, h('span', {}, title)),
+      h('div', { class: 'guess-result' }, h('div', { class: 'guess-big' }, `${score}/${r.hits.length}`), h('div', { class: 'guess-line' }, line)),
+      h('p', { class: 'small' }, this.daily ? 'A new daily scan arrives at midnight UTC. Explore today’s targets:' : 'Explore these targets:'),
+      h(
+        'ul',
+        { class: 'guess-list' },
+        ...r.ids.map((id, i) => {
+          const p = places.find((x) => x.id === id);
+          if (!p) return null;
+          const b = h('button', { type: 'button' }, r.hits[i] ? '🟩 ' : '🟥 ', p.name);
+          b.addEventListener('click', () => {
+            this.dialog.close();
+            this.onExplore(p.id);
+          });
+          return h('li', {}, b);
+        }),
+      ),
+      h('div', { class: 'tx-actions' }, share, again),
+    );
+  }
+
+  private playedToday(): { hits: boolean[]; ids: string[] } | null {
+    try {
+      const r = JSON.parse(localStorage.getItem(KEY) ?? 'null');
+      return r?.date === new Date().toISOString().slice(0, 10) && Array.isArray(r.hits) ? r : null;
+    } catch {
+      return null;
+    }
+  }
+}

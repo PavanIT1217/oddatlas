@@ -17,7 +17,6 @@ export interface TileSource {
   attribution: string;
   maxNativeZoom: number;
   tileSize?: number;
-  zoomOffset?: number;
 }
 
 export const satellite: TileSource = LICENSED
@@ -45,7 +44,6 @@ export function streets(dark: boolean): TileSource {
     attribution: `${ESRI_ATTR} | Esri, TomTom, Garmin, FAO, NOAA, USGS, &copy; OpenStreetMap contributors, and the GIS User Community`,
     maxNativeZoom: 22,
     tileSize: 512,
-    zoomOffset: -1,
   };
 }
 

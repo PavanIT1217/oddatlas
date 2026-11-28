@@ -103,10 +103,22 @@ function seoCatalogue(): Plugin {
   };
 }
 
+/** Production bundles must use the licensed (keyed) Esri tile services — see src/map/tiles.ts. */
+function requireTileKey(): Plugin {
+  return {
+    name: 'oddatlas-require-tile-key',
+    apply: 'build',
+    configResolved(c) {
+      if (c.mode === 'production' && !c.env.VITE_ARCGIS_API_KEY && !process.env.ODDATLAS_ALLOW_KEYLESS)
+        throw new Error('VITE_ARCGIS_API_KEY is not set. Put it in .env.local (or set ODDATLAS_ALLOW_KEYLESS=1 for a throwaway local build).');
+    },
+  };
+}
+
 export default defineConfig({
   // Absolute paths: place pages live at /place/<id>/. Capacitor serves dist from its own root, so this works there too.
   base: '/',
-  plugins: [seoCatalogue()],
+  plugins: [requireTileKey(), seoCatalogue()],
   build: { target: 'es2020', sourcemap: true },
   test: { include: ['tests/**/*.test.ts'], environment: 'node' },
 });

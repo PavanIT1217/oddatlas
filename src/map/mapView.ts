@@ -5,9 +5,11 @@ import 'leaflet.markercluster/dist/MarkerCluster.css';
 import type { Place } from '../core/place';
 import type { ScaleRef } from '../core/play';
 
-const STREET_URL = 'https://tile.openstreetmap.org/{z}/{x}/{y}.png';
-export const SATELLITE_URL = 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}';
-export const SATELLITE_ATTRIBUTION = 'Imagery &copy; Esri, Maxar, Earthstar Geographics, and the GIS User Community';
+import { LICENSED, type TileSource, isDark, satellite, streets } from './tiles';
+
+const layer = (s: TileSource, className?: string) =>
+  L.tileLayer(s.url, { maxZoom: 19, maxNativeZoom: s.maxNativeZoom, tileSize: s.tileSize ?? 256, zoomOffset: s.zoomOffset ?? 0, attribution: s.attribution, className });
+export const satelliteLayer = () => layer(satellite);
 
 /** Leaflet map with clustered place markers and a street / satellite toggle. */
 export class MapView {
@@ -25,16 +27,11 @@ export class MapView {
     onBackgroundClick: () => void,
     private readonly isLogged: (id: string) => boolean = () => false,
   ) {
-    this.street = L.tileLayer(STREET_URL, {
-      maxZoom: 19,
-      className: 'tiles-street',
-      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
-    });
-    this.satellite = L.tileLayer(SATELLITE_URL, {
-      maxZoom: 19,
-      maxNativeZoom: 18,
-      attribution: SATELLITE_ATTRIBUTION,
-    });
+    // Licensed Esri streets come in dark and light styles; the keyless dev fallback (OSM) is tinted by CSS.
+    this.street = layer(streets(isDark()), LICENSED ? undefined : 'tiles-street');
+    this.satellite = layer(satellite);
+    if (LICENSED)
+      new MutationObserver(() => this.street.setUrl(streets(isDark()).url)).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
     this.map = L.map(el, {
       center: [20, 10],
       zoom: 2,

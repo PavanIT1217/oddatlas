@@ -1,40 +1,38 @@
 # OddAtlas
 
 [![CI](https://github.com/PavanIT1217/oddatlas/actions/workflows/ci.yml/badge.svg)](https://github.com/PavanIT1217/oddatlas/actions/workflows/ci.yml)
-[![Deploy](https://github.com/PavanIT1217/oddatlas/actions/workflows/deploy-pages.yml/badge.svg)](https://github.com/PavanIT1217/oddatlas/actions/workflows/deploy-pages.yml)
+[![Deploy](https://github.com/PavanIT1217/oddatlas/actions/workflows/deploy.yml/badge.svg)](https://github.com/PavanIT1217/oddatlas/actions/workflows/deploy.yml)
 
-**A catalogue of strange, surprising places on Earth that you can browse on a map and keep adding to.**
+**An atlas of the strangest places on Earth, seen from orbit: a daily mystery, a satellite quiz, guided expeditions.**
 Geoglyphs, bizarre landforms, abandoned structures, pink lakes, burning craters and mysterious
 installations — every one visible from above. Live: **https://oddatlas.web.app/**
 
 Vite + TypeScript + Leaflet, OpenStreetMap tiles plus an Esri World Imagery satellite layer, no API keys
 and no backend. Ships as a website, an installable PWA and iOS / Android apps (Capacitor).
 
-| Map | Target card | List | Daylight theme | Add a place |
+| Daily transmission | Target card | List | Guess the anomaly | Expedition |
 | --- | --- | --- | --- | --- |
-| ![Map](docs/screenshots/mobile-map.png) | ![Card](docs/screenshots/mobile-card.png) | ![List](docs/screenshots/mobile-list.png) | ![Daylight](docs/screenshots/mobile-daylight.png) | ![Add](docs/screenshots/mobile-add.png) |
+| ![Transmission](docs/screenshots/mobile-transmission.jpg) | ![Card](docs/screenshots/mobile-card.jpg) | ![List](docs/screenshots/mobile-list.jpg) | ![Guess](docs/screenshots/mobile-guess.jpg) | ![Expedition](docs/screenshots/mobile-expedition.jpg) |
 
-![Desktop](docs/screenshots/desktop-place.png)
+![iPad](docs/screenshots/ipad-place.jpg)
 
 ## Features
 
-- **Map** with clustered markers. Tapping one opens its card and flies to the spot at the right zoom in
-  **satellite view** (Esri World Imagery; toggle back to OpenStreetMap any time).
-- **List** with full-text search (accent-insensitive, across name, country, description and tags),
-  category and tag filters, and sorting by name, newest, country, category or distance from the map centre.
-- **Add, edit and delete** places. Paste a Google Maps link — `@lat,lng,17z`, satellite `…,850m` views,
-  `/place/…/!3d…!4d…` pins, `?q=lat,lng`, or plain `lat, lng` — and the coordinates and zoom fill in.
-  Changes are saved in `localStorage` as an overlay on the seed data, so new seed places still arrive.
-- **Export / import** the whole catalogue as JSON (merge or replace), validated on the way in.
-- **Random strange place** button.
-- **Deep links**: `?place=richat-structure`.
-- **HUD design**: a mission-control look — deep-space navy, cyan telemetry lines, corner brackets,
-  a map crosshair with live LAT/LNG/ZOOM readout, "target locked" cards with coordinate tiles,
-  three-letter class codes (`GEO`, `H2O`, `CRT`…) and catalogue telemetry tiles. Dark HUD by default,
-  plus a **daylight** (light) variant and **auto** (follows the device); street tiles are re-tinted in dark mode.
-- **Mobile-first** layout (bottom navigation, bottom-sheet card), side-by-side list + map on desktop.
-- **SEO**: at build time the seed catalogue is baked into `index.html` as JSON-LD (`ItemList` of
-  `TouristAttraction`s with coordinates) and a crawlable list; per-place URLs are in `sitemap.xml`.
+- **133 places in 62 countries**, each checked against satellite imagery and linked to a source. Every place opens
+  with a **teaser question**, then the reveal, and says whether it's **explained, debated or unexplained**, how big
+  it is (with a human-scale comparison) and when it formed or was built.
+- **Incoming transmission:** a daily anomaly, the same for everyone, posed as a question over the map.
+- **Scan:** jump to a place you haven't seen yet. Your **field log** remembers what you've opened.
+- **Guess the anomaly:** a daily five-target satellite quiz with a shareable emoji result, plus free play.
+- **Expeditions:** eight guided tours (Cold War relics, pink and blood-red water, ghost towns, unsolved…).
+- **Compare scale:** lay a football pitch, Central Park, Manhattan or Greater London next to a place at true scale.
+- **Next signals:** related places on every card (nearest, shared tags, fellow mysteries).
+- **List** with search, class / mystery-status / tag filters and sorting; **nearest anomaly to me**.
+- **Add your own places** from a Google Maps link, export/import your atlas, and submit finds to the shared atlas
+  as a pre-filled GitHub issue. Remove anything with undo.
+- **A page per place** (`/place/<id>/`) with its own link-preview image, JSON-LD and sitemap entry.
+- **App links:** `oddatlas://place/<id>`, `oddatlas://today`, `oddatlas://play/guess`, `oddatlas://expedition/<id>`.
+- HUD design, dark by default with a daylight theme; bundled fonts (works offline); no account, ads or tracking.
 
 ## Getting started
 
@@ -140,7 +138,7 @@ src/
   platform/              file save / share (web + native)
 tests/                   Vitest unit tests
 android/ ios/            Capacitor native projects
-.github/                 CI (schema validation, tests, build, Android), Pages deploy, store releases, templates
+.github/                 CI (schema validation, tests, build, e2e, Android), Firebase deploy, templates
 ```
 
 ## Attribution
@@ -150,8 +148,9 @@ Earthstar Geographics and the GIS User Community. "Open in Google Maps" links go
 
 ## Deployment
 
-Pushing to `main` validates the data, runs the tests and deploys to GitHub Pages
-(Settings → Pages → Source: **GitHub Actions**).
+Website: see *Hosting* above (Firebase, deployed by CI on every push to `main`).
+Apps: [docs/MOBILE_RELEASE.md](docs/MOBILE_RELEASE.md) (built and uploaded from this Mac, like PaperKid) and
+[docs/store-listing.md](docs/store-listing.md).
 
 ## License
 

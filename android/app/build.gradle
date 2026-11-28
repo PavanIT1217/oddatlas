@@ -1,15 +1,20 @@
 apply plugin: 'com.android.application'
 
+// Upload key for Google Play. android/key.properties is written just for a release build from
+// ~/oddatlas-signing/android/ and deleted afterwards (see docs/MOBILE_RELEASE.md); never committed.
+def keyProps = new Properties()
+def keyPropsFile = rootProject.file('key.properties')
+if (keyPropsFile.exists()) keyPropsFile.withInputStream { keyProps.load(it) }
+
 android {
-    namespace = "io.github.pavanit1217.oddatlas"
+    namespace = "com.webappslab.oddatlas"
     compileSdk = rootProject.ext.compileSdkVersion
     defaultConfig {
-        applicationId "io.github.pavanit1217.oddatlas"
+        applicationId "com.webappslab.oddatlas"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
-        // CI passes VERSION_CODE (e.g. the workflow run number) so every upload is unique.
-        versionCode = (System.getenv("VERSION_CODE") ?: "1") as Integer
-        versionName = System.getenv("VERSION_NAME") ?: "1.0.0"
+        versionCode 1
+        versionName "1.0"
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         aaptOptions {
              // Files and dirs to omit from the packaged assets dir, modified to accommodate modern web apps.
@@ -19,23 +24,22 @@ android {
     }
     signingConfigs {
         release {
-            // Populated in CI from repository secrets (see docs/MOBILE_RELEASE.md).
-            def keystorePath = System.getenv("ANDROID_KEYSTORE_PATH")
-            if (keystorePath) {
-                storeFile file(keystorePath)
-                storePassword System.getenv("ANDROID_KEYSTORE_PASSWORD")
-                keyAlias System.getenv("ANDROID_KEY_ALIAS")
-                keyPassword System.getenv("ANDROID_KEY_PASSWORD")
+            if (keyPropsFile.exists()) {
+                storeFile file(keyProps['storeFile'])
+                storePassword keyProps['storePassword']
+                keyAlias keyProps['keyAlias']
+                keyPassword keyProps['keyPassword']
             }
         }
     }
     buildTypes {
         release {
-            if (System.getenv("ANDROID_KEYSTORE_PATH")) {
-                signingConfig signingConfigs.release
-            }
-            minifyEnabled false
-            proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
+            if (keyPropsFile.exists()) signingConfig signingConfigs.release
+            // R8 shrinking + obfuscation (Play flags apps without it). Capacitor ships keep rules for plugins;
+            // the mapping file goes inside the .aab, so Play de-obfuscates crash reports.
+            minifyEnabled true
+            shrinkResources true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
         }
     }
 }

@@ -63,7 +63,8 @@ export class GuessGame {
     L.tileLayer(SATELLITE_URL, { maxZoom: 19, maxNativeZoom: 18, attribution: SATELLITE_ATTRIBUTION }).addTo(this.map);
     L.control.zoom({ position: 'topright' }).addTo(this.map);
     requestAnimationFrame(() => this.map?.invalidateSize());
-    choices[0].focus({ preventScroll: true });
+    // Keyboard users start on the first answer; on touch screens a focus ring would look like a hint.
+    if (matchMedia('(hover: hover)').matches) choices[0].focus({ preventScroll: true });
   }
 
   private answer(choice: Place, buttons: HTMLButtonElement[], round: Round): void {

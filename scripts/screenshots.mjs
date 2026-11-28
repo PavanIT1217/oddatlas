@@ -1,4 +1,5 @@
 // Captures README / store screenshots. Run after `npm run build`.
+import { existsSync } from 'node:fs';
 import { mkdir } from 'node:fs/promises';
 import { preview } from 'vite';
 import { chromium } from 'playwright-core';
@@ -8,7 +9,7 @@ const base = 'http://localhost:4194/';
 // Pass any HTTPS proxy straight to Chromium so the local preview server bypasses it.
 const proxyArgs = process.env.HTTPS_PROXY ? [`--proxy-server=${process.env.HTTPS_PROXY}`, '--proxy-bypass-list=localhost;127.0.0.1'] : [];
 const browser = await chromium.launch({
-  executablePath: process.env.CHROMIUM_PATH ?? '/opt/pw-browsers/chromium-1194/chrome-linux/chrome',
+  executablePath: [process.env.CHROMIUM_PATH, '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', '/usr/bin/google-chrome', '/opt/pw-browsers/chromium-1194/chrome-linux/chrome'].find((p) => p && existsSync(p)),
   args: proxyArgs,
 });
 await mkdir('docs/screenshots', { recursive: true });

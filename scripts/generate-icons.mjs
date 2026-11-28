@@ -1,34 +1,45 @@
-// Renders public/favicon.svg into the PNG icons needed by the PWA manifest, iOS and the
-// Capacitor native projects (resources/icon.png, resources/splash.png).
-// Usage: node scripts/generate-icons.mjs   (needs a Chromium; set CHROMIUM_PATH if not at /opt/pw-browsers)
-import { readFile, mkdir } from 'node:fs/promises';
+// Renders the app icon artwork into every PNG the web app and native projects need.
+// - resources/icon-source.svg: the full-bleed app icon (iOS/Android mask it; no transparency for the App Store)
+// - public/favicon.svg: the small browser icon
+// Then `npm run icons` runs @capacitor/assets to fill the iOS/Android projects from resources/.
+// Chrome: $CHROMIUM_PATH or the usual install locations.
+import { existsSync } from 'node:fs';
+import { mkdir, readFile } from 'node:fs/promises';
 import { chromium } from 'playwright-core';
 
-const svg = await readFile(new URL('../public/favicon.svg', import.meta.url), 'utf8');
-const executablePath = process.env.CHROMIUM_PATH ?? '/opt/pw-browsers/chromium-1194/chrome-linux/chrome';
+const icon = await readFile(new URL('../resources/icon-source.svg', import.meta.url), 'utf8');
+const executablePath = [process.env.CHROMIUM_PATH, '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', '/usr/bin/google-chrome', '/opt/pw-browsers/chromium-1194/chrome-linux/chrome'].find(
+  (p) => p && existsSync(p),
+);
 const browser = await chromium.launch({ executablePath });
 const page = await browser.newPage();
-const BG = process.env.ICON_BG ?? '#050b14';
+const BG = '#050b14';
+const fill = (svg) => svg.replace('<svg ', '<svg width="100%" height="100%" ');
 
-async function render(file, size, { padding = 0, bg = 'transparent', canvas = size } = {}) {
+/** Draw `svg` at `size` inside a `canvas`, optionally inset (padding) on a solid background. */
+async function render(file, svg, size, { padding = 0, bg = BG, canvas = size, radius = 0, type = 'png' } = {}) {
   const inner = size - padding * 2;
   await page.setViewportSize({ width: canvas, height: canvas });
   await page.setContent(
     `<html><body style="margin:0;background:${bg};display:grid;place-items:center;width:${canvas}px;height:${canvas}px">` +
-      `<div style="width:${inner}px;height:${inner}px">${svg.replace('<svg ', '<svg width="100%" height="100%" ')}</div></body></html>`,
+      `<div style="width:${inner}px;height:${inner}px;border-radius:${radius}px;overflow:hidden">${fill(svg)}</div></body></html>`,
   );
-  await page.screenshot({ path: file, omitBackground: bg === 'transparent' });
+  await page.screenshot({ path: file, omitBackground: bg === 'transparent', type });
   console.log('wrote', file);
 }
 
+// Foreground only (no background square) for Android adaptive icons.
+const foreground = icon.replace(/<rect width="1024" height="1024" fill="url\(#bg\)"\/>\s*<rect width="1024" height="1024" fill="url\(#grid\)"\/>/, '');
+
 await mkdir('public/icons', { recursive: true });
 await mkdir('resources', { recursive: true });
-await render('public/icons/icon-192.png', 192);
-await render('public/icons/icon-512.png', 512);
-await render('public/icons/maskable-512.png', 512, { padding: 64, bg: BG });
-await render('public/icons/apple-touch-icon.png', 180, { padding: 0, bg: BG });
-await render('resources/icon.png', 1024, { bg: BG });
-await render('resources/icon-foreground.png', 1024, { padding: 260 });
-await render('resources/splash.png', 2732, { padding: 1100, bg: process.env.SPLASH_BG ?? '#050b14' });
-await render('resources/splash-dark.png', 2732, { padding: 1100, bg: process.env.SPLASH_DARK_BG ?? '#050b14' });
+await render('public/icons/icon-192.png', icon, 192, { radius: 42 , bg: 'transparent' });
+await render('public/icons/icon-512.png', icon, 512, { radius: 112, bg: 'transparent' });
+await render('public/icons/maskable-512.png', icon, 512);
+await render('public/icons/apple-touch-icon.png', icon, 180);
+await render('resources/icon.png', icon, 1024);
+await render('resources/icon-only.png', icon, 1024);
+await render('resources/icon-foreground.png', foreground, 1024, { padding: 150, bg: 'transparent' });
+await render('resources/icon-background.png', '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><rect width="1" height="1" fill="#050b14"/></svg>', 1024);
+for (const f of ['resources/splash.png', 'resources/splash-dark.png']) await render(f, icon, 2732, { padding: 1046, radius: 140 });
 await browser.close();

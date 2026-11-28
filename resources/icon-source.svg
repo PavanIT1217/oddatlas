@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="42%" r="75%">
+      <stop offset="0" stop-color="#0d2a44"/>
+      <stop offset=".55" stop-color="#06121f"/>
+      <stop offset="1" stop-color="#02060b"/>
+    </radialGradient>
+    <radialGradient id="globe" cx="38%" cy="32%" r="80%">
+      <stop offset="0" stop-color="#14627f"/>
+      <stop offset=".45" stop-color="#0a3249"/>
+      <stop offset="1" stop-color="#041321"/>
+    </radialGradient>
+    <radialGradient id="dot" cx="40%" cy="38%" r="65%">
+      <stop offset="0" stop-color="#ffd29a"/>
+      <stop offset=".5" stop-color="#ff9f43"/>
+      <stop offset="1" stop-color="#e2650f"/>
+    </radialGradient>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="14"/></filter>
+    <filter id="soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="5"/></filter>
+    <clipPath id="clip"><circle cx="512" cy="512" r="292"/></clipPath>
+    <pattern id="grid" width="64" height="64" patternUnits="userSpaceOnUse"><path d="M64 0H0V64" fill="none" stroke="#4fd8ff" stroke-opacity=".07" stroke-width="2"/></pattern>
+  </defs>
+  <rect width="1024" height="1024" fill="url(#bg)"/>
+  <rect width="1024" height="1024" fill="url(#grid)"/>
+
+  <!-- globe -->
+  <circle cx="512" cy="512" r="292" fill="url(#globe)"/>
+  <g clip-path="url(#clip)" fill="none" stroke="#4fd8ff" stroke-opacity=".28" stroke-width="5">
+    <ellipse cx="512" cy="512" rx="292" ry="96"/>
+    <ellipse cx="512" cy="512" rx="292" ry="200"/>
+    <path d="M220 512h584"/>
+    <ellipse cx="512" cy="512" rx="96" ry="292"/>
+    <ellipse cx="512" cy="512" rx="200" ry="292"/>
+    <path d="M512 220v584"/>
+  </g>
+  <!-- rim light -->
+  <circle cx="512" cy="512" r="292" fill="none" stroke="#4fd8ff" stroke-width="26" filter="url(#glow)" opacity=".75"/>
+  <circle cx="512" cy="512" r="292" fill="none" stroke="#7fe6ff" stroke-width="14"/>
+
+  <!-- reticle ticks -->
+  <g stroke="#4fd8ff" stroke-width="30" stroke-linecap="round">
+    <path d="M512 92v104M512 828v104M92 512h104M828 512h104"/>
+  </g>
+  <!-- corner brackets -->
+  <g fill="none" stroke="#4fd8ff" stroke-opacity=".6" stroke-width="22" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M150 300V150h150M724 150h150v150M874 724v150H724M300 874H150V724"/>
+  </g>
+
+  <!-- target -->
+  <circle cx="640" cy="404" r="96" fill="#ff9f43" opacity=".45" filter="url(#glow)"/>
+  <circle cx="640" cy="404" r="82" fill="none" stroke="#ff9f43" stroke-width="8" stroke-opacity=".7"/>
+  <circle cx="640" cy="404" r="54" fill="url(#dot)"/>
+  <circle cx="624" cy="386" r="14" fill="#fff" opacity=".55" filter="url(#soft)"/>
+</svg>

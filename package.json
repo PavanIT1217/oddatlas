@@ -1,7 +1,7 @@
 {
   "name": "oddatlas",
   "version": "1.0.0",
-  "description": "OddAtlas \u2014 a catalogue of strange, surprising places on Earth you can browse on a map and keep adding to.",
+  "description": "OddAtlas — a catalogue of strange, surprising places on Earth you can browse on a map and keep adding to.",
   "private": true,
   "type": "module",
   "license": "MIT",
@@ -22,7 +22,7 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "screenshots": "node scripts/screenshots.mjs",
-    "icons": "node scripts/generate-icons.mjs && npx @capacitor/assets generate --iconBackgroundColor '#050b14' --iconBackgroundColorDark '#050b14' --splashBackgroundColor '#050b14' --splashBackgroundColorDark '#050b14'",
+    "icons": "node scripts/generate-icons.mjs && npx @capacitor/assets generate --ios --android --assetPath resources",
     "cap:sync": "npm run build && cap sync",
     "android": "npm run cap:sync && cap open android",
     "ios": "npm run cap:sync && cap open ios",
@@ -33,6 +33,7 @@
   },
   "dependencies": {
     "@capacitor/android": "^8.5.3",
+    "@capacitor/app": "^8.1.2",
     "@capacitor/core": "^8.5.3",
     "@capacitor/filesystem": "^8.1.5",
     "@capacitor/ios": "^8.5.3",

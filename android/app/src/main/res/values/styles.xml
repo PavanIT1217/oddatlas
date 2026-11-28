@@ -13,6 +13,12 @@
         <item name="windowActionBar">false</item>
         <item name="windowNoTitle">true</item>
         <item name="android:background">@null</item>
+        <!-- Dark bars with light icons, matching the HUD (the app is dark-first). -->
+        <item name="android:windowBackground">@color/oddatlas_bg</item>
+        <item name="android:statusBarColor">@color/oddatlas_bg</item>
+        <item name="android:navigationBarColor">@color/oddatlas_bg</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar">false</item>
     </style>
 
 

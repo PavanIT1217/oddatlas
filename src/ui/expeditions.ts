@@ -38,6 +38,15 @@ export class Expeditions {
     this.dialog.showModal();
   }
 
+  startById(id: string): void {
+    const e = this.all.find((x) => x.id === id);
+    if (e) this.start(e);
+  }
+
+  get active_(): boolean {
+    return this.active !== null;
+  }
+
   start(exp: Expedition, i = 0): void {
     const stops = exp.stops.filter((id) => this.get(id));
     if (!stops.length) return;

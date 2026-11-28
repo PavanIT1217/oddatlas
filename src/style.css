@@ -134,7 +134,8 @@ a {
   clip: rect(0 0 0 0);
   white-space: nowrap;
 }
-svg {
+/* Icon size. Leaflet's own vector-layer SVG (.leaflet-zoom-animated) sizes itself. */
+svg:not(.leaflet-zoom-animated) {
   width: 20px;
   height: 20px;
   flex: none;
@@ -1353,4 +1354,280 @@ body[data-view='list'] .map-view {
 .tx-actions {
   display: flex;
   gap: 10px;
+}
+
+/* ---------- Play modes ---------- */
+.modes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.mode {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  padding: 10px 12px;
+  text-align: left;
+  color: var(--text);
+  background: linear-gradient(135deg, var(--accent-soft), transparent), var(--panel-2);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  cursor: pointer;
+  font: inherit;
+}
+.mode:hover {
+  box-shadow: var(--glow);
+}
+.mode b {
+  font: 600 0.78rem var(--mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.mode small {
+  color: var(--muted);
+  font-size: 0.78rem;
+}
+
+.dialog.guess {
+  width: min(560px, calc(100vw - 16px));
+}
+.guess-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  color: var(--warn);
+  font: 0.7rem var(--mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+.guess-map {
+  height: min(42vh, 340px);
+  border: 1px solid var(--line-strong);
+  border-radius: 4px;
+  background: #000;
+}
+.guess-q {
+  margin: 12px 0 8px !important;
+  font-weight: 600;
+}
+.guess-choices {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.guess-choice {
+  min-height: 52px;
+  padding: 8px 10px;
+  text-align: left;
+  color: var(--text);
+  background: var(--panel-2);
+  border: 1px solid var(--line-strong);
+  border-radius: 4px;
+  font: 600 0.88rem/1.25 var(--sans);
+  cursor: pointer;
+}
+.guess-choice:hover:not(:disabled) {
+  border-color: var(--accent);
+  box-shadow: var(--glow);
+}
+.guess-choice.right {
+  border-color: var(--ok);
+  color: var(--ok);
+  box-shadow: 0 0 10px rgb(77 255 166 / 0.3);
+}
+.guess-choice.wrong {
+  border-color: var(--danger);
+  color: var(--danger);
+}
+.guess-choice:disabled {
+  cursor: default;
+}
+.guess-reveal {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 12px;
+}
+.guess-reveal:empty {
+  display: none;
+}
+.guess-reveal .ok {
+  color: var(--ok);
+}
+.guess-reveal .err {
+  color: var(--danger);
+}
+.guess-reveal p {
+  margin: 0 0 4px;
+}
+.guess-result {
+  text-align: center;
+  padding: 12px 0;
+}
+.guess-big {
+  font: 700 3rem var(--display);
+  color: var(--accent);
+  text-shadow: var(--glow);
+}
+.guess-line {
+  font-size: 1.6rem;
+  letter-spacing: 0.1em;
+}
+.guess-list {
+  list-style: none;
+  padding: 0;
+  margin: 8px 0 16px;
+}
+.guess-list button {
+  width: 100%;
+  text-align: left;
+  padding: 8px 0;
+  color: var(--text);
+  background: none;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  font: inherit;
+  cursor: pointer;
+}
+
+.expeditions {
+  list-style: none;
+  padding: 0;
+  margin: 8px 0 0;
+  display: grid;
+  gap: 8px;
+}
+.expedition {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  width: 100%;
+  padding: 12px;
+  text-align: left;
+  color: var(--text);
+  background: var(--panel-2);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  font: inherit;
+  cursor: pointer;
+}
+.expedition:hover {
+  border-color: var(--accent);
+}
+.expedition b {
+  font-size: 1rem;
+}
+.expedition span {
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+.expedition small {
+  color: var(--accent);
+  font: 0.68rem var(--mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.tour {
+  position: absolute;
+  z-index: 810;
+  top: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(520px, calc(100% - 120px));
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  background: var(--panel);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid var(--warn);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+.tour-text {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+.tour-text small {
+  color: var(--warn);
+  font: 0.62rem var(--mono);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.tour-text b {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.tour-dots {
+  display: flex;
+  gap: 3px;
+}
+.tour-dots i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  border: 1px solid var(--warn);
+}
+.tour-dots i.done {
+  background: rgb(255 159 67 / 0.4);
+}
+.tour-dots i.on {
+  background: var(--warn);
+  box-shadow: 0 0 6px var(--warn);
+}
+@media (max-width: 520px) {
+  .tour {
+    left: 10px;
+    right: 64px;
+    transform: none;
+    width: auto;
+    flex-wrap: wrap;
+  }
+  .tour-text {
+    flex: 1 1 calc(100% - 52px);
+  }
+  .tour [aria-label='Leave expedition'] {
+    order: 1;
+  }
+  .tour-dots {
+    order: 2;
+    flex: 1;
+  }
+  .tour [aria-label='Previous stop'],
+  .tour .btn {
+    order: 3;
+  }
+}
+/* While comparing scale on a phone, shrink the card so the map shows both shapes. */
+@media (max-width: 959px) {
+  .card.peek {
+    max-height: 26%;
+  }
+}
+
+.scale-ref {
+  stroke: var(--warn);
+  fill: var(--warn);
+  stroke-dasharray: 6 4;
+}
+.scale-label {
+  background: var(--panel-solid) !important;
+  color: var(--warn) !important;
+  border: 1px solid var(--warn) !important;
+  font: 600 0.7rem var(--mono) !important;
+  letter-spacing: 0.06em;
+  box-shadow: none !important;
+}
+.scale-label::before {
+  border-top-color: var(--warn) !important;
 }

@@ -9,6 +9,7 @@ export interface CardActions {
   onShare(p: Place): void;
   onNext(): void;
   onPick(id: string): void;
+  onScale(p: Place): void;
 }
 
 export interface CardContext {
@@ -110,6 +111,7 @@ export class Card {
         'div',
         { class: 'card-actions' },
         btn('Next anomaly', 'btn small primary', () => this.actions.onNext(), svgIcon('i-radar')),
+        p.sizeKm ? btn('Compare scale', 'btn small ghost scale-btn', () => this.actions.onScale(p)) : null,
         btn('Share', 'btn small ghost', () => this.actions.onShare(p)),
         h('a', { class: 'btn small ghost', href: p.googleMapsUrl, target: '_blank', rel: 'noopener' }, svgIcon('i-pin'), 'Google Maps'),
       ),
@@ -152,5 +154,12 @@ export class Card {
 
   hide(): void {
     this.el.hidden = true;
+    this.peek(false);
+  }
+
+  /** Shrink to a short strip (phones) so the map behind can be seen. */
+  peek(on: boolean): void {
+    this.el.classList.toggle('peek', on);
+    if (on) this.el.scrollTop = 0;
   }
 }

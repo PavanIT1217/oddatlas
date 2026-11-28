@@ -174,6 +174,62 @@ await test('menu: nearest anomaly uses geolocation; today’s transmission reope
   await page.waitForSelector('#transmission:not([hidden])');
 });
 
+// ── Play modes ─────────────────────────────────────────────────
+const quiet = { 'oddatlas:transmission': new Date().toISOString().slice(0, 10) };
+await test('guess the anomaly: five rounds, a score line, share and stays done for today', { storage: quiet }, async (page) => {
+  await page.locator('.bottom-nav [data-view="list"]').click();
+  await page.locator('#btn-guess').click();
+  await page.waitForSelector('#guess-dialog[open] .guess-map .leaflet-tile-loaded');
+  await page.waitForTimeout(800);
+  await shot(page, '07-guess');
+  for (let i = 0; i < 5; i++) {
+    expect((await text(page, '.guess-head span')).includes(`Target ${i + 1}/5`), `round ${i + 1}`);
+    expect((await page.locator('.guess-choice').count()) === 4, 'four choices');
+    await page.locator('.guess-choice').first().click();
+    expect((await page.locator('.guess-choice.right').count()) === 1, 'reveals the right answer');
+    if (i === 0) await shot(page, '08-guess-reveal');
+    await page.locator('#guess-reveal .btn.primary').click();
+  }
+  await page.waitForSelector('.guess-big');
+  expect(/^[0-5]\/5$/.test(await text(page, '.guess-big')), 'score');
+  expect((await text(page, '.guess-line')).length > 0, 'emoji line');
+  await shot(page, '09-guess-result');
+  await page.locator('#guess-dialog .icon-btn').click();
+  await page.locator('#btn-guess').click();
+  await page.waitForSelector('#guess-dialog[open] .guess-big');
+  await page.locator('.guess-list button').first().click();
+  await page.waitForSelector('#card:not([hidden])');
+});
+
+await test('expeditions: start a tour, step through stops, leave', { storage: quiet }, async (page) => {
+  await page.locator('#btn-menu').click();
+  await page.getByRole('menuitem', { name: 'Expeditions' }).click();
+  await page.waitForSelector('#expeditions-dialog[open]');
+  expect((await page.locator('.expedition').count()) >= 8, 'tours listed');
+  await page.locator('.expedition', { hasText: 'Cold War Relics' }).click();
+  await page.waitForSelector('#tour:not([hidden])');
+  expect((await text(page, '#card h2')) === 'Duga Radar', 'first stop');
+  expect((await text(page, '.tour-text small')).includes('1/9'), 'progress');
+  await page.locator('#tour .btn.primary').click();
+  await page.waitForFunction(() => document.querySelector('#card h2')?.textContent === 'Teufelsberg');
+  expect((await text(page, '.tour-text small')).includes('2/9'), 'progress 2');
+  await page.waitForTimeout(2000);
+  await shot(page, '10-expedition');
+  await page.locator('#tour [aria-label="Leave expedition"]').click();
+  expect(await page.locator('#tour').isHidden(), 'left');
+});
+
+await test('compare scale draws a true-scale reference next to the place', { path: '?place=bingham-canyon-mine' }, async (page) => {
+  await page.waitForSelector('#card:not([hidden])');
+  await page.locator('.scale-btn').click();
+  await page.waitForSelector('.scale-label');
+  expect((await text(page, '.scale-label')).startsWith('Paris') || (await text(page, '.scale-label')).length > 0, 'label');
+  await page.waitForTimeout(1500);
+  await shot(page, '11-scale');
+  await page.locator('.scale-btn').click();
+  await page.waitForSelector('.scale-label', { state: 'detached' });
+});
+
 // ── Desktop layout ─────────────────────────────────────────────
 await test('desktop: list and map side by side, Scan in the top bar', { viewport: { width: 1440, height: 900 }, mobile: false, path: '?place=richat-structure' }, async (page) => {
   await page.waitForSelector('#card:not([hidden])');

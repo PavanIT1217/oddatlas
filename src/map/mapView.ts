@@ -3,9 +3,11 @@ import 'leaflet/dist/leaflet.css';
 import 'leaflet.markercluster';
 import 'leaflet.markercluster/dist/MarkerCluster.css';
 import type { Place } from '../core/place';
+import type { ScaleRef } from '../core/play';
 
 const STREET_URL = 'https://tile.openstreetmap.org/{z}/{x}/{y}.png';
-const SATELLITE_URL = 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}';
+export const SATELLITE_URL = 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}';
+export const SATELLITE_ATTRIBUTION = 'Imagery &copy; Esri, Maxar, Earthstar Geographics, and the GIS User Community';
 
 /** Leaflet map with clustered place markers and a street / satellite toggle. */
 export class MapView {
@@ -15,6 +17,7 @@ export class MapView {
   private readonly cluster: L.MarkerClusterGroup;
   private readonly markers = new Map<string, { marker: L.Marker; place: Place; key: string }>();
   private selectedId: string | null = null;
+  private scaleLayer: L.Layer | null = null;
 
   constructor(
     el: HTMLElement,
@@ -30,7 +33,7 @@ export class MapView {
     this.satellite = L.tileLayer(SATELLITE_URL, {
       maxZoom: 19,
       maxNativeZoom: 18,
-      attribution: 'Imagery &copy; Esri, Maxar, Earthstar Geographics, and the GIS User Community',
+      attribution: SATELLITE_ATTRIBUTION,
     });
     this.map = L.map(el, {
       center: [20, 10],
@@ -109,6 +112,7 @@ export class MapView {
    */
   focus(p: Place, opts: { fly?: boolean; inset?: { right: number; bottom: number; left: number } } = {}): void {
     this.selectedId = p.id;
+    this.hideScale();
     this.refreshIcons();
     this.useSatellite(true);
     const place = L.latLng(p.lat, p.lng);
@@ -119,7 +123,38 @@ export class MapView {
     else this.map.flyTo(target, p.zoom, { duration: Math.min(3.5, 1 + this.map.getCenter().distanceTo(place) / 4e6) });
   }
 
+  /**
+   * Lay a familiar reference (a football pitch, Manhattan…) at true scale next to the place, as a
+   * labelled rectangle centred on it, and zoom so both fit.
+   */
+  showScale(p: Place, ref: ScaleRef, inset: { left: number; right: number; bottom: number } = { left: 0, right: 0, bottom: 0 }): void {
+    this.hideScale();
+    const dLat = ref.h / 2 / 110.574;
+    const dLng = ref.w / 2 / (111.32 * Math.cos((p.lat * Math.PI) / 180));
+    const bounds = L.latLngBounds([p.lat - dLat, p.lng - dLng], [p.lat + dLat, p.lng + dLng]);
+    const rect = L.rectangle(bounds, { className: 'scale-ref', weight: 2, fill: true, fillOpacity: 0.08, interactive: false });
+    rect.bindTooltip(`${ref.name} · ${fmtKm(ref.w)} × ${fmtKm(ref.h)}`, { permanent: true, direction: 'top', className: 'scale-label', offset: [0, -4] });
+    this.scaleLayer = rect.addTo(this.map);
+    // Fit both the reference and the place. Build new bounds: extend() mutates, and the rectangle
+    // shares its corner LatLngs with `bounds`.
+    const r = Math.max(ref.w, ref.h, p.sizeKm ?? 0) / 2;
+    const fit = L.latLngBounds([p.lat - r / 110.574, p.lng - r / (111.32 * Math.cos((p.lat * Math.PI) / 180))], [p.lat + r / 110.574, p.lng + r / (111.32 * Math.cos((p.lat * Math.PI) / 180))]);
+    // Keep both shapes in the part of the map the card doesn't cover.
+    this.map.flyToBounds(fit.pad(0.2), { duration: 1, paddingTopLeft: [inset.left + 24, 60], paddingBottomRight: [inset.right + 24, inset.bottom + 24] });
+    rect.openTooltip();
+  }
+
+  hideScale(): void {
+    if (this.scaleLayer) this.map.removeLayer(this.scaleLayer);
+    this.scaleLayer = null;
+  }
+
+  get scaleShown(): boolean {
+    return this.scaleLayer !== null;
+  }
+
   clearSelection(): void {
+    this.hideScale();
     this.selectedId = null;
     this.refreshIcons();
   }
@@ -152,3 +187,5 @@ export class MapView {
     this.map.invalidateSize();
   }
 }
+
+const fmtKm = (km: number) => (km < 1 ? `${Math.round(km * 1000)} m` : `${km < 10 ? km.toFixed(1) : Math.round(km)} km`);

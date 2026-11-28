@@ -36,3 +36,21 @@ export async function shareLink(title: string, url: string): Promise<'shared' | 
     return (err as Error).name === 'AbortError' ? 'shared' : 'failed';
   }
 }
+
+/** Share a short text (e.g. a quiz result) with a link; falls back to copying it. */
+export async function shareText(text: string, url: string): Promise<'shared' | 'copied' | 'failed'> {
+  try {
+    if (Capacitor.isNativePlatform()) {
+      await Share.share({ text, url });
+      return 'shared';
+    }
+    if (navigator.share) {
+      await navigator.share({ text, url });
+      return 'shared';
+    }
+    await navigator.clipboard.writeText(`${text}\n${url}`);
+    return 'copied';
+  } catch (err) {
+    return (err as Error).name === 'AbortError' ? 'shared' : 'failed';
+  }
+}

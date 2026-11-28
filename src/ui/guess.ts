@@ -1,8 +1,9 @@
-import L from 'leaflet';
+import * as maplibregl from 'maplibre-gl';
 import { dayNumber } from '../core/discover';
 import type { Place } from '../core/place';
 import { type Round, guessRounds, resultLine } from '../core/play';
-import { satelliteLayer } from '../map/mapView';
+import { attribution, baseStyle, mlZoom } from '../map/mapView';
+import { satellite } from '../map/tiles';
 import { shareText } from '../platform/files';
 import { SITE } from '../core/site';
 import { byId, h, svgIcon, toast } from './dom';
@@ -16,7 +17,7 @@ const KEY = 'oddatlas:guess';
 export class GuessGame {
   private readonly dialog = byId<HTMLDialogElement>('guess-dialog');
   private readonly body = byId('guess-body');
-  private map: L.Map | null = null;
+  private map: maplibregl.Map | null = null;
   private rounds: Round[] = [];
   private hits: boolean[] = [];
   private daily = true;
@@ -59,10 +60,19 @@ export class GuessGame {
       h('div', { id: 'guess-reveal', class: 'guess-reveal', 'aria-live': 'polite' }),
     );
     this.map?.remove();
-    this.map = L.map(mapEl, { zoomControl: false, attributionControl: true, center: [round.answer.lat, round.answer.lng], zoom: round.answer.zoom, minZoom: 3 });
-    satelliteLayer().addTo(this.map);
-    L.control.zoom({ position: 'topright' }).addTo(this.map);
-    requestAnimationFrame(() => this.map?.invalidateSize());
+    this.map = new maplibregl.Map({
+      container: mapEl,
+      style: baseStyle({ globe: false }),
+      center: [round.answer.lng, round.answer.lat],
+      zoom: mlZoom(round.answer.zoom),
+      minZoom: 1,
+      attributionControl: false,
+      dragRotate: false,
+      renderWorldCopies: false,
+    });
+    this.map.touchZoomRotate.disableRotation();
+    attribution(mapEl, satellite.attribution);
+    requestAnimationFrame(() => this.map?.resize());
     // Keyboard users start on the first answer; on touch screens a focus ring would look like a hint.
     if (matchMedia('(hover: hover)').matches) choices[0].focus({ preventScroll: true });
   }
@@ -87,7 +97,7 @@ export class GuessGame {
       ),
       next,
     );
-    this.map?.flyTo([round.answer.lat, round.answer.lng], Math.max(3, round.answer.zoom - 4), { duration: 1.2 });
+    this.map?.flyTo({ center: [round.answer.lng, round.answer.lat], zoom: mlZoom(Math.max(3, round.answer.zoom - 4)), duration: 1200 });
     next.focus({ preventScroll: true });
   }
 

@@ -22,7 +22,8 @@ if (!executablePath) {
 const PORT = 4195;
 const server = await preview({ preview: { port: PORT, strictPort: true }, logLevel: 'silent' });
 const base = `http://localhost:${PORT}/`;
-const browser = await chromium.launch({ executablePath });
+// SwiftShader gives headless Chrome WebGL on CI machines without a GPU (the map is WebGL).
+const browser = await chromium.launch({ executablePath, args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
 await mkdir('e2e-shots', { recursive: true });
 
 let failures = 0;
@@ -37,7 +38,7 @@ async function test(name, { viewport = { width: 390, height: 844 }, mobile = tru
   page.on('console', (m) => m.type() === 'error' && !/tile|Failed to load resource/i.test(m.text()) && errors.push(m.text()));
   try {
     await page.goto(base + path);
-    await page.waitForSelector('.leaflet-container');
+    await page.waitForSelector('.maplibregl-map');
     await fn(page);
     if (errors.length) throw new Error(`page errors: ${errors.join(' | ')}`);
     passes++;
@@ -78,7 +79,7 @@ await test('“Later” dismisses the transmission for the day', {}, async (page
   await page.getByRole('button', { name: 'Later' }).click();
   expect(await page.locator('#transmission').isHidden(), 'hidden');
   await page.reload();
-  await page.waitForSelector('.leaflet-container');
+  await page.waitForSelector('.maplibregl-map');
   await page.waitForTimeout(300);
   expect(await page.locator('#transmission').isHidden(), 'still hidden after reload');
 });
@@ -179,7 +180,7 @@ const quiet = { 'oddatlas:transmission': new Date().toISOString().slice(0, 10) }
 await test('guess the anomaly: five rounds, a score line, share and stays done for today', { storage: quiet }, async (page) => {
   await page.locator('.bottom-nav [data-view="list"]').click();
   await page.locator('#btn-guess').click();
-  await page.waitForSelector('#guess-dialog[open] .guess-map .leaflet-tile-loaded');
+  await page.waitForSelector('#guess-dialog[open] .guess-map canvas');
   await page.waitForTimeout(800);
   await shot(page, '07-guess');
   for (let i = 0; i < 5; i++) {
@@ -282,9 +283,9 @@ await test('map and satellite tiles come from the licensed Esri services (when b
     return;
   }
   expect(!hosts.includes('server.arcgisonline.com') && !hosts.includes('tile.openstreetmap.org'), `unlicensed hosts used: ${hosts.join(', ')}`);
-  const loaded = await page.evaluate(() => [...document.querySelectorAll('.leaflet-tile-loaded')].filter((i) => i.src.includes('ibasemaps-api')).length);
+  const loaded = await page.evaluate(() => performance.getEntriesByType('resource').filter((e) => e.name.includes('ibasemaps-api') && e.responseStatus === 200).length);
   expect(loaded > 0, 'no satellite tile finished loading');
-  expect((await text(page, '.leaflet-control-attribution')).includes('Powered by Esri'), 'Esri attribution shown');
+  expect((await text(page, '.map-attribution')).includes('Powered by Esri'), 'Esri attribution shown');
 });
 
 // ── Offline-friendly: no third-party font requests ─────────────

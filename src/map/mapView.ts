@@ -1,187 +1,329 @@
-import L from 'leaflet';
-import 'leaflet/dist/leaflet.css';
-import 'leaflet.markercluster';
-import 'leaflet.markercluster/dist/MarkerCluster.css';
+import * as maplibregl from 'maplibre-gl';
+import type { LngLatBoundsLike, StyleSpecification } from 'maplibre-gl';
+import 'maplibre-gl/dist/maplibre-gl.css';
+import './map.css';
+import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?url';
+import Supercluster from 'supercluster';
 import type { Place } from '../core/place';
 import type { ScaleRef } from '../core/play';
+import { type TileSource, isDark, satellite, streets } from './tiles';
 
-import { LICENSED, type TileSource, isDark, satellite, streets } from './tiles';
+// MapLibre 6 runs its tile worker from a separate module file; Vite ships it as an asset.
+maplibregl.setWorkerUrl(workerUrl);
 
-const layer = (s: TileSource, className?: string) =>
-  L.tileLayer(s.url, { maxZoom: 19, maxNativeZoom: s.maxNativeZoom, tileSize: s.tileSize ?? 256, zoomOffset: s.zoomOffset ?? 0, attribution: s.attribution, className });
-export const satelliteLayer = () => layer(satellite);
+/** Zoom at which the globe fills most of the element (its diameter is ~290 px at zoom 1.2). */
+export const globeZoom = (el: HTMLElement) => {
+  const d = Math.min(el.clientWidth || innerWidth, el.clientHeight || innerHeight) * 0.92;
+  return Math.max(0.8, Math.min(3, 1.2 + Math.log2(d / 290)));
+};
 
-/** Leaflet map with clustered place markers and a street / satellite toggle. */
+/** Leaflet-style zoom (256 px tiles, used in places.json) → MapLibre zoom (512 px world at z0). */
+export const mlZoom = (z: number) => z - 1;
+
+export type Inset = { left: number; right: number; bottom: number; top?: number };
+
+const raster = (s: TileSource) => ({
+  type: 'raster' as const,
+  tiles: [s.url],
+  tileSize: s.tileSize ?? 256,
+  maxzoom: s.tileSize === 512 ? s.maxNativeZoom - 1 : s.maxNativeZoom,
+});
+
+/** A raster style with the Esri satellite (and optional street) basemap, as a globe at low zoom. */
+export function baseStyle(opts: { globe: boolean; streets?: boolean }): StyleSpecification {
+  const style: StyleSpecification = {
+    version: 8,
+    sources: { satellite: raster(satellite) },
+    layers: [{ id: 'satellite', type: 'raster', source: 'satellite', paint: { 'raster-fade-duration': 200 } }],
+  };
+  if (opts.streets) {
+    style.sources.streets = raster(streets(isDark()));
+    style.layers.push({ id: 'streets', type: 'raster', source: 'streets', layout: { visibility: 'none' } });
+  }
+  if (opts.globe) {
+    style.projection = { type: 'globe' };
+    style.sky = { 'atmosphere-blend': ['interpolate', ['linear'], ['zoom'], 0, 1, 5, 1, 7, 0] };
+  }
+  return style;
+}
+
+/**
+ * Attribution required by the Esri licence: one line ("Powered by Esri | sources…"), truncated, that
+ * expands on tap — the pattern Esri's own map widgets use.
+ */
+export function attribution(container: HTMLElement, html: string): HTMLElement {
+  const el = document.createElement('button');
+  el.type = 'button';
+  el.className = 'map-attribution';
+  el.setAttribute('aria-label', 'Map data sources');
+  el.innerHTML = html; // static strings from tiles.ts, never user content
+  el.addEventListener('click', (e) => {
+    if ((e.target as HTMLElement).closest('a')) return;
+    el.classList.toggle('open');
+  });
+  container.append(el);
+  return el;
+}
+
+/** Full-screen satellite globe with clustered place markers and a satellite / map toggle. */
 export class MapView {
-  readonly map: L.Map;
-  private readonly street: L.TileLayer;
-  private readonly satellite: L.TileLayer;
-  private readonly cluster: L.MarkerClusterGroup;
-  private readonly markers = new Map<string, { marker: L.Marker; place: Place; key: string }>();
+  readonly map: maplibregl.Map;
+  private index = new Supercluster<{ id: string }>({ radius: 48, maxZoom: 14 });
+  private places = new Map<string, Place>();
+  private markers = new Map<string, maplibregl.Marker>();
   private selectedId: string | null = null;
-  private scaleLayer: L.Layer | null = null;
+  private scaleShownFor: string | null = null;
+  private scaleLabel: maplibregl.Marker | null = null;
+  private loaded: Promise<void>;
+  private attributionEl: HTMLElement;
+  private satelliteOn = true;
 
   constructor(
-    el: HTMLElement,
+    private readonly el: HTMLElement,
     private readonly onSelect: (id: string) => void,
     onBackgroundClick: () => void,
     private readonly isLogged: (id: string) => boolean = () => false,
   ) {
-    // Licensed Esri streets come in dark and light styles; the keyless dev fallback (OSM) is tinted by CSS.
-    this.street = layer(streets(isDark()), LICENSED ? undefined : 'tiles-street');
-    this.satellite = layer(satellite);
-    if (LICENSED)
-      new MutationObserver(() => this.street.setUrl(streets(isDark()).url)).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
-    this.map = L.map(el, {
-      center: [20, 10],
-      zoom: 2,
-      minZoom: 2,
-      worldCopyJump: true,
-      zoomControl: false,
-      layers: [this.street],
-      tap: false,
-    } as L.MapOptions);
-    L.control.zoom({ position: 'topright' }).addTo(this.map);
-    L.control.layers({ Map: this.street, Satellite: this.satellite }, undefined, { position: 'topright' }).addTo(this.map);
-    L.control.scale({ position: 'bottomright', imperial: false }).addTo(this.map);
-
-    this.cluster = L.markerClusterGroup({
-      showCoverageOnHover: false,
-      maxClusterRadius: 50,
-      iconCreateFunction: (c) =>
-        L.divIcon({ html: `<div class="odd-cluster">${String(c.getChildCount()).padStart(2, '0')}</div>`, className: '', iconSize: [44, 44] }),
+    this.map = new maplibregl.Map({
+      container: el,
+      style: baseStyle({ globe: true, streets: true }),
+      center: [10, 20],
+      zoom: globeZoom(el),
+      minZoom: 0.6,
+      maxZoom: 18.5,
+      attributionControl: false,
+      renderWorldCopies: false,
+      dragRotate: false,
+      pitchWithRotate: false,
+      fadeDuration: 0,
     });
-    this.map.addLayer(this.cluster);
-    this.map.on('click', () => onBackgroundClick());
+    this.map.touchZoomRotate.disableRotation();
+    this.map.keyboard.disableRotation();
+    this.attributionEl = attribution(el, satellite.attribution);
+    this.loaded = new Promise((r) => this.map.once('load', () => r()));
+    void this.loaded.then(() => {
+      this.map.addSource('scale', { type: 'geojson', data: { type: 'FeatureCollection', features: [] } });
+      this.map.addLayer({ id: 'scale-fill', type: 'fill', source: 'scale', paint: { 'fill-color': '#ffffff', 'fill-opacity': 0.12 } });
+      this.map.addLayer({ id: 'scale-line', type: 'line', source: 'scale', paint: { 'line-color': '#ffffff', 'line-width': 2, 'line-dasharray': [2, 1.5] } });
+    });
+    this.map.on('zoomend', () => this.renderMarkers());
+    this.map.on('click', (e: maplibregl.MapMouseEvent) => {
+      if (!(e.originalEvent.target as HTMLElement).closest('.place-marker')) onBackgroundClick();
+    });
+    new MutationObserver(() => {
+      const src = this.map.getSource('streets') as maplibregl.RasterTileSource | undefined;
+      src?.setTiles([streets(isDark()).url]);
+    }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
   }
 
-  /** Called with the map centre and zoom whenever the view moves (for the HUD readout). */
+  /** Called with the map centre and zoom whenever the view moves. */
   onMove(fn: (c: { lat: number; lng: number; zoom: number }) => void): void {
     const emit = () => fn(this.center());
-    this.map.on('move zoom', emit);
+    this.map.on('move', emit);
     emit();
   }
 
   setPlaces(places: Place[]): void {
-    this.cluster.clearLayers();
-    this.markers.clear();
-    const layers = places.map((p) => {
-      const m = L.marker([p.lat, p.lng], {
-        icon: this.icon(p),
-        title: p.name,
-        alt: p.name,
-        keyboard: true,
-        riseOnHover: true,
-      });
-      m.on('click', (e) => {
-        L.DomEvent.stopPropagation(e);
-        this.onSelect(p.id);
-      });
-      m.on('keypress', (e) => {
-        const key = (e as L.LeafletKeyboardEvent).originalEvent.key;
-        if (key === 'Enter' || key === ' ') this.onSelect(p.id);
-      });
-      this.markers.set(p.id, { marker: m, place: p, key: this.iconKey(p) });
-      return m;
+    this.places = new Map(places.map((p) => [p.id, p]));
+    this.reindex();
+  }
+
+  /** Cluster everything except the selected place, which always gets its own marker. */
+  private reindex(): void {
+    const pts = [...this.places.values()]
+      .filter((p) => p.id !== this.selectedId)
+      .map((p) => ({ type: 'Feature' as const, properties: { id: p.id }, geometry: { type: 'Point' as const, coordinates: [p.lng, p.lat] } }));
+    this.index = new Supercluster<{ id: string }>({ radius: 48, maxZoom: 14 });
+    this.index.load(pts);
+    this.renderMarkers();
+  }
+
+  private renderMarkers(): void {
+    const z = Math.max(0, Math.floor(this.map.getZoom() + 1));
+    const features = this.index.getClusters([-180, -85, 180, 85], z);
+    const next = new Map<string, maplibregl.Marker>();
+    const keep = (key: string, make: () => HTMLElement, lngLat: [number, number], refresh?: (el: HTMLElement) => void) => {
+      let m = this.markers.get(key);
+      if (m) refresh?.(m.getElement());
+      else m = new maplibregl.Marker({ element: make(), opacityWhenCovered: 0 }).setLngLat(lngLat).addTo(this.map);
+      next.set(key, m);
+    };
+    for (const f of features) {
+      const [lng, lat] = f.geometry.coordinates as [number, number];
+      const props = f.properties as { cluster?: boolean; cluster_id?: number; point_count?: number; id?: string };
+      if (props.cluster) {
+        const id = props.cluster_id!;
+        const n = props.point_count!;
+        keep(`c${id}:${n}`, () => this.clusterEl(id, n, lng, lat), [lng, lat]);
+      } else {
+        const p = this.places.get(props.id!);
+        if (p) keep(`p${p.id}`, () => this.placeEl(p), [lng, lat], (el) => this.styleMarker(el, p));
+      }
+    }
+    const sel = this.selectedId ? this.places.get(this.selectedId) : undefined;
+    if (sel) keep(`p${sel.id}`, () => this.placeEl(sel), [sel.lng, sel.lat], (el) => this.styleMarker(el, sel));
+    for (const [k, m] of this.markers) if (!next.has(k)) m.remove();
+    this.markers = next;
+  }
+
+  private placeEl(p: Place): HTMLElement {
+    const el = document.createElement('button');
+    el.type = 'button';
+    el.className = 'place-marker';
+    el.title = p.name;
+    el.setAttribute('aria-label', p.name);
+    el.dataset.id = p.id;
+    el.addEventListener('click', (e) => {
+      e.stopPropagation();
+      this.onSelect(p.id);
     });
-    this.cluster.addLayers(layers);
+    this.styleMarker(el, p);
+    return el;
   }
 
-  /** Marker look: selected (orange ping), logged (dimmed, ticked), unsolved (dashed ring). */
-  private iconKey(p: Place): string {
-    return [p.id === this.selectedId ? 'selected' : '', this.isLogged(p.id) ? 'logged' : '', p.status && p.status !== 'explained' ? 'mystery' : '']
-      .filter(Boolean)
-      .join(' ');
+  /** Marker look: selected (pulsing), logged (dimmed), mystery (amber ring). */
+  private styleMarker(el: HTMLElement, p: Place): void {
+    el.classList.toggle('selected', p.id === this.selectedId);
+    el.classList.toggle('logged', this.isLogged(p.id));
+    el.classList.toggle('mystery', !!p.status && p.status !== 'explained');
   }
 
-  private icon(p: Place): L.DivIcon {
-    return L.divIcon({
-      className: '',
-      html: `<div class="odd-marker ${this.iconKey(p)}" data-cat="${p.category}"></div>`,
-      iconSize: [24, 24],
-      iconAnchor: [12, 12],
+  private clusterEl(id: number, n: number, lng: number, lat: number): HTMLElement {
+    const el = document.createElement('button');
+    el.type = 'button';
+    el.className = 'cluster-marker';
+    el.textContent = String(n);
+    el.setAttribute('aria-label', `${n} places — zoom in`);
+    el.style.setProperty('--size', `${Math.round(30 + Math.min(18, Math.sqrt(n) * 3))}px`);
+    el.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const z = Math.min(this.index.getClusterExpansionZoom(id), 15);
+      this.map.flyTo({ center: [lng, lat], zoom: Math.max(mlZoom(z), this.map.getZoom() + 1.5), duration: 900 });
     });
+    return el;
   }
 
-  /**
-   * Highlight a place, switch to satellite and fly to its suggested zoom. `inset` is the screen
-   * area covered by the details card, so the place is centred in the part of the map still visible.
-   */
-  focus(p: Place, opts: { fly?: boolean; inset?: { right: number; bottom: number; left: number } } = {}): void {
+  /** Highlight a place, switch to satellite and fly to its suggested zoom, clear of `inset`. */
+  focus(p: Place, opts: { fly?: boolean; inset?: Inset } = {}): void {
     this.selectedId = p.id;
     this.hideScale();
-    this.refreshIcons();
+    this.reindex();
     this.useSatellite(true);
-    const place = L.latLng(p.lat, p.lng);
-    const inset = opts.inset ?? { left: 0, right: 0, bottom: 0 };
-    const offset = L.point((inset.right - inset.left) / 2, inset.bottom / 2);
-    const target = this.map.unproject(this.map.project(place, p.zoom).add(offset), p.zoom);
-    if (opts.fly === false) this.map.setView(target, p.zoom);
-    else this.map.flyTo(target, p.zoom, { duration: Math.min(3.5, 1 + this.map.getCenter().distanceTo(place) / 4e6) });
+    const padding = { top: opts.inset?.top ?? 0, bottom: opts.inset?.bottom ?? 0, left: opts.inset?.left ?? 0, right: opts.inset?.right ?? 0 };
+    const target = { center: [p.lng, p.lat] as [number, number], zoom: mlZoom(p.zoom), padding };
+    if (opts.fly === false) this.map.jumpTo(target);
+    else {
+      const from = this.map.getCenter();
+      const km = from.distanceTo(new maplibregl.LngLat(p.lng, p.lat)) / 1000;
+      this.map.flyTo({ ...target, duration: Math.min(4000, 1200 + km / 4), essential: true });
+    }
+  }
+
+  /** Re-centre without changing which place is selected (e.g. the sheet changed height). */
+  setInset(inset: Inset): void {
+    this.map.easeTo({ padding: { top: inset.top ?? 0, bottom: inset.bottom, left: inset.left, right: inset.right }, duration: 300 });
   }
 
   /**
-   * Lay a familiar reference (a football pitch, Manhattan…) at true scale next to the place, as a
-   * labelled rectangle centred on it, and zoom so both fit.
+   * Lay a familiar reference (a football pitch, Manhattan…) at true scale on the place, as an outlined
+   * rectangle with a label, and zoom so both fit.
    */
-  showScale(p: Place, ref: ScaleRef, inset: { left: number; right: number; bottom: number } = { left: 0, right: 0, bottom: 0 }): void {
+  showScale(p: Place, ref: ScaleRef, inset: Inset = { left: 0, right: 0, bottom: 0 }): void {
     this.hideScale();
+    const k = 111.32 * Math.cos((p.lat * Math.PI) / 180);
     const dLat = ref.h / 2 / 110.574;
-    const dLng = ref.w / 2 / (111.32 * Math.cos((p.lat * Math.PI) / 180));
-    const bounds = L.latLngBounds([p.lat - dLat, p.lng - dLng], [p.lat + dLat, p.lng + dLng]);
-    const rect = L.rectangle(bounds, { className: 'scale-ref', weight: 2, fill: true, fillOpacity: 0.08, interactive: false });
-    rect.bindTooltip(`${ref.name} · ${fmtKm(ref.w)} × ${fmtKm(ref.h)}`, { permanent: true, direction: 'top', className: 'scale-label', offset: [0, -4] });
-    this.scaleLayer = rect.addTo(this.map);
-    // Fit both the reference and the place. Build new bounds: extend() mutates, and the rectangle
-    // shares its corner LatLngs with `bounds`.
+    const dLng = ref.w / 2 / k;
+    const ring = [
+      [p.lng - dLng, p.lat - dLat],
+      [p.lng + dLng, p.lat - dLat],
+      [p.lng + dLng, p.lat + dLat],
+      [p.lng - dLng, p.lat + dLat],
+      [p.lng - dLng, p.lat - dLat],
+    ];
+    void this.loaded.then(() =>
+      (this.map.getSource('scale') as maplibregl.GeoJSONSource).setData({ type: 'Feature', properties: {}, geometry: { type: 'Polygon', coordinates: [ring] } }),
+    );
+    const label = document.createElement('div');
+    label.className = 'scale-label';
+    label.textContent = `${ref.name} · ${fmtKm(ref.w)} × ${fmtKm(ref.h)}`;
+    this.scaleLabel = new maplibregl.Marker({ element: label, anchor: 'bottom', offset: [0, -6] }).setLngLat([p.lng, p.lat + dLat]).addTo(this.map);
+    this.scaleShownFor = p.id;
     const r = Math.max(ref.w, ref.h, p.sizeKm ?? 0) / 2;
-    const fit = L.latLngBounds([p.lat - r / 110.574, p.lng - r / (111.32 * Math.cos((p.lat * Math.PI) / 180))], [p.lat + r / 110.574, p.lng + r / (111.32 * Math.cos((p.lat * Math.PI) / 180))]);
-    // Keep both shapes in the part of the map the card doesn't cover.
-    this.map.flyToBounds(fit.pad(0.2), { duration: 1, paddingTopLeft: [inset.left + 24, 60], paddingBottomRight: [inset.right + 24, inset.bottom + 24] });
-    rect.openTooltip();
+    const bounds: LngLatBoundsLike = [
+      [p.lng - r / k, p.lat - r / 110.574],
+      [p.lng + r / k, p.lat + r / 110.574],
+    ];
+    this.map.fitBounds(bounds, { padding: { top: 90 + (inset.top ?? 0), bottom: inset.bottom + 32, left: inset.left + 32, right: inset.right + 32 }, duration: 1000 });
   }
 
   hideScale(): void {
-    if (this.scaleLayer) this.map.removeLayer(this.scaleLayer);
-    this.scaleLayer = null;
+    this.scaleLabel?.remove();
+    this.scaleLabel = null;
+    this.scaleShownFor = null;
+    const src = this.map.getSource('scale') as maplibregl.GeoJSONSource | undefined;
+    src?.setData({ type: 'FeatureCollection', features: [] });
   }
 
   get scaleShown(): boolean {
-    return this.scaleLayer !== null;
+    return this.scaleShownFor !== null;
   }
 
   clearSelection(): void {
     this.hideScale();
+    if (this.selectedId === null) return;
     this.selectedId = null;
-    this.refreshIcons();
+    this.reindex();
   }
 
-  /** Re-draw markers whose state changed (selection, logged). */
+  /** Re-draw markers whose state changed (logged). */
   refreshIcons(): void {
-    for (const entry of this.markers.values()) {
-      const key = this.iconKey(entry.place);
-      if (entry.key !== key) {
-        entry.key = key;
-        entry.marker.setIcon(this.icon(entry.place));
-      }
+    for (const [k, m] of this.markers) {
+      const p = k.startsWith('p') ? this.places.get(k.slice(1)) : undefined;
+      if (p) this.styleMarker(m.getElement(), p);
     }
+  }
+
+  get satelliteShown(): boolean {
+    return this.satelliteOn;
   }
 
   useSatellite(on: boolean): void {
-    const [add, remove] = on ? [this.satellite, this.street] : [this.street, this.satellite];
-    if (!this.map.hasLayer(add)) {
-      this.map.addLayer(add);
-      this.map.removeLayer(remove);
+    this.satelliteOn = on;
+    const apply = () => {
+      if (!this.map.getLayer('streets')) return;
+      this.map.setLayoutProperty('streets', 'visibility', on ? 'none' : 'visible');
+    };
+    if (this.map.isStyleLoaded()) apply();
+    else void this.loaded.then(apply);
+    this.attributionEl.innerHTML = on ? satellite.attribution : streets(isDark()).attribution;
+    this.el.classList.toggle('streets-on', !on);
+  }
+
+  /** Make the map read-only (e.g. as the backdrop of the Today screen). */
+  setInteractive(on: boolean): void {
+    for (const h of [this.map.dragPan, this.map.scrollZoom, this.map.boxZoom, this.map.doubleClickZoom, this.map.touchZoomRotate, this.map.keyboard]) {
+      if (on) h.enable();
+      else h.disable();
     }
+    if (on) {
+      this.map.touchZoomRotate.disableRotation();
+      this.map.keyboard.disableRotation();
+    }
+    this.el.classList.toggle('inert-map', !on);
+  }
+
+  /** Fly out to the whole globe. */
+  overview(): void {
+    this.map.flyTo({ center: this.map.getCenter(), zoom: globeZoom(this.el), padding: { top: 0, bottom: 0, left: 0, right: 0 }, duration: 1500, essential: true });
   }
 
   center(): { lat: number; lng: number; zoom: number } {
     const c = this.map.getCenter().wrap();
-    return { lat: c.lat, lng: c.lng, zoom: this.map.getZoom() };
+    return { lat: c.lat, lng: c.lng, zoom: this.map.getZoom() + 1 };
   }
 
   invalidateSize(): void {
-    this.map.invalidateSize();
+    this.map.resize();
   }
 }
 

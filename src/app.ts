@@ -3,6 +3,8 @@ import seed from '../data/places.json';
 import { dailyPick, formatKm, nextUnseen, related } from './core/discover';
 import type { Place } from './core/place';
 import { type Expedition, scaleReference } from './core/play';
+import { placeIdFromUrl, placeUrl, suggestUrl } from './core/site';
+import { Capacitor } from '@capacitor/core';
 import { FieldLog } from './data/fieldLog';
 import { distanceKm } from './data/query';
 import { Catalogue, parseImport } from './data/store';
@@ -58,6 +60,7 @@ export class App {
       onNext: () => this.next(),
       onPick: (id) => this.select(id),
       onScale: (p) => this.toggleScale(p),
+      onSubmit: (p) => window.open(suggestUrl(p), '_blank', 'noopener'),
     });
     this.form = new PlaceForm({
       mapCenter: () => this.map.center(),
@@ -87,8 +90,15 @@ export class App {
   }
 
   start(): void {
-    const id = new URLSearchParams(location.search).get('place');
-    if (id && this.catalogue.get(id)) this.select(id, false);
+    const url = new URL(location.href);
+    const id = placeIdFromUrl(url);
+    // PWA shortcuts (manifest.webmanifest): ?today=1 and ?play=guess
+    if (url.searchParams.has('today') || url.searchParams.get('play') === 'guess') {
+      history.replaceState(null, '', '/');
+      const p = this.today();
+      if (url.searchParams.has('today') && p) this.transmission.show(p);
+      else this.guess.open();
+    } else if (id && this.catalogue.get(id)) this.select(id, false);
     else this.transmission.maybeShow(this.today());
   }
 
@@ -151,9 +161,7 @@ export class App {
       this.list.render();
       this.updateTelemetry(this.catalogue.all());
     }
-    const url = new URL(location.href);
-    url.searchParams.set('place', p.id);
-    history.replaceState(null, '', url);
+    this.setUrl(p);
     document.title = `${p.name} — OddAtlas`;
   }
 
@@ -186,9 +194,7 @@ export class App {
     this.card.hide();
     this.map.clearSelection();
     this.list.setSelected(null);
-    const url = new URL(location.href);
-    url.searchParams.delete('place');
-    history.replaceState(null, '', url);
+    this.setUrl(null);
     document.title = TITLE;
   }
 
@@ -206,10 +212,24 @@ export class App {
     });
   }
 
-  private async share(p: Place): Promise<void> {
+  /**
+   * Keep the address bar on the open place: /place/<id>/ for catalogue places on the web (a real,
+   * prerendered page), ?place=<id> for places people added and inside the native apps.
+   */
+  private setUrl(p: Place | null): void {
     const url = new URL(location.href);
-    url.search = `?place=${p.id}`;
-    const r = await shareLink(p.hook ? `${p.hook} — ${p.name}` : p.name, url.toString());
+    url.searchParams.delete('place');
+    const web = !Capacitor.isNativePlatform();
+    if (p && web && this.catalogue.isSeed(p.id) && !this.catalogue.isModified(p.id)) url.pathname = `/place/${p.id}/`;
+    else {
+      if (web) url.pathname = '/';
+      if (p) url.searchParams.set('place', p.id);
+    }
+    history.replaceState(null, '', url);
+  }
+
+  private async share(p: Place): Promise<void> {
+    const r = await shareLink(p.hook ? `${p.hook} — ${p.name}` : p.name, placeUrl(p.id, this.catalogue.isSeed(p.id)));
     if (r === 'copied') toast('Link copied');
     else if (r === 'failed') toast('Could not share this link');
   }

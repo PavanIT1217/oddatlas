@@ -1,0 +1,39 @@
+name: Deploy website to Firebase Hosting
+
+on:
+  push:
+    branches: [main]
+    # mobile-only and docs changes don't affect the website; native builds are run by hand (see docs/MOBILE_RELEASE.md)
+    paths-ignore:
+      - 'android/**'
+      - 'ios/**'
+      - 'resources/**'
+      - 'capacitor.config.ts'
+      - '**.md'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: hosting
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - run: npm run build
+      - uses: FirebaseExtended/action-hosting-deploy@v0
+        with:
+          repoToken: ${{ secrets.GITHUB_TOKEN }}
+          firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_ODDATLAS }}
+          projectId: oddatlas
+          channelId: live

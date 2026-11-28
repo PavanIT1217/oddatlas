@@ -1,7 +1,7 @@
 // App-shell service worker (same-origin files only; map tiles come from their providers).
 
-const CACHE = 'oddatlas-v1';
-const SHELL = ['./', './index.html', './manifest.webmanifest', './favicon.svg', './icons/icon-192.png'];
+const CACHE = 'oddatlas-v2';
+const SHELL = ['/', '/index.html', '/manifest.webmanifest', '/favicon.svg', '/icons/icon-192.png'];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting()));
@@ -22,7 +22,7 @@ self.addEventListener('fetch', (e) => {
           caches.open(CACHE).then((c) => c.put(req, copy));
           return res;
         })
-        .catch(() => caches.match(req).then((r) => r || caches.match('./index.html'))),
+        .catch(() => caches.match(req).then((r) => r || caches.match('/index.html'))),
     );
     return;
   }

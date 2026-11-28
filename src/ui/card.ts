@@ -10,6 +10,7 @@ export interface CardActions {
   onNext(): void;
   onPick(id: string): void;
   onScale(p: Place): void;
+  onSubmit(p: Place): void;
 }
 
 export interface CardContext {
@@ -59,6 +60,7 @@ export class Card {
         'div',
         { class: 'menu card-menu', role: 'menu' },
         btn('Edit this place', '', () => this.actions.onEdit(p)),
+        ctx.isUserPlace ? btn('Submit to the shared atlas', '', () => this.actions.onSubmit(p)) : null,
         btn(ctx.isUserPlace ? 'Delete' : 'Remove from my atlas', 'danger', () => this.actions.onDelete(p)),
       ),
     );

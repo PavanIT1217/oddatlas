@@ -1,11 +1,11 @@
 {
   "name": "oddatlas",
   "version": "1.0.0",
-  "description": "OddAtlas — a catalogue of strange, surprising places on Earth you can browse on a map and keep adding to.",
+  "description": "OddAtlas \u2014 a catalogue of strange, surprising places on Earth you can browse on a map and keep adding to.",
   "private": true,
   "type": "module",
   "license": "MIT",
-  "homepage": "https://pavanit1217.github.io/oddatlas/",
+  "homepage": "https://oddatlas.web.app/",
   "repository": {
     "type": "git",
     "url": "https://github.com/PavanIT1217/oddatlas.git"
@@ -26,7 +26,10 @@
     "cap:sync": "npm run build && cap sync",
     "android": "npm run cap:sync && cap open android",
     "ios": "npm run cap:sync && cap open ios",
-    "e2e": "node scripts/e2e.mjs"
+    "e2e": "node scripts/e2e.mjs",
+    "og": "node scripts/og-images.mjs",
+    "capacitor:copy:after": "node scripts/prune-app-assets.mjs",
+    "deploy": "npm run build && firebase deploy --only hosting --project oddatlas"
   },
   "dependencies": {
     "@capacitor/android": "^8.5.3",

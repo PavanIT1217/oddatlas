@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://pavanit1217.github.io/oddatlas/schema/place.schema.json",
+  "$id": "https://oddatlas.web.app/schema/place.schema.json",
   "title": "OddAtlas catalogue",
   "description": "An array of strange places. See README.md › Adding a place.",
   "type": "array",

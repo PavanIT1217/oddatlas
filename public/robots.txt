@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://pavanit1217.github.io/oddatlas/sitemap.xml
+Sitemap: https://oddatlas.web.app/sitemap.xml

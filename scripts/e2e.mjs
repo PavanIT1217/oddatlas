@@ -66,7 +66,7 @@ await test('first launch shows the daily transmission, Reveal opens the card and
   await page.waitForSelector('#card:not([hidden])');
   expect(await page.locator('#transmission').isHidden(), 'banner hidden');
   expect(/Logged 1\//.test(await text(page, '.card-kicker')), 'first place is logged');
-  expect(new URL(page.url()).searchParams.get('place'), 'deep link set');
+  expect(/^\/place\/[a-z0-9-]+\/$/.test(new URL(page.url()).pathname), 'address bar shows /place/<id>/');
   await page.waitForTimeout(2500);
   await shot(page, '02-card');
   await page.reload();
@@ -228,6 +228,38 @@ await test('compare scale draws a true-scale reference next to the place', { pat
   await shot(page, '11-scale');
   await page.locator('.scale-btn').click();
   await page.waitForSelector('.scale-label', { state: 'detached' });
+});
+
+// ── Clean URLs, prerendered pages, sharing ─────────────────────
+await test('prerendered /place/<id>/ page opens that place; the address bar follows selection', { path: 'place/lun-ekranoplan/' }, async (page) => {
+  await page.waitForSelector('#card:not([hidden])');
+  expect((await text(page, '#card h2')) === 'Lun-class Ekranoplan', 'opened from the path');
+  expect((await page.title()).includes('Ekranoplan'), 'title');
+  const og = await page.locator('meta[property="og:image"]').getAttribute('content');
+  expect(og === 'https://oddatlas.web.app/og/lun-ekranoplan.jpg', `og:image ${og}`);
+  await page.locator('.related-item').first().click();
+  await page.waitForFunction(() => /^\/place\/[a-z0-9-]+\/$/.test(location.pathname) && !location.pathname.includes('lun-ekranoplan'));
+  await page.locator('#card .icon-btn[aria-label="Close"]').click();
+  await page.waitForFunction(() => location.pathname === '/' && !location.search.includes('place'));
+});
+
+await test('a place you add can be submitted to the shared atlas (pre-filled GitHub issue)', { storage: quiet }, async (page) => {
+  await page.locator('#btn-menu').click();
+  await page.getByRole('menuitem', { name: 'Add a place' }).click();
+  await page.fill('input[name="gmaps"]', 'https://www.google.com/maps/@36.0544,-112.1401,13z');
+  await page.fill('input[name="name"]', 'My Canyon Spot');
+  await page.fill('input[name="country"]', 'United States');
+  await page.fill('textarea[name="description"]', 'A side canyon with oddly regular terraces.');
+  await page.fill('textarea[name="whyStrange"]', 'The terraces look carved but are natural layers.');
+  await page.getByRole('button', { name: 'Save place' }).click();
+  await page.waitForSelector('#card:not([hidden])');
+  expect(new URL(page.url()).searchParams.get('place') === 'my-canyon-spot', 'user places use ?place=');
+  await page.locator('.card-more summary').click();
+  const [popup] = await Promise.all([page.waitForEvent('popup'), page.getByRole('button', { name: 'Submit to the shared atlas' }).click()]);
+  await popup.waitForURL(/github\.com/, { waitUntil: 'commit' });
+  const target = decodeURIComponent(popup.url()).replace(/\+/g, ' ');
+  expect(target.includes('suggest-a-place.yml') && target.includes('My Canyon Spot'), `popup ${target.slice(0, 160)}`);
+  await popup.close();
 });
 
 // ── Desktop layout ─────────────────────────────────────────────

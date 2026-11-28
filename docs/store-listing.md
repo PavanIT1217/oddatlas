@@ -6,9 +6,9 @@
 **Category:** Travel (secondary: Education)
 **Content rating:** Everyone / 4+
 **Price:** Free · no ads · no in-app purchases
-**Privacy:** https://pavanit1217.github.io/oddatlas/privacy.html — no data collected; your places stay on your device.
+**Privacy:** https://oddatlas.web.app/privacy.html — no data collected; your places stay on your device.
 **Support URL:** https://github.com/PavanIT1217/oddatlas/issues
-**Marketing URL:** https://pavanit1217.github.io/oddatlas/
+**Marketing URL:** https://oddatlas.web.app/
 **Keywords (iOS, 100 chars):** strange,weird,places,satellite,map,mystery,abandoned,geoglyph,travel,atlas,earth,explore
 
 ## Full description

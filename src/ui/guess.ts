@@ -4,6 +4,7 @@ import type { Place } from '../core/place';
 import { type Round, guessRounds, resultLine } from '../core/play';
 import { SATELLITE_URL, SATELLITE_ATTRIBUTION } from '../map/mapView';
 import { shareText } from '../platform/files';
+import { SITE } from '../core/site';
 import { byId, h, svgIcon, toast } from './dom';
 
 const KEY = 'oddatlas:guess';
@@ -109,7 +110,7 @@ export class GuessGame {
     const title = this.daily ? `OddAtlas daily scan #${dayNumber(new Date())}` : 'OddAtlas free scan';
     const share = h('button', { type: 'button', class: 'btn primary' }, 'Share result');
     share.addEventListener('click', async () => {
-      const res = await shareText(`${title}: ${score}/${r.hits.length}\n${line}`, location.origin + location.pathname);
+      const res = await shareText(`${title}: ${score}/${r.hits.length}\n${line}`, SITE);
       if (res === 'copied') toast('Result copied');
     });
     const again = h('button', { type: 'button', class: 'btn ghost' }, 'Free play');

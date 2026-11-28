@@ -5,7 +5,7 @@
 
 **A catalogue of strange, surprising places on Earth that you can browse on a map and keep adding to.**
 Geoglyphs, bizarre landforms, abandoned structures, pink lakes, burning craters and mysterious
-installations — every one visible from above. Live: **https://pavanit1217.github.io/oddatlas/**
+installations — every one visible from above. Live: **https://oddatlas.web.app/**
 
 Vite + TypeScript + Leaflet, OpenStreetMap tiles plus an Esri World Imagery satellite layer, no API keys
 and no backend. Ships as a website, an installable PWA and iOS / Android apps (Capacitor).
@@ -43,8 +43,20 @@ npm install
 npm run dev          # http://localhost:5173
 npm run validate     # check data/places.json against the JSON Schema
 npm test             # Vitest
-npm run build        # validate + type-check + production build into dist/
+npm run build        # validate + type-check + production build into dist/ (+ a page per place)
+npm run e2e          # end-to-end checks in Chrome against the build (screenshots in e2e-shots/)
+npm run og           # draw link-preview images for new places into public/og/ (--force redraws all)
+npm run deploy       # build and deploy to Firebase Hosting (CI does this on every push to main)
 ```
+
+## Hosting
+
+The website is on **Firebase Hosting** (project `oddatlas`): https://oddatlas.web.app. Pushing to `main`
+runs `.github/workflows/deploy.yml`, which tests, builds and deploys with the `FIREBASE_SERVICE_ACCOUNT_ODDATLAS`
+secret (a service account with *Firebase Hosting Admin*; its key is kept outside the repo in
+`~/oddatlas-signing/secrets/`). Every catalogue place gets a prerendered page at `/place/<id>/` with its own
+title, description, JSON-LD and link-preview image, and `sitemap.xml` is generated at build time. The native
+apps don't need those files; `scripts/prune-app-assets.mjs` removes them from the apps' copy after `cap sync`.
 
 Mobile: `npm run android` / `npm run ios`. Store publishing is automated by GitHub Actions — see
 [docs/MOBILE_RELEASE.md](docs/MOBILE_RELEASE.md) and [docs/store-listing.md](docs/store-listing.md).

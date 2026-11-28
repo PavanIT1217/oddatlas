@@ -89,3 +89,23 @@ describe('status filter and undo', () => {
     expect(c.get('richat-structure')).toBeDefined();
   });
 });
+
+import { placeIdFromUrl, placeUrl, suggestUrl } from '../src/core/site';
+
+describe('site URLs', () => {
+  it('builds and parses place links', () => {
+    expect(placeUrl('richat-structure', true)).toBe('https://oddatlas.web.app/place/richat-structure/');
+    expect(placeUrl('my-spot', false)).toBe('https://oddatlas.web.app/?place=my-spot');
+    expect(placeIdFromUrl(new URL('https://oddatlas.web.app/place/uluru/'))).toBe('uluru');
+    expect(placeIdFromUrl(new URL('https://x.test/?place=uluru'))).toBe('uluru');
+    expect(placeIdFromUrl(new URL('https://x.test/'))).toBeNull();
+  });
+
+  it('pre-fills the suggest-a-place issue form', () => {
+    const u = new URL(suggestUrl({ name: 'Odd Hill', googleMapsUrl: 'https://www.google.com/maps/@1,2,15z', description: 'A hill.', whyStrange: 'It hums.' }));
+    expect(u.pathname).toBe('/PavanIT1217/oddatlas/issues/new');
+    expect(u.searchParams.get('template')).toBe('suggest-a-place.yml');
+    expect(u.searchParams.get('link')).toBe('https://www.google.com/maps/@1,2,15z');
+    expect(u.searchParams.get('why')).toContain('It hums.');
+  });
+});

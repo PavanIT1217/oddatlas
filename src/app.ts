@@ -66,9 +66,10 @@ export class App {
       onNext: () => this.next(),
       onPick: (id) => this.select(id),
       onScale: (p) => this.toggleScale(p),
+      on3D: (p) => this.toggle3D(p),
       onSubmit: (p) => window.open(suggestUrl(p), '_blank', 'noopener'),
       onResize: () => {
-        if (this.selected && !this.card.scaleActive) this.map.setInset(this.card.inset());
+        if (this.selected && !this.card.scaleActive && !this.map.is3D) this.map.setInset(this.card.inset());
       },
     });
     this.form = new PlaceForm({
@@ -278,7 +279,22 @@ export class App {
     });
   }
 
+  private toggle3D(p: Place): void {
+    if (this.map.is3D) {
+      this.map.exit3D();
+      this.card.set3D(false);
+      this.card.peek(false);
+      return;
+    }
+    this.card.setScale(false);
+    this.card.peek(true);
+    this.card.set3D(true);
+    haptics.thud();
+    this.map.enter3D(p, this.card.inset());
+  }
+
   private toggleScale(p: Place): void {
+    this.card.set3D(false);
     if (this.map.scaleShown) {
       this.map.hideScale();
       this.card.setScale(false);

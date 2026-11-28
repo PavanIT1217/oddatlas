@@ -37,6 +37,7 @@ export function validatePlace(p: unknown): string[] {
   opt('era', 2, 80);
   if (o.status !== undefined && !STATUSES.includes(o.status as never)) e.push(`status must be one of ${STATUSES.join(', ')}`);
   if (o.sizeKm !== undefined && (typeof o.sizeKm !== 'number' || !(o.sizeKm > 0 && o.sizeKm <= 5000))) e.push('sizeKm must be a number between 0 and 5000');
+  if (o.relief !== undefined && typeof o.relief !== 'boolean') e.push('relief must be true or false');
   if (
     o.sources !== undefined &&
     (!Array.isArray(o.sources) || o.sources.length > 5 || o.sources.some((u) => typeof u !== 'string' || !/^https:\/\/\S+$/.test(u)))
@@ -46,7 +47,7 @@ export function validatePlace(p: unknown): string[] {
     (k) =>
       ![
         'id', 'name', 'lat', 'lng', 'country', 'category', 'description', 'whyStrange', 'googleMapsUrl', 'zoom', 'tags', 'dateAdded',
-        'hook', 'status', 'scale', 'sizeKm', 'era', 'sources',
+        'hook', 'status', 'scale', 'sizeKm', 'era', 'sources', 'relief',
       ].includes(k),
   );
   if (extra.length) e.push(`unknown field(s): ${extra.join(', ')}`);

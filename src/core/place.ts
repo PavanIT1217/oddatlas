@@ -48,6 +48,8 @@ export interface Place {
   sizeKm?: number;
   /** When it formed or was built, e.g. "c. 100 million years ago" or "1951–1957". */
   era?: string;
+  /** Defined by its height or depth (cliffs, pits, volcanoes): the sheet offers a 3D fly-around. */
+  relief?: boolean;
   /** Reading links (https), most authoritative first. */
   sources?: string[];
 }

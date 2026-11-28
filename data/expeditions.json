@@ -33,7 +33,7 @@
     "id": "ghost-towns",
     "title": "Ghost Towns",
     "blurb": "Places people left in a hurry, and what moved in after them.",
-    "stops": ["kolmanskop", "hashima-island", "pripyat", "varosha", "craco", "bodie", "centralia", "buzludzha"]
+    "stops": ["kolmanskop", "hashima-island", "pripyat", "varosha", "craco", "bodie", "centralia", "buzludzha", "pyramiden", "oradour-sur-glane", "wittenoom", "kangbashi", "forest-city-johor"]
   },
   {
     "id": "lines-on-the-land",
@@ -46,5 +46,41 @@
     "title": "Border Weirdness",
     "blurb": "Land nobody wants, islands that switch countries, and a front door that decides your nationality.",
     "stops": ["bir-tawil", "pheasant-island", "baarle-hertog", "market-island", "diomede-islands", "rockall", "kijong-dong", "null-island"]
+  },
+  {
+    "id": "messages-from-the-sky",
+    "title": "Messages from the Sky",
+    "blurb": "A guitar of trees, a panda of solar panels and logos you can only read from above.",
+    "stops": ["guitar-forest", "panda-solar-plant", "coca-cola-arica", "readymix-logo", "marree-man", "atacama-giant", "cerne-abbas-giant", "coronado-swastika-building"]
+  },
+  {
+    "id": "map-glitches",
+    "title": "Map Glitches",
+    "blurb": "A phantom island, a whisky war, a library on the border and towns stranded in the wrong country.",
+    "stops": ["sandy-island", "hans-island", "haskell-free-library", "point-roberts", "llivia", "northwest-angle", "bir-tawil", "baarle-hertog", "null-island"]
+  },
+  {
+    "id": "forbidden",
+    "title": "Forbidden Places",
+    "blurb": "Islands, mountains and bunkers where you are not allowed to go.",
+    "stops": ["north-sentinel-island", "ilha-da-queimada-grande", "poveglia", "zone-rouge-douaumont", "yamantau", "mount-weather", "groom-lake", "pine-gap", "lake-karachay"]
+  },
+  {
+    "id": "nature-or-not",
+    "title": "Nature or Not?",
+    "blurb": "Circles, mounds, stripes and a “pyramid” — made by people, or by the planet?",
+    "stops": ["namib-fairy-circles", "mima-mounds", "carolina-bays", "tiger-bush", "visocica-pyramid", "vredefort-crater", "ellsworth-pyramid", "racetrack-playa"]
+  },
+  {
+    "id": "earths-extremes",
+    "title": "Earth’s Extremes",
+    "blurb": "The hottest, coldest, wettest, lowest and highest places people have reached.",
+    "stops": ["lut-desert-kaluts", "badwater-basin", "dallol", "oymyakon", "la-rinconada", "mawsynram", "kola-superdeep-borehole", "point-nemo"]
+  },
+  {
+    "id": "copycats",
+    "title": "Copycats",
+    "blurb": "Paris, Hallstatt and an English town — rebuilt in China — plus a fake village and a fake mountain range.",
+    "stops": ["tianducheng", "thames-town", "hallstatt-china", "kijong-dong", "huangyangtan-terrain-model", "the-world-islands"]
   }
 ]

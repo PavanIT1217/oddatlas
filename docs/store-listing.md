@@ -21,7 +21,7 @@ location is used once on request and never stored or sent)
 
 The planet is stranger than you think.
 
-OddAtlas is a hand-checked atlas of the oddest places on Earth that you can see from above: a 40 km bullseye in the Sahara, a crater that has been burning since 1971, a 4 km outback figure nobody has ever admitted drawing, a glacier that bleeds, a red lake said to turn animals to stone, and 128 more.
+OddAtlas is a hand-checked atlas of the oddest places on Earth that you can see from above: a 40 km bullseye in the Sahara, a crater that has been burning since 1971, a 4 km outback figure nobody has ever admitted drawing, a glacier that bleeds, a red lake said to turn animals to stone, and 163 more.
 
 A NEW MYSTERY EVERY DAY
 Open the app to today's mystery, full screen over the place itself, seen from orbit: one question, the same for everyone. Reveal it to fly in and read the story. Keep your streak going.
@@ -45,7 +45,7 @@ WIDGETS
 Today's mystery on your Home Screen and Lock Screen.
 
 ALSO
-• 133 places in 62 countries, each checked against real satellite imagery, with sources
+• 168 places in 68 countries, each checked against real satellite imagery, with sources
 • Search and filter by kind, country and how much science knows
 • The nearest strange place to you (your location is used once and never stored)
 • Add your own finds from a Google Maps link, and suggest them for the shared atlas
@@ -54,7 +54,7 @@ ALSO
 
 ## What's new (1.0)
 
-First release: 133 strange places in 62 countries on a 3D satellite globe, a daily mystery, the Daily Scan guessing
+First release: 168 strange places in 68 countries on a 3D satellite globe, a daily mystery, the Daily Scan guessing
 game, guided expeditions, true-scale comparisons, your own Atlas, and Home Screen and Lock Screen widgets.
 
 ## Review notes

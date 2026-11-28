@@ -5,6 +5,7 @@ import type { Place } from './core/place';
 import { type Expedition, scaleReference } from './core/play';
 import { placeIdFromUrl, placeUrl, suggestUrl } from './core/site';
 import { Capacitor } from '@capacitor/core';
+import { type Route, initNative } from './platform/native';
 import { FieldLog } from './data/fieldLog';
 import { distanceKm } from './data/query';
 import { Catalogue, parseImport } from './data/store';
@@ -84,6 +85,10 @@ export class App {
       (id) => this.log.has(id),
     );
     this.catalogue.subscribe(() => this.refresh());
+    initNative(
+      (r) => this.route(r),
+      () => this.back(),
+    );
     this.bindChrome();
     this.bindReadout();
     this.refresh();
@@ -100,6 +105,57 @@ export class App {
       else this.guess.open();
     } else if (id && this.catalogue.get(id)) this.select(id, false);
     else this.transmission.maybeShow(this.today());
+  }
+
+  /** Open an app link (oddatlas://…). */
+  private route(r: Route): void {
+    document.querySelectorAll<HTMLDialogElement>('dialog[open]').forEach((d) => d.close());
+    if (r.kind === 'place') {
+      if (this.catalogue.get(r.id)) this.select(r.id);
+    } else if (r.kind === 'today') {
+      const p = this.today();
+      this.deselect();
+      this.setView('map');
+      if (p) this.transmission.show(p);
+    } else if (r.kind === 'guess') this.guess.open();
+    else if (r.kind === 'list') {
+      this.transmission.hide();
+      this.deselect();
+      this.setView('list');
+    } else if (r.kind === 'expedition') {
+      this.transmission.hide();
+      this.setView('map');
+      this.expeditions.startById(r.id);
+    } else {
+      this.deselect();
+      this.setView('map');
+    }
+  }
+
+  /** Android Back: close the top-most layer. Returns false when there's nothing left to close. */
+  private back(): boolean {
+    const dialog = document.querySelector<HTMLDialogElement>('dialog[open]');
+    if (dialog) {
+      dialog.close();
+      return true;
+    }
+    if (this.transmission.visible) {
+      this.transmission.hide();
+      return true;
+    }
+    if (this.selected) {
+      this.deselect();
+      return true;
+    }
+    if (this.expeditions.active_) {
+      this.expeditions.stop();
+      return true;
+    }
+    if (document.body.dataset.view === 'list' && !DESKTOP.matches) {
+      this.setView('map');
+      return true;
+    }
+    return false;
   }
 
   private today(): Place | undefined {

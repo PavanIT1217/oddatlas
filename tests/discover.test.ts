@@ -109,3 +109,17 @@ describe('site URLs', () => {
     expect(u.searchParams.get('why')).toContain('It hums.');
   });
 });
+
+import { parseAppLink } from '../src/platform/native';
+
+describe('app links', () => {
+  it('parses oddatlas:// and website links', () => {
+    expect(parseAppLink('oddatlas://place/uluru')).toEqual({ kind: 'place', id: 'uluru' });
+    expect(parseAppLink('oddatlas://today')).toEqual({ kind: 'today' });
+    expect(parseAppLink('oddatlas://play/guess')).toEqual({ kind: 'guess' });
+    expect(parseAppLink('oddatlas://expedition/ghost-towns')).toEqual({ kind: 'expedition', id: 'ghost-towns' });
+    expect(parseAppLink('https://oddatlas.web.app/place/marree-man/')).toEqual({ kind: 'place', id: 'marree-man' });
+    expect(parseAppLink('oddatlas://')).toEqual({ kind: 'home' });
+    expect(parseAppLink('not a url')).toBeNull();
+  });
+});

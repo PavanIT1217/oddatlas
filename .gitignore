@@ -5,3 +5,6 @@ coverage/
 .DS_Store
 .vite/
 e2e-shots/
+sim-shots/
+store-shots/
+android/key.properties

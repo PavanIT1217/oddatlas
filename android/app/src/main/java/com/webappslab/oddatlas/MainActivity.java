@@ -1,4 +1,4 @@
-package io.github.pavanit1217.oddatlas;
+package com.webappslab.oddatlas;
 
 import com.getcapacitor.BridgeActivity;
 

@@ -7,7 +7,15 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
     var window: UIWindow?
 
     func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
-        // Override point for customization after application launch.
+        #if DEBUG
+        // Test hook (debug builds only): `xcrun simctl launch <device> com.webappslab.oddatlas -OddAtlasOpenURL oddatlas://place/uluru`
+        // opens an app link without iOS's "Open in OddAtlas?" prompt. Used by scripts/sim-e2e.mjs.
+        if let link = UserDefaults.standard.string(forKey: "OddAtlasOpenURL"), let url = URL(string: link) {
+            DispatchQueue.main.asyncAfter(deadline: .now() + 2.5) {
+                _ = ApplicationDelegateProxy.shared.application(application, open: url, options: [:])
+            }
+        }
+        #endif
         return true
     }
 

@@ -13,7 +13,7 @@ const executablePath = [process.env.CHROMIUM_PATH, '/Applications/Google Chrome.
 );
 const browser = await chromium.launch({ executablePath });
 const page = await browser.newPage();
-const BG = '#050b14';
+const BG = '#03070f';
 const fill = (svg) => svg.replace('<svg ', '<svg width="100%" height="100%" ');
 
 /** Draw `svg` at `size` inside a `canvas`, optionally inset (padding) on a solid background. */
@@ -28,8 +28,10 @@ async function render(file, svg, size, { padding = 0, bg = BG, canvas = size, ra
   console.log('wrote', file);
 }
 
-// Foreground only (no background square) for Android adaptive icons.
-const foreground = icon.replace(/<rect width="1024" height="1024" fill="url\(#bg\)"\/>\s*<rect width="1024" height="1024" fill="url\(#grid\)"\/>/, '');
+// Android adaptive icons: the globe alone as the foreground, the starry sky as the background layer.
+const foreground = icon.replace(/<g id="backdrop">[\s\S]*?<\/g><!--\/backdrop-->/, '');
+const backdrop = icon.replace(/<\/g><!--\/backdrop-->[\s\S]*<\/svg>/, '</g></svg>');
+if (foreground === icon || backdrop === icon) throw new Error('icon-source.svg: missing the <g id="backdrop"> layer');
 
 await mkdir('public/icons', { recursive: true });
 await mkdir('resources', { recursive: true });
@@ -40,6 +42,7 @@ await render('public/icons/apple-touch-icon.png', icon, 180);
 await render('resources/icon.png', icon, 1024);
 await render('resources/icon-only.png', icon, 1024);
 await render('resources/icon-foreground.png', foreground, 1024, { padding: 150, bg: 'transparent' });
-await render('resources/icon-background.png', '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><rect width="1" height="1" fill="#050b14"/></svg>', 1024);
-for (const f of ['resources/splash.png', 'resources/splash-dark.png']) await render(f, icon, 2732, { padding: 1046, radius: 140 });
+await render('resources/icon-background.png', backdrop, 1024);
+// Splash: the globe alone, floating on the night sky.
+for (const f of ['resources/splash.png', 'resources/splash-dark.png']) await render(f, foreground, 2732, { padding: 900 });
 await browser.close();

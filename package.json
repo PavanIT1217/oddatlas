@@ -1,6 +1,6 @@
 {
   "name": "oddatlas",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "OddAtlas — a catalogue of strange, surprising places on Earth you can browse on a map and keep adding to.",
   "private": true,
   "type": "module",

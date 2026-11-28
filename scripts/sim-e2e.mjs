@@ -1,7 +1,7 @@
 // End-to-end run of the native iOS app in the Simulator (macOS + Xcode).
 //   node scripts/sim-e2e.mjs [--device "iPhone 17 Pro Max"] [--out sim-shots] [--no-build]
 // Builds the web app, syncs it into ios/, builds the app for the simulator, installs and launches it, then
-// drives it with oddatlas:// links (today, a place, the list, an expedition, the guess game), taking a
+// drives it with oddatlas:// links (Today, places, Explore, Atlas, Play, an expedition, the game), taking a
 // screenshot of each screen with a clean status bar. Fails if the WebView logs a JavaScript error.
 // The screenshots double as raw material for the App Store set (scripts/store-screenshots.mjs).
 import { execFileSync, spawn } from 'node:child_process';
@@ -99,16 +99,16 @@ async function step(name, link, wait = 7000, expect) {
   else results.push(`✓ ${name}`);
 }
 
-await step('01-launch-transmission', null, 8000);
+await step('01-today', null, 9000);
 await step('02-place-richat', 'oddatlas://place/richat-structure', 9000);
 await step('03-place-marree', 'oddatlas://place/marree-man', 9000);
-await step('04-today', 'oddatlas://today');
-await step('05-list', 'oddatlas://list');
+await step('04-explore', 'oddatlas://explore', 9000);
+await step('05-atlas', 'oddatlas://list', 8000);
 await step('06-expedition', 'oddatlas://expedition/cold-war-relics', 9000);
 await step('07-guess', 'oddatlas://play/guess', 9000);
-await step('08-place-bingham', 'oddatlas://place/bingham-canyon-mine', 9000);
+await step('08-play', 'oddatlas://play', 8000);
 await step('09-place-lake-hillier', 'oddatlas://place/lake-hillier', 9000);
-await step('10-home', 'oddatlas://');
+await step('10-home', 'oddatlas://', 9000);
 
 // The app must still be running (no native crash).
 await sleep(500);

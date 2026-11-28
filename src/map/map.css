@@ -44,8 +44,16 @@
     0 2px 6px rgb(0 0 0 / 0.5);
   transition: transform 0.2s ease;
 }
-.place-marker.mystery {
-  --ring: #ffc04d;
+.place-marker[data-status='debated'] {
+  --ring: #ffd60a;
+}
+.place-marker[data-status='unexplained'] {
+  --ring: #e3a6ff;
+}
+/* Today shows one place, full screen: no markers. */
+body[data-tab='today'] .place-marker,
+body[data-tab='today'] .cluster-marker {
+  visibility: hidden;
 }
 .place-marker.logged::before {
   width: 9px;
@@ -69,7 +77,7 @@
   height: 16px;
   background: #fff;
   box-shadow:
-    0 0 0 3px var(--accent, #3ec5ff),
+    0 0 0 3px #64d2ff,
     0 3px 10px rgb(0 0 0 / 0.55);
 }
 .place-marker.selected::after {
@@ -156,4 +164,15 @@
 .map.maplibregl-map {
   position: absolute;
   inset: 0;
+}
+
+/* The licence requires the attribution to stay visible: above the Today gradient, beside the sheet. */
+body[data-tab='today'] .map-attribution {
+  z-index: 15;
+}
+@media (min-width: 960px) {
+  .map-attribution {
+    left: auto;
+    right: 8px;
+  }
 }

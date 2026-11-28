@@ -21,6 +21,9 @@ export const globeZoom = (el: HTMLElement) => {
 export const mlZoom = (z: number) => z - 1;
 
 export type Inset = { left: number; right: number; bottom: number; top?: number };
+const num = (v: number | undefined) => (Number.isFinite(v) ? Math.max(0, Math.round(v!)) : 0);
+/** MapLibre throws on a NaN inset; measurements taken mid-layout can produce one. */
+const pad = (i?: Partial<Inset>) => ({ top: num(i?.top), bottom: num(i?.bottom), left: num(i?.left), right: num(i?.right) });
 
 const raster = (s: TileSource) => ({
   type: 'raster' as const,
@@ -186,6 +189,7 @@ export class MapView {
     el.classList.toggle('selected', p.id === this.selectedId);
     el.classList.toggle('logged', this.isLogged(p.id));
     el.classList.toggle('mystery', !!p.status && p.status !== 'explained');
+    el.dataset.status = p.status ?? '';
   }
 
   private clusterEl(id: number, n: number, lng: number, lat: number): HTMLElement {
@@ -209,7 +213,7 @@ export class MapView {
     this.hideScale();
     this.reindex();
     this.useSatellite(true);
-    const padding = { top: opts.inset?.top ?? 0, bottom: opts.inset?.bottom ?? 0, left: opts.inset?.left ?? 0, right: opts.inset?.right ?? 0 };
+    const padding = pad(opts.inset);
     const target = { center: [p.lng, p.lat] as [number, number], zoom: mlZoom(p.zoom), padding };
     if (opts.fly === false) this.map.jumpTo(target);
     else {
@@ -221,7 +225,7 @@ export class MapView {
 
   /** Re-centre without changing which place is selected (e.g. the sheet changed height). */
   setInset(inset: Inset): void {
-    this.map.easeTo({ padding: { top: inset.top ?? 0, bottom: inset.bottom, left: inset.left, right: inset.right }, duration: 300 });
+    this.map.easeTo({ padding: pad(inset), duration: 300 });
   }
 
   /**
@@ -253,7 +257,9 @@ export class MapView {
       [p.lng - r / k, p.lat - r / 110.574],
       [p.lng + r / k, p.lat + r / 110.574],
     ];
-    this.map.fitBounds(bounds, { padding: { top: 90 + (inset.top ?? 0), bottom: inset.bottom + 32, left: inset.left + 32, right: inset.right + 32 }, duration: 1000 });
+    // fitBounds' padding adds to the map's own (set while focusing), so clear that first.
+    this.map.setPadding({ top: 0, bottom: 0, left: 0, right: 0 });
+    this.map.fitBounds(bounds, { padding: { top: 90 + num(inset.top), bottom: num(inset.bottom) + 32, left: num(inset.left) + 32, right: num(inset.right) + 32 }, duration: 1000 });
   }
 
   hideScale(): void {
@@ -310,6 +316,41 @@ export class MapView {
       this.map.keyboard.disableRotation();
     }
     this.el.classList.toggle('inert-map', !on);
+  }
+
+  private drift = 0;
+
+  /**
+   * Today's backdrop: the place seen from a little higher than usual, kept clear of the text at the
+   * bottom, slowly turning so the screen feels alive.
+   */
+  showToday(p: Place, inset: Inset): void {
+    this.hideScale();
+    this.useSatellite(true);
+    this.stopDrift();
+    const padding = pad(inset);
+    const zoom = mlZoom(p.zoom) - 0.6;
+    const start = () => {
+      this.map.jumpTo({ center: [p.lng, p.lat], zoom, padding, bearing: 0 });
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      const token = ++this.drift;
+      const t0 = performance.now();
+      const tick = (t: number) => {
+        if (token !== this.drift) return;
+        const s = (t - t0) / 1000;
+        this.map.jumpTo({ bearing: -s * 0.35, zoom: zoom + Math.min(0.5, s * 0.012) });
+        requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    };
+    if (this.map.isStyleLoaded()) start();
+    else void this.loaded.then(start);
+  }
+
+  stopDrift(): void {
+    if (!this.drift) return;
+    this.drift++;
+    this.map.easeTo({ bearing: 0, duration: 500 });
   }
 
   /** Fly out to the whole globe. */

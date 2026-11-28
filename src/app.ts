@@ -1,43 +1,51 @@
 import expeditionsData from '../data/expeditions.json';
 import seed from '../data/places.json';
+import { Capacitor } from '@capacitor/core';
 import { dailyPick, formatKm, nextUnseen, related } from './core/discover';
 import type { Place } from './core/place';
 import { type Expedition, scaleReference } from './core/play';
 import { placeIdFromUrl, placeUrl, suggestUrl } from './core/site';
-import { Capacitor } from '@capacitor/core';
-import { type Route, initNative } from './platform/native';
 import { FieldLog } from './data/fieldLog';
 import { distanceKm } from './data/query';
 import { Catalogue, parseImport } from './data/store';
+import { Streak } from './data/streak';
 import { MapView } from './map/mapView';
+import { isDark } from './map/tiles';
 import { saveTextFile, shareLink } from './platform/files';
+import { haptics } from './platform/haptics';
+import { type Route, initNative, setBarStyle } from './platform/native';
 import { Card } from './ui/card';
 import { byId, toast } from './ui/dom';
-import { PlaceForm } from './ui/form';
-import { ListView } from './ui/listView';
-import { initTheme } from './ui/theme';
-import { Transmission } from './ui/transmission';
 import { Expeditions } from './ui/expeditions';
+import { PlaceForm } from './ui/form';
 import { GuessGame } from './ui/guess';
+import { ListView } from './ui/listView';
+import { PlayPage } from './ui/play';
+import { initTheme } from './ui/theme';
+import { Today } from './ui/today';
 
-type View = 'map' | 'list';
-const DESKTOP = matchMedia('(min-width: 960px)');
+export type Tab = 'today' | 'explore' | 'play' | 'atlas';
+const LARGE = matchMedia('(min-width: 960px)');
 const TITLE = 'OddAtlas — Strange & Surprising Places on Earth, on a Map';
 
-/** Wires the catalogue, map, list, card and dialogs together. */
+/** Wires the catalogue, globe, tabs, place sheet and dialogs together. */
 export class App {
   private readonly catalogue = new Catalogue(seed as Place[]);
   private readonly log = new FieldLog();
+  private readonly streak = new Streak();
   private readonly map: MapView;
   private readonly list: ListView;
   private readonly card: Card;
   private readonly form: PlaceForm;
-  private readonly transmission: Transmission;
+  private readonly today: Today;
   private readonly guess: GuessGame;
   private readonly expeditions: Expeditions;
+  private readonly play: PlayPage;
   private selected: Place | null = null;
+  private tab: Tab = 'today';
 
   constructor() {
+    if (Capacitor.getPlatform() === 'ios') document.documentElement.classList.add('native-ios');
     this.map = new MapView(
       byId('map'),
       (id) => this.select(id),
@@ -45,10 +53,7 @@ export class App {
       (id) => this.log.has(id),
     );
     this.list = new ListView({
-      onPick: (id) => {
-        this.setView('map');
-        this.select(id);
-      },
+      onPick: (id) => this.select(id),
       mapCenter: () => this.map.center(),
       isUserPlace: (id) => this.catalogue.isModified(id),
       isLogged: (id) => this.log.has(id),
@@ -62,6 +67,9 @@ export class App {
       onPick: (id) => this.select(id),
       onScale: (p) => this.toggleScale(p),
       onSubmit: (p) => window.open(suggestUrl(p), '_blank', 'noopener'),
+      onResize: () => {
+        if (this.selected && !this.card.scaleActive) this.map.setInset(this.card.inset());
+      },
     });
     this.form = new PlaceForm({
       mapCenter: () => this.map.center(),
@@ -73,10 +81,18 @@ export class App {
         this.select(p.id);
       },
     });
-    this.transmission = new Transmission((p) => this.select(p.id));
+    this.today = new Today({
+      reveal: (p) => {
+        this.streak.mark();
+        haptics.thud();
+        this.select(p.id);
+      },
+      play: () => this.guess.open(),
+    });
     this.guess = new GuessGame(
       () => this.catalogue.all(),
       (id) => this.select(id),
+      () => this.renderPages(),
     );
     this.expeditions = new Expeditions(
       expeditionsData as Expedition[],
@@ -84,13 +100,21 @@ export class App {
       (id) => this.select(id, true, true),
       (id) => this.log.has(id),
     );
+    this.play = new PlayPage(
+      {
+        places: () => this.catalogue.all(),
+        played: () => this.guess.todayResult(),
+        playDaily: () => this.guess.open(true),
+        playFree: () => this.guess.open(false),
+      },
+      this.expeditions,
+    );
     this.catalogue.subscribe(() => this.refresh());
     initNative(
       (r) => this.route(r),
       () => this.back(),
     );
     this.bindChrome();
-    this.bindReadout();
     this.refresh();
   }
 
@@ -98,13 +122,15 @@ export class App {
     const url = new URL(location.href);
     const id = placeIdFromUrl(url);
     // PWA shortcuts (manifest.webmanifest): ?today=1 and ?play=guess
-    if (url.searchParams.has('today') || url.searchParams.get('play') === 'guess') {
+    if (url.searchParams.get('play') === 'guess') {
       history.replaceState(null, '', '/');
-      const p = this.today();
-      if (url.searchParams.has('today') && p) this.transmission.show(p);
-      else this.guess.open();
+      this.setTab('today');
+      this.guess.open();
     } else if (id && this.catalogue.get(id)) this.select(id, false);
-    else this.transmission.maybeShow(this.today());
+    else {
+      if (url.searchParams.has('today')) history.replaceState(null, '', '/');
+      this.setTab('today');
+    }
   }
 
   /** Open an app link (oddatlas://…). */
@@ -112,23 +138,23 @@ export class App {
     document.querySelectorAll<HTMLDialogElement>('dialog[open]').forEach((d) => d.close());
     if (r.kind === 'place') {
       if (this.catalogue.get(r.id)) this.select(r.id);
-    } else if (r.kind === 'today') {
-      const p = this.today();
+    } else if (r.kind === 'today' || r.kind === 'home') {
       this.deselect();
-      this.setView('map');
-      if (p) this.transmission.show(p);
-    } else if (r.kind === 'guess') this.guess.open();
-    else if (r.kind === 'list') {
-      this.transmission.hide();
+      this.setTab('today');
+    } else if (r.kind === 'guess') {
+      this.setTab('play');
+      this.guess.open();
+    } else if (r.kind === 'play') {
       this.deselect();
-      this.setView('list');
+      this.setTab('play');
+    } else if (r.kind === 'explore') {
+      this.deselect();
+      this.setTab('explore');
+    } else if (r.kind === 'list') {
+      this.deselect();
+      this.setTab('atlas');
     } else if (r.kind === 'expedition') {
-      this.transmission.hide();
-      this.setView('map');
       this.expeditions.startById(r.id);
-    } else {
-      this.deselect();
-      this.setView('map');
     }
   }
 
@@ -139,10 +165,6 @@ export class App {
       dialog.close();
       return true;
     }
-    if (this.transmission.visible) {
-      this.transmission.hide();
-      return true;
-    }
     if (this.selected) {
       this.deselect();
       return true;
@@ -151,22 +173,72 @@ export class App {
       this.expeditions.stop();
       return true;
     }
-    if (document.body.dataset.view === 'list' && !DESKTOP.matches) {
-      this.setView('map');
+    if (this.tab !== 'today') {
+      this.setTab('today');
       return true;
     }
     return false;
   }
 
-  private today(): Place | undefined {
+  private todaysPlace(): Place | undefined {
     return dailyPick(this.catalogue.all(), new Date());
+  }
+
+  // ── Tabs ──────────────────────────────────────────────────────────────────
+
+  setTab(tab: Tab, opts: { overview?: boolean } = {}): void {
+    const from = this.tab;
+    this.tab = tab;
+    document.body.dataset.tab = tab;
+    document.querySelectorAll<HTMLButtonElement>('.tabbar [data-tab]').forEach((b) => {
+      if (b.dataset.tab === tab) b.setAttribute('aria-current', 'page');
+      else b.removeAttribute('aria-current');
+    });
+    this.map.setInteractive(tab !== 'today');
+    if (tab === 'today') {
+      if (this.selected) this.deselect();
+      this.expeditions.stop();
+      this.renderToday();
+      const p = this.todaysPlace();
+      if (p) this.map.showToday(p, this.todayInset());
+    } else {
+      this.map.stopDrift();
+      if (from === 'today' && tab === 'explore' && opts.overview !== false && !this.selected) this.map.overview();
+    }
+    if (tab === 'play') this.play.render();
+    if (tab === 'atlas' || tab === 'play') byId(tab === 'atlas' ? 'list-view' : 'play-view').scrollTop = 0;
+    this.updateBars();
+    requestAnimationFrame(() => this.map.invalidateSize());
+  }
+
+  /** Light status-bar text over imagery; follow the appearance on the Atlas and Play pages. */
+  private updateBars(): void {
+    const overImagery = this.tab === 'today' || this.tab === 'explore' || LARGE.matches;
+    setBarStyle(overImagery || isDark() ? 'dark' : 'light');
+  }
+
+  private todayInset() {
+    const card = document.querySelector<HTMLElement>('.today-card');
+    const bottom = card ? Math.round(card.offsetHeight * 0.75) : 260;
+    return LARGE.matches ? { left: 0, right: 0, bottom: Math.round(bottom * 0.5), top: 0 } : { left: 0, right: 0, bottom, top: 40 };
+  }
+
+  private renderToday(): void {
+    const played = this.guess.todayResult();
+    this.today.render(this.todaysPlace(), { streak: this.streak.current(), played: played ? `${played.score} ${played.line}` : null });
+  }
+
+  private renderPages(): void {
+    if (this.tab === 'play' || LARGE.matches) this.play.render();
+    if (this.tab === 'today') this.renderToday();
   }
 
   private refresh(): void {
     const all = this.catalogue.all();
     this.map.setPlaces(all);
     this.list.setPlaces(all);
-    this.updateTelemetry(all);
+    byId('search-pill-text').textContent = `Search ${all.length} places`;
+    this.renderPages();
     if (this.selected) {
       const fresh = this.catalogue.get(this.selected.id);
       if (fresh) this.showCard(fresh, false);
@@ -174,49 +246,22 @@ export class App {
     }
   }
 
-  /** Summary tiles over the list and the status pill in the top bar. */
-  private updateTelemetry(all: Place[]): void {
-    const pad = (n: number) => String(n).padStart(2, '0');
-    byId('stat-sites').textContent = pad(all.length);
-    byId('stat-countries').textContent = pad(new Set(all.map((p) => p.country)).size);
-    byId('stat-logged').textContent = pad(this.log.count(all.map((p) => p.id)));
-    byId('stat-unsolved').textContent = pad(all.filter((p) => p.status === 'debated' || p.status === 'unexplained').length);
-    byId('status-count').textContent = `${all.length} SITES TRACKED`;
-  }
-
-  /** Live LAT / LNG / ZOOM readout in the corner of the map. */
-  private bindReadout(): void {
-    const el = byId('readout');
-    const cells = ['LAT', '', 'LNG', '', 'ZOOM', ''].map((t) => {
-      const span = document.createElement('span');
-      span.textContent = t;
-      return span;
-    });
-    el.replaceChildren(...cells);
-    const fmt = (v: number, pos: string, neg: string) => `${Math.abs(v).toFixed(4)}° ${v >= 0 ? pos : neg}`;
-    this.map.onMove(({ lat, lng, zoom }) => {
-      cells[1].textContent = fmt(lat, 'N', 'S');
-      cells[3].textContent = fmt(lng, 'E', 'W');
-      cells[5].textContent = `Z${String(Math.round(zoom)).padStart(2, '0')}`;
-    });
-  }
+  // ── Selection ─────────────────────────────────────────────────────────────
 
   private select(id: string, fly = true, fromTour = false): void {
     const p = this.catalogue.get(id);
     if (!p) return;
     if (!fromTour) this.expeditions.onSelect(id);
-    if (this.transmission.visible) this.transmission.hide();
+    if (!this.today.seenToday() && p.id === this.todaysPlace()?.id) this.today.markSeen();
     this.selected = p;
-    if (!DESKTOP.matches) this.setView('map');
+    if (this.tab !== 'explore') this.setTab('explore', { overview: false });
     const first = this.log.add(p.id);
-    this.card.peek(false);
+    if (first) haptics.tap();
     this.showCard(p, first);
+    this.card.setScale(false);
     this.map.focus(p, { fly, inset: this.card.inset() });
     this.list.setSelected(p.id);
-    if (first) {
-      this.list.render();
-      this.updateTelemetry(this.catalogue.all());
-    }
+    if (first) this.list.render();
     this.setUrl(p);
     document.title = `${p.name} — OddAtlas`;
   }
@@ -236,19 +281,23 @@ export class App {
   private toggleScale(p: Place): void {
     if (this.map.scaleShown) {
       this.map.hideScale();
+      this.card.setScale(false);
       this.card.peek(false);
       this.map.focus(p, { inset: this.card.inset() });
       return;
     }
     const ref = scaleReference(p.sizeKm ?? 0.1);
+    this.card.setScale(true);
     this.card.peek(true);
     this.map.showScale(p, ref, this.card.inset());
   }
 
   private deselect(): void {
+    if (!this.selected && byId('card').hidden) return;
     this.selected = null;
     this.card.hide();
     this.map.clearSelection();
+    this.map.setInset({ left: 0, right: 0, bottom: 0, top: 0 });
     this.list.setSelected(null);
     this.setUrl(null);
     document.title = TITLE;
@@ -290,105 +339,100 @@ export class App {
     else if (r === 'failed') toast('Could not share this link');
   }
 
-  /** Scan: jump to a place you haven't logged yet. */
+  /** Surprise me: jump to a place you haven't found yet. */
   private next(): void {
     const all = this.catalogue.all();
     const p = nextUnseen(all, this.log.seen(), Math.random, this.selected?.id);
     if (!p) return;
-    if (all.every((x) => this.log.has(x.id))) toast('Every site logged — rescanning the whole atlas');
+    if (all.every((x) => this.log.has(x.id))) toast('You’ve found every place — starting another lap');
     this.select(p.id);
   }
 
   private nearby(): void {
     if (!('geolocation' in navigator)) {
-      toast('Location is not available on this device');
+      toast('Location isn’t available on this device');
       return;
     }
-    toast('Locating you…', 8000);
+    toast('Finding you…', 8000);
     navigator.geolocation.getCurrentPosition(
       ({ coords }) => {
         const me = { lat: coords.latitude, lng: coords.longitude };
         const [p] = [...this.catalogue.all()].sort((a, b) => distanceKm(me, a) - distanceKm(me, b));
         if (!p) return;
         this.select(p.id);
-        toast(`Nearest anomaly: ${formatKm(distanceKm(me, p))} from you`, 5000);
+        toast(`The nearest one is ${formatKm(distanceKm(me, p))} from you`, 5000);
       },
-      () => toast('Could not get your location'),
+      () => toast('Couldn’t get your location'),
       { enableHighAccuracy: false, timeout: 10_000, maximumAge: 600_000 },
     );
   }
 
-  private setView(view: View): void {
-    document.body.dataset.view = view;
-    document.querySelectorAll<HTMLButtonElement>('.bottom-nav [data-view]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.view === view)));
-    if (view === 'map') requestAnimationFrame(() => this.map.invalidateSize());
-  }
+  // ── Chrome ────────────────────────────────────────────────────────────────
 
   private bindChrome(): void {
-    document.querySelectorAll<HTMLButtonElement>('.bottom-nav [data-view]').forEach((b) =>
-      b.addEventListener('click', () => this.setView(b.dataset.view as View)),
+    document.querySelectorAll<HTMLButtonElement>('.tabbar [data-tab]').forEach((b) =>
+      b.addEventListener('click', () => {
+        const tab = b.dataset.tab as Tab;
+        if (tab === this.tab) {
+          // Tapping the current tab again scrolls to the top / returns to the globe.
+          if (tab === 'explore') {
+            this.deselect();
+            this.map.overview();
+          } else if (tab !== 'today') byId(tab === 'atlas' ? 'list-view' : 'play-view').scrollTo({ top: 0, behavior: 'smooth' });
+          return;
+        }
+        haptics.selection();
+        if (tab !== 'explore') this.deselect();
+        this.setTab(tab);
+      }),
     );
-    byId('btn-add-top').addEventListener('click', () => this.form.open());
-    byId('btn-random').addEventListener('click', () => this.next());
-    byId('btn-scan').addEventListener('click', () => this.next());
-    byId('btn-guess').addEventListener('click', () => this.guess.open());
-    byId('btn-expeditions').addEventListener('click', () => this.expeditions.open());
-
-    const menu = byId('menu');
-    const menuBtn = byId<HTMLButtonElement>('btn-menu');
-    const setMenu = (open: boolean) => {
-      menu.hidden = !open;
-      menuBtn.setAttribute('aria-expanded', String(open));
-      if (open) menu.querySelector<HTMLButtonElement>('button')?.focus();
-    };
-    menuBtn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      setMenu(menu.hidden);
+    byId('search-pill').addEventListener('click', () => {
+      this.setTab('atlas');
+      this.list.focusSearch();
     });
+    byId('btn-scan').addEventListener('click', () => this.next());
+    byId('btn-locate').addEventListener('click', () => this.nearby());
+    const layers = byId<HTMLButtonElement>('btn-layers');
+    layers.addEventListener('click', () => {
+      const sat = !this.map.satelliteShown;
+      this.map.useSatellite(sat);
+      layers.setAttribute('aria-label', sat ? 'Show street map' : 'Show satellite imagery');
+      haptics.selection();
+    });
+    byId('btn-add').addEventListener('click', () => this.form.open());
+
+    // Close the sheet's "⋯" menu when clicking elsewhere.
     document.addEventListener('click', (e) => {
-      if (!menu.hidden && !menu.contains(e.target as Node)) setMenu(false);
-      // Close the card's "⋯" menu when clicking elsewhere.
       document.querySelectorAll<HTMLDetailsElement>('.card-more[open]').forEach((d) => {
         if (!d.contains(e.target as Node)) d.open = false;
       });
     });
-    menu.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') {
-        setMenu(false);
-        menuBtn.focus();
-      }
-    });
 
-    const cycleTheme = initTheme(byId('theme-name'));
+    const settings = byId<HTMLDialogElement>('settings-dialog');
+    byId('btn-settings').addEventListener('click', () => settings.showModal());
+    initTheme(byId('theme-seg'), () => this.updateBars());
     const fileInput = byId<HTMLInputElement>('import-file');
-    menu.addEventListener('click', (e) => {
+    settings.addEventListener('click', (e) => {
       const action = (e.target as HTMLElement).closest<HTMLButtonElement>('[data-action]')?.dataset.action;
       if (!action) return;
-      if (action === 'theme') {
-        cycleTheme();
-        return; // keep the menu open so the label change is visible
-      }
-      setMenu(false);
-      if (action === 'today') {
-        const p = this.today();
-        if (p) {
-          this.deselect();
-          this.setView('map');
-          this.transmission.show(p);
-        }
-      }
-      if (action === 'nearby') this.nearby();
-      if (action === 'guess') this.guess.open();
-      if (action === 'expeditions') this.expeditions.open();
+      if (action !== 'import') settings.close();
       if (action === 'add') this.form.open();
       if (action === 'export') void this.exportCatalogue();
       if (action === 'import') fileInput.click();
       if (action === 'about') byId<HTMLDialogElement>('about-dialog').showModal();
       if (action === 'clear-log') {
+        const before = [...this.log.seen()];
         this.log.clear();
         this.map.refreshIcons();
         this.refresh();
-        toast('Field log cleared');
+        toast('Found places forgotten', 6000, {
+          label: 'Undo',
+          run: () => {
+            before.forEach((id) => this.log.add(id));
+            this.map.refreshIcons();
+            this.refresh();
+          },
+        });
       }
       if (action === 'reset') {
         const snapshot = this.catalogue.snapshot();
@@ -396,14 +440,24 @@ export class App {
         toast('Back to the original list', 6000, { label: 'Undo', run: () => this.catalogue.restore(snapshot) });
       }
     });
-
     fileInput.addEventListener('change', async () => {
       const file = fileInput.files?.[0];
       fileInput.value = '';
+      settings.close();
       if (file) await this.importFile(file);
     });
+    // Tap outside a bottom-sheet dialog to dismiss it.
+    document.querySelectorAll<HTMLDialogElement>('dialog.dialog').forEach((d) =>
+      d.addEventListener('click', (e) => {
+        if (e.target === d) d.close();
+      }),
+    );
 
-    DESKTOP.addEventListener('change', () => this.map.invalidateSize());
+    LARGE.addEventListener('change', () => {
+      this.map.invalidateSize();
+      this.updateBars();
+      this.renderPages();
+    });
   }
 
   private async exportCatalogue(): Promise<void> {

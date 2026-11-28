@@ -1,17 +1,19 @@
 import { App as CapApp } from '@capacitor/app';
-import { Capacitor } from '@capacitor/core';
+import { Capacitor, SystemBars, SystemBarsStyle } from '@capacitor/core';
 
 export type Route =
   | { kind: 'place'; id: string }
   | { kind: 'today' }
   | { kind: 'guess' }
   | { kind: 'list' }
+  | { kind: 'play' }
+  | { kind: 'explore' }
   | { kind: 'expedition'; id: string }
   | { kind: 'home' };
 
 /**
  * App links: oddatlas://place/<id>, oddatlas://today, oddatlas://play/guess, oddatlas://list,
- * oddatlas://expedition/<id> — and the same paths on https://oddatlas.web.app.
+ * oddatlas://play, oddatlas://explore, oddatlas://expedition/<id> — and the same paths on https://oddatlas.web.app.
  */
 export function parseAppLink(href: string): Route | null {
   let u: URL;
@@ -26,7 +28,9 @@ export function parseAppLink(href: string): Route | null {
   if (a === 'place' && b) return { kind: 'place', id: b };
   if (a === 'today') return { kind: 'today' };
   if (a === 'play' && b === 'guess') return { kind: 'guess' };
-  if (a === 'list') return { kind: 'list' };
+  if (a === 'list' || a === 'atlas') return { kind: 'list' };
+  if (a === 'play' && !b) return { kind: 'play' };
+  if (a === 'explore') return { kind: 'explore' };
   if (a === 'expedition' && b) return { kind: 'expedition', id: b };
   if (u.protocol === 'oddatlas:' || !a) return { kind: 'home' };
   return null;
@@ -47,4 +51,10 @@ export function initNative(onRoute: (r: Route) => void, onBack: () => boolean): 
   void CapApp.addListener('backButton', () => {
     if (!onBack()) void CapApp.exitApp();
   });
+}
+
+/** Status bar text colour: 'dark' = light text (over imagery / dark pages), 'light' = dark text. */
+export function setBarStyle(style: 'dark' | 'light'): void {
+  if (!Capacitor.isNativePlatform()) return;
+  void SystemBars.setStyle({ style: style === 'dark' ? SystemBarsStyle.Dark : SystemBarsStyle.Light }).catch(() => {});
 }

@@ -1,6 +1,8 @@
 import seed from '../data/places.json';
+import { dailyPick, formatKm, nextUnseen, related } from './core/discover';
 import type { Place } from './core/place';
-import { pickRandom } from './data/query';
+import { FieldLog } from './data/fieldLog';
+import { distanceKm } from './data/query';
 import { Catalogue, parseImport } from './data/store';
 import { MapView } from './map/mapView';
 import { saveTextFile, shareLink } from './platform/files';
@@ -9,35 +11,46 @@ import { byId, toast } from './ui/dom';
 import { PlaceForm } from './ui/form';
 import { ListView } from './ui/listView';
 import { initTheme } from './ui/theme';
+import { Transmission } from './ui/transmission';
 
 type View = 'map' | 'list';
 const DESKTOP = matchMedia('(min-width: 960px)');
+const TITLE = 'OddAtlas — Strange & Surprising Places on Earth, on a Map';
 
 /** Wires the catalogue, map, list, card and dialogs together. */
 export class App {
   private readonly catalogue = new Catalogue(seed as Place[]);
+  private readonly log = new FieldLog();
   private readonly map: MapView;
   private readonly list: ListView;
   private readonly card: Card;
   private readonly form: PlaceForm;
+  private readonly transmission: Transmission;
   private selected: Place | null = null;
-  private lastRandom: Place | undefined;
 
   constructor() {
-    this.map = new MapView(byId('map'), (id) => this.select(id), () => this.deselect());
-    this.list = new ListView(
-      (id) => {
+    this.map = new MapView(
+      byId('map'),
+      (id) => this.select(id),
+      () => this.deselect(),
+      (id) => this.log.has(id),
+    );
+    this.list = new ListView({
+      onPick: (id) => {
         this.setView('map');
         this.select(id);
       },
-      () => this.map.center(),
-      (id) => this.catalogue.isModified(id),
-    );
+      mapCenter: () => this.map.center(),
+      isUserPlace: (id) => this.catalogue.isModified(id),
+      isLogged: (id) => this.log.has(id),
+    });
     this.card = new Card({
       onClose: () => this.deselect(),
       onEdit: (p) => this.form.open(p),
       onDelete: (p) => this.remove(p),
       onShare: (p) => void this.share(p),
+      onNext: () => this.next(),
+      onPick: (id) => this.select(id),
     });
     this.form = new PlaceForm({
       mapCenter: () => this.map.center(),
@@ -49,6 +62,7 @@ export class App {
         this.select(p.id);
       },
     });
+    this.transmission = new Transmission((p) => this.select(p.id));
     this.catalogue.subscribe(() => this.refresh());
     this.bindChrome();
     this.bindReadout();
@@ -58,6 +72,11 @@ export class App {
   start(): void {
     const id = new URLSearchParams(location.search).get('place');
     if (id && this.catalogue.get(id)) this.select(id, false);
+    else this.transmission.maybeShow(this.today());
+  }
+
+  private today(): Place | undefined {
+    return dailyPick(this.catalogue.all(), new Date());
   }
 
   private refresh(): void {
@@ -67,10 +86,8 @@ export class App {
     this.updateTelemetry(all);
     if (this.selected) {
       const fresh = this.catalogue.get(this.selected.id);
-      if (fresh) {
-        this.selected = fresh;
-        this.card.show(fresh, this.catalogue.isModified(fresh.id));
-      } else this.deselect();
+      if (fresh) this.showCard(fresh, false);
+      else this.deselect();
     }
   }
 
@@ -79,8 +96,8 @@ export class App {
     const pad = (n: number) => String(n).padStart(2, '0');
     byId('stat-sites').textContent = pad(all.length);
     byId('stat-countries').textContent = pad(new Set(all.map((p) => p.country)).size);
-    byId('stat-classes').textContent = pad(new Set(all.map((p) => p.category)).size);
-    byId('stat-yours').textContent = pad(all.filter((p) => this.catalogue.isModified(p.id)).length);
+    byId('stat-logged').textContent = pad(this.log.count(all.map((p) => p.id)));
+    byId('stat-unsolved').textContent = pad(all.filter((p) => p.status === 'debated' || p.status === 'unexplained').length);
     byId('status-count').textContent = `${all.length} SITES TRACKED`;
   }
 
@@ -104,15 +121,33 @@ export class App {
   private select(id: string, fly = true): void {
     const p = this.catalogue.get(id);
     if (!p) return;
+    if (this.transmission.visible) this.transmission.hide();
     this.selected = p;
     if (!DESKTOP.matches) this.setView('map');
-    this.card.show(p, this.catalogue.isModified(p.id));
+    const first = this.log.add(p.id);
+    this.showCard(p, first);
     this.map.focus(p, { fly, inset: this.card.inset() });
     this.list.setSelected(p.id);
+    if (first) {
+      this.list.render();
+      this.updateTelemetry(this.catalogue.all());
+    }
     const url = new URL(location.href);
     url.searchParams.set('place', p.id);
     history.replaceState(null, '', url);
     document.title = `${p.name} — OddAtlas`;
+  }
+
+  private showCard(p: Place, newlyLogged: boolean): void {
+    const all = this.catalogue.all();
+    this.selected = p;
+    this.card.show(p, {
+      isUserPlace: this.catalogue.isModified(p.id),
+      newlyLogged,
+      logged: this.log.count(all.map((x) => x.id)),
+      total: all.length,
+      related: related(p, all),
+    });
   }
 
   private deselect(): void {
@@ -123,30 +158,57 @@ export class App {
     const url = new URL(location.href);
     url.searchParams.delete('place');
     history.replaceState(null, '', url);
-    document.title = 'OddAtlas — Strange & Surprising Places on Earth, on a Map';
+    document.title = TITLE;
   }
 
+  /** Delete without a blocking confirm(): the toast offers Undo instead. */
   private remove(p: Place): void {
-    const note = this.catalogue.isSeed(p.id) ? ' You can bring it back with “Reset to original list”.' : '';
-    if (!confirm(`Delete “${p.name}” from your atlas?${note}`)) return;
+    const snapshot = this.catalogue.snapshot();
     this.catalogue.remove(p.id);
     this.deselect();
-    toast(`Deleted “${p.name}”`);
+    toast(`Removed “${p.name}”`, 6000, {
+      label: 'Undo',
+      run: () => {
+        this.catalogue.restore(snapshot);
+        this.select(p.id, false);
+      },
+    });
   }
 
   private async share(p: Place): Promise<void> {
     const url = new URL(location.href);
     url.search = `?place=${p.id}`;
-    const r = await shareLink(p.name, url.toString());
+    const r = await shareLink(p.hook ? `${p.hook} — ${p.name}` : p.name, url.toString());
     if (r === 'copied') toast('Link copied');
     else if (r === 'failed') toast('Could not share this link');
   }
 
-  private random(): void {
-    const p = pickRandom(this.catalogue.all(), Math.random, this.lastRandom);
+  /** Scan: jump to a place you haven't logged yet. */
+  private next(): void {
+    const all = this.catalogue.all();
+    const p = nextUnseen(all, this.log.seen(), Math.random, this.selected?.id);
     if (!p) return;
-    this.lastRandom = p;
+    if (all.every((x) => this.log.has(x.id))) toast('Every site logged — rescanning the whole atlas');
     this.select(p.id);
+  }
+
+  private nearby(): void {
+    if (!('geolocation' in navigator)) {
+      toast('Location is not available on this device');
+      return;
+    }
+    toast('Locating you…', 8000);
+    navigator.geolocation.getCurrentPosition(
+      ({ coords }) => {
+        const me = { lat: coords.latitude, lng: coords.longitude };
+        const [p] = [...this.catalogue.all()].sort((a, b) => distanceKm(me, a) - distanceKm(me, b));
+        if (!p) return;
+        this.select(p.id);
+        toast(`Nearest anomaly: ${formatKm(distanceKm(me, p))} from you`, 5000);
+      },
+      () => toast('Could not get your location'),
+      { enableHighAccuracy: false, timeout: 10_000, maximumAge: 600_000 },
+    );
   }
 
   private setView(view: View): void {
@@ -159,9 +221,9 @@ export class App {
     document.querySelectorAll<HTMLButtonElement>('.bottom-nav [data-view]').forEach((b) =>
       b.addEventListener('click', () => this.setView(b.dataset.view as View)),
     );
-    byId('btn-add').addEventListener('click', () => this.form.open());
     byId('btn-add-top').addEventListener('click', () => this.form.open());
-    byId('btn-random').addEventListener('click', () => this.random());
+    byId('btn-random').addEventListener('click', () => this.next());
+    byId('btn-scan').addEventListener('click', () => this.next());
 
     const menu = byId('menu');
     const menuBtn = byId<HTMLButtonElement>('btn-menu');
@@ -176,6 +238,10 @@ export class App {
     });
     document.addEventListener('click', (e) => {
       if (!menu.hidden && !menu.contains(e.target as Node)) setMenu(false);
+      // Close the card's "⋯" menu when clicking elsewhere.
+      document.querySelectorAll<HTMLDetailsElement>('.card-more[open]').forEach((d) => {
+        if (!d.contains(e.target as Node)) d.open = false;
+      });
     });
     menu.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
@@ -194,12 +260,29 @@ export class App {
         return; // keep the menu open so the label change is visible
       }
       setMenu(false);
+      if (action === 'today') {
+        const p = this.today();
+        if (p) {
+          this.deselect();
+          this.setView('map');
+          this.transmission.show(p);
+        }
+      }
+      if (action === 'nearby') this.nearby();
+      if (action === 'add') this.form.open();
       if (action === 'export') void this.exportCatalogue();
       if (action === 'import') fileInput.click();
       if (action === 'about') byId<HTMLDialogElement>('about-dialog').showModal();
-      if (action === 'reset' && confirm('Remove all your additions, edits and deletions and go back to the original list?')) {
+      if (action === 'clear-log') {
+        this.log.clear();
+        this.map.refreshIcons();
+        this.refresh();
+        toast('Field log cleared');
+      }
+      if (action === 'reset') {
+        const snapshot = this.catalogue.snapshot();
         this.catalogue.reset();
-        toast('Back to the original list');
+        toast('Back to the original list', 6000, { label: 'Undo', run: () => this.catalogue.restore(snapshot) });
       }
     });
 

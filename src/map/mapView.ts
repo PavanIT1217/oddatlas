@@ -13,13 +13,14 @@ export class MapView {
   private readonly street: L.TileLayer;
   private readonly satellite: L.TileLayer;
   private readonly cluster: L.MarkerClusterGroup;
-  private readonly markers = new Map<string, { marker: L.Marker; place: Place; selected: boolean }>();
+  private readonly markers = new Map<string, { marker: L.Marker; place: Place; key: string }>();
   private selectedId: string | null = null;
 
   constructor(
     el: HTMLElement,
     private readonly onSelect: (id: string) => void,
     onBackgroundClick: () => void,
+    private readonly isLogged: (id: string) => boolean = () => false,
   ) {
     this.street = L.tileLayer(STREET_URL, {
       maxZoom: 19,
@@ -66,7 +67,7 @@ export class MapView {
     this.markers.clear();
     const layers = places.map((p) => {
       const m = L.marker([p.lat, p.lng], {
-        icon: this.icon(p, p.id === this.selectedId),
+        icon: this.icon(p),
         title: p.name,
         alt: p.name,
         keyboard: true,
@@ -80,16 +81,23 @@ export class MapView {
         const key = (e as L.LeafletKeyboardEvent).originalEvent.key;
         if (key === 'Enter' || key === ' ') this.onSelect(p.id);
       });
-      this.markers.set(p.id, { marker: m, place: p, selected: p.id === this.selectedId });
+      this.markers.set(p.id, { marker: m, place: p, key: this.iconKey(p) });
       return m;
     });
     this.cluster.addLayers(layers);
   }
 
-  private icon(p: Place, selected: boolean): L.DivIcon {
+  /** Marker look: selected (orange ping), logged (dimmed, ticked), unsolved (dashed ring). */
+  private iconKey(p: Place): string {
+    return [p.id === this.selectedId ? 'selected' : '', this.isLogged(p.id) ? 'logged' : '', p.status && p.status !== 'explained' ? 'mystery' : '']
+      .filter(Boolean)
+      .join(' ');
+  }
+
+  private icon(p: Place): L.DivIcon {
     return L.divIcon({
       className: '',
-      html: `<div class="odd-marker${selected ? ' selected' : ''}" data-cat="${p.category}"></div>`,
+      html: `<div class="odd-marker ${this.iconKey(p)}" data-cat="${p.category}"></div>`,
       iconSize: [24, 24],
       iconAnchor: [12, 12],
     });
@@ -116,12 +124,13 @@ export class MapView {
     this.refreshIcons();
   }
 
-  private refreshIcons(): void {
-    for (const [id, entry] of this.markers) {
-      const sel = id === this.selectedId;
-      if (entry.selected !== sel) {
-        entry.selected = sel;
-        entry.marker.setIcon(this.icon(entry.place, sel));
+  /** Re-draw markers whose state changed (selection, logged). */
+  refreshIcons(): void {
+    for (const entry of this.markers.values()) {
+      const key = this.iconKey(entry.place);
+      if (entry.key !== key) {
+        entry.key = key;
+        entry.marker.setIcon(this.icon(entry.place));
       }
     }
   }

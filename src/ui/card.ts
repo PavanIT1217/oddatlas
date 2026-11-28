@@ -1,4 +1,5 @@
-import { CATEGORY_CODE, CATEGORY_LABEL, type Place } from '../core/place';
+import { formatKm } from '../core/discover';
+import { CATEGORY_CODE, CATEGORY_LABEL, STATUS_LABEL, type Place } from '../core/place';
 import { byId, h, svgIcon } from './dom';
 
 export interface CardActions {
@@ -6,9 +7,29 @@ export interface CardActions {
   onEdit(p: Place): void;
   onDelete(p: Place): void;
   onShare(p: Place): void;
+  onNext(): void;
+  onPick(id: string): void;
 }
 
-/** The details card shown over the map for the selected place. */
+export interface CardContext {
+  isUserPlace: boolean;
+  /** True the first time this place is opened (shows a "logged" stamp). */
+  newlyLogged: boolean;
+  logged: number;
+  total: number;
+  related: { place: Place; why: string }[];
+}
+
+const sourceName = (url: string) => {
+  try {
+    const u = new URL(url);
+    return u.hostname.endsWith('wikipedia.org') ? 'Wikipedia' : u.hostname.replace(/^www\./, '');
+  } catch {
+    return 'Source';
+  }
+};
+
+/** The details card shown over the map for the selected place: question first, then the reveal. */
 export class Card {
   private readonly el = byId('card');
 
@@ -18,55 +39,103 @@ export class Card {
     });
   }
 
-  show(p: Place, isUserPlace: boolean): void {
+  show(p: Place, ctx: CardContext): void {
     const fmt = (v: number, pos: string, neg: string) => `${Math.abs(v).toFixed(3)}°${v >= 0 ? pos : neg}`;
+    const btn = (label: string, cls: string, fn: () => void, ...icon: (Node | string)[]) => {
+      const b = h('button', { class: cls, type: 'button' }, ...icon, label);
+      b.addEventListener('click', fn);
+      return b;
+    };
     const close = h('button', { class: 'icon-btn', type: 'button', 'aria-label': 'Close' }, svgIcon('i-x'));
     close.addEventListener('click', () => this.actions.onClose());
-    const edit = h('button', { class: 'btn small', type: 'button' }, 'Edit');
-    edit.addEventListener('click', () => this.actions.onEdit(p));
-    const del = h('button', { class: 'btn small ghost danger', type: 'button' }, 'Delete');
-    del.addEventListener('click', () => this.actions.onDelete(p));
-    const share = h('button', { class: 'btn small ghost', type: 'button' }, 'Share');
-    share.addEventListener('click', () => this.actions.onShare(p));
 
-    const metric = (label: string, value: string, title?: string) =>
-      h('div', { class: 'metric', title }, h('dt', {}, label), h('dd', {}, value));
+    // Edit / delete live behind "⋯": they're for curating your own atlas, not the main thing to do here.
+    const more = h(
+      'details',
+      { class: 'card-more' },
+      h('summary', { class: 'icon-btn', 'aria-label': 'More actions' }, svgIcon('i-dots')),
+      h(
+        'div',
+        { class: 'menu card-menu', role: 'menu' },
+        btn('Edit this place', '', () => this.actions.onEdit(p)),
+        btn(ctx.isUserPlace ? 'Delete' : 'Remove from my atlas', 'danger', () => this.actions.onDelete(p)),
+      ),
+    );
 
-    this.el.replaceChildren(
+    const metric = (label: string, value: string, title?: string) => h('div', { class: 'metric', title }, h('dt', {}, label), h('dd', {}, value));
+    const status = p.status ? h('span', { class: `status status-${p.status}` }, STATUS_LABEL[p.status]) : null;
+
+    const parts: (Node | null)[] = [
       h(
         'div',
         { class: 'card-head' },
         h(
           'div',
           { style: 'flex:1;min-width:0' },
-          h('div', { class: 'card-kicker' }, h('i', { 'aria-hidden': 'true' }), isUserPlace ? 'Target locked · your edit' : 'Target locked'),
+          h(
+            'div',
+            { class: 'card-kicker' },
+            h('i', { 'aria-hidden': 'true' }),
+            ctx.isUserPlace ? 'Target locked · your entry' : 'Target locked',
+            ctx.newlyLogged ? h('span', { class: 'logged-stamp' }, svgIcon('i-check'), `Logged ${ctx.logged}/${ctx.total}`) : null,
+          ),
           h('h2', { id: 'card-title' }, p.name),
-          h('div', { class: 'country' }, p.country),
+          h('div', { class: 'country' }, p.country, ' · ', CATEGORY_LABEL[p.category]),
         ),
+        more,
         close,
       ),
+      p.hook ? h('p', { class: 'hook' }, p.hook) : null,
       h(
         'dl',
         { class: 'metrics' },
         metric('Lat', fmt(p.lat, 'N', 'S')),
         metric('Lng', fmt(p.lng, 'E', 'W')),
-        metric('Zoom', `Z${p.zoom}`),
+        metric('Size', p.sizeKm ? formatKm(p.sizeKm) : `Z${p.zoom}`),
         metric('Class', CATEGORY_CODE[p.category], CATEGORY_LABEL[p.category]),
       ),
-      h('h3', {}, CATEGORY_LABEL[p.category]),
+      h('h3', {}, 'What you’re looking at'),
       h('p', {}, p.description),
-      h('h3', {}, 'Anomaly'),
+      h('h3', {}, 'The anomaly', status),
       h('p', {}, p.whyStrange),
-      h('div', { class: 'tags' }, ...p.tags.map((t) => h('span', {}, `#${t}`))),
+      p.scale || p.era
+        ? h(
+            'ul',
+            { class: 'facts' },
+            p.scale ? h('li', {}, h('b', {}, 'Scale'), p.scale) : null,
+            p.era ? h('li', {}, h('b', {}, 'When'), p.era) : null,
+          )
+        : null,
       h(
         'div',
         { class: 'card-actions' },
-        h('a', { class: 'btn small primary', href: p.googleMapsUrl, target: '_blank', rel: 'noopener' }, svgIcon('i-pin'), 'Open in Google Maps'),
-        share,
-        edit,
-        del,
+        btn('Next anomaly', 'btn small primary', () => this.actions.onNext(), svgIcon('i-radar')),
+        btn('Share', 'btn small ghost', () => this.actions.onShare(p)),
+        h('a', { class: 'btn small ghost', href: p.googleMapsUrl, target: '_blank', rel: 'noopener' }, svgIcon('i-pin'), 'Google Maps'),
       ),
-    );
+      h('div', { class: 'tags' }, ...p.tags.map((t) => h('span', {}, `#${t}`))),
+      ctx.related.length
+        ? h(
+            'nav',
+            { class: 'related', 'aria-label': 'Related places' },
+            h('h3', {}, 'Next signals'),
+            ...ctx.related.map(({ place, why }) => {
+              const b = h('button', { type: 'button', class: 'related-item' }, h('span', { class: 'badge' }, CATEGORY_CODE[place.category]), h('span', {}, h('b', {}, place.name), h('small', {}, why)));
+              b.addEventListener('click', () => this.actions.onPick(place.id));
+              return b;
+            }),
+          )
+        : null,
+      p.sources?.length
+        ? h(
+            'p',
+            { class: 'sources' },
+            'Read more: ',
+            ...p.sources.flatMap((u, i) => [i ? ' · ' : '', h('a', { href: u, target: '_blank', rel: 'noopener' }, sourceName(u))]),
+          )
+        : null,
+    ];
+    this.el.replaceChildren(...parts.filter((n): n is Node => n !== null));
     this.el.setAttribute('aria-labelledby', 'card-title');
     this.el.hidden = false;
     this.el.scrollTop = 0;

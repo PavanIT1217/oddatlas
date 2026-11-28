@@ -120,6 +120,16 @@ export class Catalogue {
     this.save();
   }
 
+  /** An opaque copy of the local changes, for undo. */
+  snapshot(): string {
+    return JSON.stringify(this.overlay);
+  }
+
+  restore(snapshot: string): void {
+    this.overlay = JSON.parse(snapshot) as Overlay;
+    this.save();
+  }
+
   /** Forget all local changes. */
   reset(): void {
     this.overlay = emptyOverlay();

@@ -21,12 +21,22 @@ export function h<K extends keyof HTMLElementTagNameMap>(
 }
 
 let toastTimer: ReturnType<typeof setTimeout> | undefined;
-export function toast(text: string, ms = 3200): void {
+/** Status message at the bottom of the screen, optionally with one action button (e.g. Undo). */
+export function toast(text: string, ms = 3200, action?: { label: string; run(): void }): void {
   const el = byId('toast');
-  el.textContent = text;
+  const hide = () => (el.hidden = true);
+  el.replaceChildren(h('span', {}, text));
+  if (action) {
+    const b = h('button', { type: 'button', class: 'toast-action' }, action.label);
+    b.addEventListener('click', () => {
+      hide();
+      action.run();
+    });
+    el.append(b);
+  }
   el.hidden = false;
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => (el.hidden = true), ms);
+  toastTimer = setTimeout(hide, ms);
 }
 
 export function svgIcon(id: string): SVGSVGElement {

@@ -662,9 +662,8 @@ body[data-view='list'] .map-view {
 }
 .card h2 {
   margin: 6px 0 2px;
-  font: 700 1.12rem/1.3 var(--display);
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
+  font: 700 1.3rem/1.25 var(--sans);
+  letter-spacing: -0.01em;
   flex: 1;
 }
 .card .country {
@@ -676,7 +675,7 @@ body[data-view='list'] .map-view {
 .metrics {
   display: grid;
   /* coordinates need more room than zoom/class codes */
-  grid-template-columns: 1.4fr 1.4fr 0.7fr 0.7fr;
+  grid-template-columns: 1.3fr 1.3fr 1fr 0.7fr;
   gap: 6px;
   margin: 12px 0 4px;
 }
@@ -709,6 +708,9 @@ body[data-view='list'] .map-view {
 .card h3::before {
   content: '// ';
   opacity: 0.6;
+}
+.card h3 .status {
+  margin-left: 8px;
 }
 .card p {
   margin: 0;
@@ -1101,4 +1103,254 @@ body[data-view='list'] .map-view {
     animation: none !important;
     transition: none !important;
   }
+}
+
+/* ---------- Discovery: teaser, status, facts, related, sources ---------- */
+.hook {
+  margin: 12px 0 0 !important;
+  padding-left: 12px;
+  border-left: 2px solid var(--warn);
+  font: 600 1.02rem/1.4 var(--sans);
+  color: var(--text);
+}
+.status {
+  display: inline-block;
+  padding: 1px 7px;
+  border-radius: 3px;
+  font: 600 0.62rem var(--mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  vertical-align: 1px;
+  border: 1px solid currentColor;
+}
+.status-explained {
+  color: var(--ok);
+}
+.status-debated {
+  color: var(--warn);
+}
+.status-unexplained {
+  color: var(--danger);
+  box-shadow: 0 0 8px rgb(255 92 108 / 0.35);
+}
+.place-item .meta .status {
+  margin-left: 8px;
+  font-size: 0.56rem;
+}
+.facts {
+  list-style: none;
+  margin: 12px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 4px;
+  font-size: 0.9rem;
+}
+.facts b {
+  display: inline-block;
+  min-width: 52px;
+  margin-right: 8px;
+  font: 600 0.62rem var(--mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.related {
+  margin-top: 6px;
+}
+.related-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  margin-top: 4px;
+  padding: 6px 10px;
+  text-align: left;
+  color: var(--text);
+  background: var(--panel-2);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  cursor: pointer;
+  font: inherit;
+}
+.related-item:hover {
+  border-color: var(--line-strong);
+}
+.related-item .badge {
+  font: 600 0.62rem var(--mono);
+  color: var(--accent);
+  border: 1px solid var(--line-strong);
+  border-radius: 3px;
+  padding: 3px 5px;
+}
+.related-item b {
+  display: block;
+  line-height: 1.25;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+.related-item small {
+  color: var(--muted);
+  font: 0.7rem var(--mono);
+}
+.sources {
+  margin-top: 12px !important;
+  font: 0.72rem var(--mono);
+  color: var(--muted);
+}
+.logged-stamp {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: auto;
+  color: var(--ok);
+  animation: card-in 0.4s ease-out;
+}
+.logged-stamp svg {
+  width: 12px;
+  height: 12px;
+}
+.card-more {
+  position: relative;
+}
+.card-more summary {
+  list-style: none;
+}
+.card-more summary::-webkit-details-marker {
+  display: none;
+}
+.card-menu {
+  position: absolute;
+  right: 0;
+  top: 40px;
+  min-width: 200px;
+}
+.card-menu .danger {
+  color: var(--danger);
+}
+.place-item.logged .badge {
+  opacity: 0.55;
+}
+.place-item .seen {
+  display: inline-flex;
+  margin-left: 6px;
+  color: var(--ok);
+  vertical-align: -2px;
+}
+.place-item .seen svg {
+  width: 14px;
+  height: 14px;
+}
+
+/* Markers: logged places dim with a tick; unsolved ones get a dashed outer ring. */
+.odd-marker.logged {
+  opacity: 0.6;
+  border-style: dotted;
+}
+.odd-marker.mystery::before {
+  content: '';
+  position: absolute;
+  inset: -6px;
+  border: 1px dashed var(--warn);
+  border-radius: 50%;
+}
+
+/* ---------- Scan buttons ---------- */
+.scan-btn svg {
+  animation: spin 4s linear infinite;
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.bottom-nav .scan {
+  justify-self: center;
+  width: min(128px, 100%);
+  margin: -14px 0 6px;
+  color: var(--accent-ink);
+  background: var(--accent);
+  border-radius: 16px;
+  box-shadow: var(--glow-strong);
+}
+.bottom-nav .scan svg {
+  animation: spin 4s linear infinite;
+}
+
+/* ---------- Toast action ---------- */
+.toast {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.toast[hidden] {
+  display: none;
+}
+.toast-action {
+  border: 0;
+  background: none;
+  color: var(--accent);
+  font: 700 0.8rem var(--mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  padding: 4px 0;
+}
+
+/* ---------- Incoming transmission ---------- */
+.transmission {
+  position: absolute;
+  z-index: 850;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: min(460px, calc(100% - 28px));
+  padding: 20px;
+  background: var(--brackets), var(--panel);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  box-shadow:
+    var(--shadow),
+    var(--glow-strong);
+  animation: tx-in 0.5s ease-out;
+}
+@keyframes tx-in {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -46%);
+    filter: blur(4px);
+  }
+}
+.tx-kicker {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--warn);
+  font: 0.68rem var(--mono);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+.tx-kicker i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--warn);
+  box-shadow: 0 0 8px var(--warn);
+  animation: blink 1.2s steps(2) infinite;
+}
+.tx-hook {
+  margin: 12px 0 6px;
+  font: 700 1.35rem/1.3 var(--sans);
+}
+.tx-meta {
+  margin: 0 0 16px;
+  color: var(--muted);
+  font: 0.75rem var(--mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.tx-actions {
+  display: flex;
+  gap: 10px;
 }

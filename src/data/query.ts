@@ -1,10 +1,12 @@
-import type { Category, Place } from '../core/place';
+import type { Category, Place, Status } from '../core/place';
 
 export type SortKey = 'name' | 'newest' | 'country' | 'category' | 'nearest';
 
 export interface Query {
   text: string;
   category: Category | '';
+  /** '' = any; 'mystery' = debated or unexplained. */
+  status?: Status | 'mystery' | '';
   tags: string[];
   sort: SortKey;
   /** Reference point for "nearest" sorting (e.g. the map centre). */
@@ -16,9 +18,10 @@ export function filterPlaces(places: Place[], q: Query): Place[] {
   const needle = fold(q.text.trim());
   const out = places.filter((p) => {
     if (q.category && p.category !== q.category) return false;
+    if (q.status === 'mystery' ? p.status !== 'debated' && p.status !== 'unexplained' : q.status && p.status !== q.status) return false;
     if (q.tags.length && !q.tags.every((t) => p.tags.includes(t))) return false;
     if (!needle) return true;
-    const hay = fold([p.name, p.country, p.description, p.whyStrange, p.category, ...p.tags].join(' '));
+    const hay = fold([p.name, p.country, p.hook ?? '', p.description, p.whyStrange, p.category, p.status ?? '', p.era ?? '', ...p.tags].join(' '));
     return needle.split(/\s+/).every((w) => hay.includes(w));
   });
   return sortPlaces(out, q.sort, q.near);

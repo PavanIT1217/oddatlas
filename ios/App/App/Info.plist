@@ -43,6 +43,8 @@
       </array>
     </dict>
 	</dict>
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>OddAtlas uses your location once, when you ask for the nearest anomaly to you. It is never stored or sent anywhere.</string>
 	<key>UILaunchStoryboardName</key>
 	<string>LaunchScreen</string>
 	<key>UIMainStoryboardFile</key>

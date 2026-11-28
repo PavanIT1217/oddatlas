@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- HUD background: shows behind the status and navigation bars (edge-to-edge). -->
-    <color name="oddatlas_bg">#050b14</color>
+    <color name="oddatlas_bg">#03070f</color>
 </resources>

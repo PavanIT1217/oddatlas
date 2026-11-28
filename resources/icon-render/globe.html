@@ -1,0 +1,36 @@
+<!doctype html><body style="margin:0;background:#000"><canvas id="c" width="2048" height="2048"></canvas>
+<script>
+async function render(opts) {
+  const { lat0, lon0, R, cx, cy, light } = opts;
+  const img = new Image(); img.src = 'world.jpg'; await img.decode();
+  const tc = document.createElement('canvas'); tc.width = img.width; tc.height = img.height;
+  const tx = tc.getContext('2d'); tx.drawImage(img, 0, 0);
+  const T = tx.getImageData(0, 0, img.width, img.height).data;
+  const c = document.getElementById('c'); const g = c.getContext('2d');
+  const out = g.createImageData(2048, 2048); const O = out.data;
+  const φ0 = lat0 * Math.PI / 180, λ0 = lon0 * Math.PI / 180;
+  const [lx, ly, lz] = (() => { const v = light; const n = Math.hypot(...v); return v.map(x => x / n); })();
+  for (let py = 0; py < 2048; py++) for (let px = 0; px < 2048; px++) {
+    const x = (px - cx) / R, y = (cy - py) / R; const r2 = x * x + y * y; if (r2 > 1) continue;
+    const z = Math.sqrt(1 - r2);
+    // inverse orthographic
+    const ρ = Math.sqrt(r2), cc = Math.asin(Math.min(1, ρ));
+    const φ = ρ === 0 ? φ0 : Math.asin(Math.cos(cc) * Math.sin(φ0) + y * Math.sin(cc) * Math.cos(φ0) / ρ);
+    const λ = λ0 + Math.atan2(x * Math.sin(cc), ρ * Math.cos(φ0) * Math.cos(cc) - y * Math.sin(φ0) * Math.sin(cc));
+    let u = ((λ / Math.PI + 1) / 2) % 1; if (u < 0) u += 1; const v = 0.5 - φ / Math.PI;
+    const ti = (Math.floor(v * (img.height - 1)) * img.width + Math.floor(u * (img.width - 1))) * 4;
+    // lighting: lambert + soft terminator, slight limb darkening
+    const ndl = x * lx + y * ly + z * lz;
+    const day = Math.max(0, Math.min(1, (ndl + 0.12) / 0.6));
+    const k = 0.035 + 1.2 * Math.pow(day, 1.15) * (0.78 + 0.22 * z);
+    let r = T[ti], gg = T[ti + 1], bb = T[ti + 2];
+    // Ocean grade: the source's navy water becomes a deep, clean blue.
+    const water = bb > r + 18 && bb > gg + 8 ? 1 : 0;
+    if (water) { r = r * 0.35 + 6; gg = gg * 0.75 + 38; bb = bb * 0.9 + 70; }
+    const i = (py * 2048 + px) * 4;
+    O[i] = Math.min(255, r * k); O[i + 1] = Math.min(255, gg * k); O[i + 2] = Math.min(255, bb * k + 10 * (1 - day)); O[i + 3] = 255;
+  }
+  g.putImageData(out, 0, 0);
+  return c.toDataURL('image/png');
+}
+</script>

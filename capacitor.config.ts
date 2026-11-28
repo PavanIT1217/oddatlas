@@ -4,9 +4,9 @@ const config: CapacitorConfig = {
   appId: 'com.webappslab.oddatlas',
   appName: 'OddAtlas',
   webDir: 'dist',
-  backgroundColor: '#050b14',
+  backgroundColor: '#03070f',
   plugins: {
-    SplashScreen: { launchShowDuration: 600, backgroundColor: '#050b14', showSpinner: false },
+    SplashScreen: { launchShowDuration: 600, backgroundColor: '#03070f', showSpinner: false },
     // Light status-bar icons over the dark HUD.
     SystemBars: { style: 'DARK' },
   },

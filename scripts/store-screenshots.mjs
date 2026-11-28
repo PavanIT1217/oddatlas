@@ -19,7 +19,7 @@ const ICON = readFileSync(new URL('../resources/icon-source.svg', import.meta.ur
 // Order = store order. [capture, file slug, headline, subline]
 const SHOTS = [
   ['01-today', 'today', 'A new mystery\nevery day', 'One strange place on Earth, seen from orbit'],
-  ['04-explore', 'globe', 'The whole planet\nin your hand', '133 oddities, each checked against real satellite imagery'],
+  ['04-explore', 'globe', 'The whole planet\nin your hand', '168 oddities, each checked against real satellite imagery'],
   ['02-place-richat', 'story', 'Every place\ntells its story', 'What you’re seeing, why it’s strange, and how big it really is'],
   ['07-guess', 'guess', 'Guess the place', 'Five satellite views a day. Share your score.'],
   ['05-atlas', 'atlas', 'Collect them all', 'Search by country, kind, and how much science knows'],
@@ -96,6 +96,6 @@ const feature = `<!doctype html><meta charset="utf-8"><style>body{margin:0;width
 background:radial-gradient(ellipse at 30% 40%,#17324d,#000 75%)}
 .i{width:300px;height:300px;flex:none;border-radius:66px;overflow:hidden;box-shadow:0 0 50px rgba(79,216,255,.35)}
 .b{font-size:68px;font-weight:800;letter-spacing:-.03em}.s{margin-top:14px;font-size:34px;line-height:1.2;font-weight:700;letter-spacing:-.015em}.k{margin-top:16px;font-size:22px;font-weight:600;color:#ffd27a}</style>
-<div class="i">${ICON}</div><div><div class="b">OddAtlas</div><div class="s">The strangest places on Earth, seen from orbit</div><div class="k">133 places · a new mystery every day</div></div>`;
+<div class="i">${ICON}</div><div><div class="b">OddAtlas</div><div class="s">The strangest places on Earth, seen from orbit</div><div class="k">168 places · a new mystery every day</div></div>`;
 await render(join(OUT, 'play-store/feature-graphic-1024x500.png'), feature, 1024, 500, 'png');
 await browser.close();

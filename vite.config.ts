@@ -1,11 +1,13 @@
 import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { defineConfig, type Plugin } from 'vitest/config';
 
 export const SITE = 'https://oddatlas.web.app/';
 
 interface SeedPlace {
   id: string;
+  zoom: number;
   name: string;
   lat: number;
   lng: number;
@@ -115,10 +117,38 @@ function requireTileKey(): Plugin {
   };
 }
 
+/**
+ * Data for the iOS Home Screen widget (ios/App/OddAtlasWidget): the daily-pick pool in the same order as
+ * src/core/discover.ts dailyPick, and the satellite tile URL. Written on every build (git-ignored: it
+ * contains the tile key, like the web bundle).
+ */
+function widgetData(): Plugin {
+  let key = '';
+  return {
+    name: 'oddatlas-widget-data',
+    apply: 'build',
+    configResolved(c) {
+      key = c.env.VITE_ARCGIS_API_KEY ?? '';
+    },
+    closeBundle() {
+      const dir = fileURLToPath(new URL('./ios/App/OddAtlasWidget', import.meta.url));
+      if (!existsSync(dir)) return;
+      const pool = readPlaces()
+        .filter((p) => p.hook)
+        .sort((a, b) => a.id.localeCompare(b.id))
+        .map(({ id, name, hook, country, lat, lng, zoom }) => ({ id, name, hook, country, lat, lng, zoom }));
+      const tileUrl = key
+        ? `https://ibasemaps-api.arcgis.com/arcgis/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}?token=${key}`
+        : 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}';
+      writeFileSync(join(dir, 'WidgetData.json'), JSON.stringify({ tileUrl, pool }));
+    },
+  };
+}
+
 export default defineConfig({
   // Absolute paths: place pages live at /place/<id>/. Capacitor serves dist from its own root, so this works there too.
   base: '/',
-  plugins: [requireTileKey(), seoCatalogue()],
+  plugins: [requireTileKey(), seoCatalogue(), widgetData()],
   build: { target: 'es2020', sourcemap: true },
   test: { include: ['tests/**/*.test.ts'], environment: 'node' },
 });

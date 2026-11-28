@@ -9,3 +9,5 @@ sim-shots/
 store-shots/
 android/key.properties
 .env.local
+ios/App/OddAtlasWidget/WidgetData.json
+sim-shots-ipad/

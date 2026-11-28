@@ -7,32 +7,37 @@
 Geoglyphs, bizarre landforms, abandoned structures, pink lakes, burning craters and mysterious
 installations — every one visible from above. Live: **https://oddatlas.web.app/**
 
-Vite + TypeScript + Leaflet, OpenStreetMap tiles plus an Esri World Imagery satellite layer, no API keys
-and no backend. Ships as a website, an installable PWA and iOS / Android apps (Capacitor).
+Vite + TypeScript + MapLibre GL (a 3D satellite globe on licensed Esri imagery), no backend. Ships as a website,
+an installable PWA and iOS / Android apps (Capacitor), with a Home Screen widget on iOS.
 
-| Daily transmission | Target card | List | Guess the anomaly | Expedition |
-| --- | --- | --- | --- | --- |
-| ![Transmission](docs/screenshots/mobile-transmission.jpg) | ![Card](docs/screenshots/mobile-card.jpg) | ![List](docs/screenshots/mobile-list.jpg) | ![Guess](docs/screenshots/mobile-guess.jpg) | ![Expedition](docs/screenshots/mobile-expedition.jpg) |
+| Today | Explore | Place | Atlas | Daily Scan | Expedition |
+| --- | --- | --- | --- | --- | --- |
+| ![Today](docs/screenshots/today.jpg) | ![Globe](docs/screenshots/globe.jpg) | ![Place](docs/screenshots/place.jpg) | ![Atlas](docs/screenshots/atlas.jpg) | ![Guess](docs/screenshots/guess.jpg) | ![Expedition](docs/screenshots/expedition.jpg) |
 
-![iPad](docs/screenshots/ipad-place.jpg)
+![iPad](docs/screenshots/ipad.jpg)
+
+![Widget](docs/screenshots/widget.jpg)
 
 ## Features
 
 - **133 places in 62 countries**, each checked against satellite imagery and linked to a source. Every place opens
   with a **teaser question**, then the reveal, and says whether it's **explained, debated or unexplained**, how big
   it is (with a human-scale comparison) and when it formed or was built.
-- **Incoming transmission:** a daily anomaly, the same for everyone, posed as a question over the map.
-- **Scan:** jump to a place you haven't seen yet. Your **field log** remembers what you've opened.
-- **Guess the anomaly:** a daily five-target satellite quiz with a shareable emoji result, plus free play.
-- **Expeditions:** eight guided tours (Cold War relics, pink and blood-red water, ghost towns, unsolved…).
-- **Compare scale:** lay a football pitch, Central Park, Manhattan or Greater London next to a place at true scale.
-- **Next signals:** related places on every card (nearest, shared tags, fellow mysteries).
-- **List** with search, class / mystery-status / tag filters and sorting; **nearest anomaly to me**.
+- **Today:** the daily mystery, the same for everyone, full screen over the place itself; reveal it to fly in. Day streak.
+- **Explore:** a 3D satellite globe (MapLibre GL); places open in a draggable sheet (peek / half / full).
+  **Surprise me** jumps to a place you haven't found yet; **nearest to me**; satellite or street map.
+- **Play:** the **Daily Scan** (five full-screen satellite views, four answers each, shareable result, free play)
+  and eight guided **expeditions** (Cold War relics, pink and blood-red water, ghost towns, unsolved…).
+- **Compare scale:** lay a football pitch, Central Park, Manhattan or Greater London on a place at true scale.
+- **Atlas:** your progress, search, filters (how much is known, kind) and a grid of satellite thumbnails.
+- **Widget (iOS):** today's mystery on the Home Screen and Lock Screen.
 - **Add your own places** from a Google Maps link, export/import your atlas, and submit finds to the shared atlas
   as a pre-filled GitHub issue. Remove anything with undo.
 - **A page per place** (`/place/<id>/`) with its own link-preview image, JSON-LD and sitemap entry.
-- **App links:** `oddatlas://place/<id>`, `oddatlas://today`, `oddatlas://play/guess`, `oddatlas://expedition/<id>`.
-- HUD design, dark by default with a daylight theme; bundled fonts (works offline); no account, ads or tracking.
+- **App links:** `oddatlas://today`, `oddatlas://explore`, `oddatlas://place/<id>`, `oddatlas://play`,
+  `oddatlas://play/guess`, `oddatlas://list`, `oddatlas://expedition/<id>`.
+- System fonts (Dynamic Type in the iOS app), light / dark / automatic appearance, haptics in the native apps;
+  no account, ads or tracking.
 
 ## Getting started
 
@@ -133,11 +138,11 @@ src/
   core/place.ts          Place type, categories, helpers
   data/                  store.ts (seed + localStorage overlay, import/export), googleMaps.ts (URL parser),
                          query.ts (search/filter/sort), validate.ts (runtime validation)
-  map/mapView.ts         Leaflet map, clustering, street/satellite layers
-  ui/                    card, list, add/edit form, theme, DOM helpers
-  platform/              file save / share (web + native)
+  map/                   mapView.ts (MapLibre globe, clustering, scale overlay), tiles.ts (Esri sources)
+  ui/                    today, card (place sheet), listView (Atlas), play, guess, expeditions, thumb, form
+  platform/              file save / share, haptics, app links and status bar (web + native)
 tests/                   Vitest unit tests
-android/ ios/            Capacitor native projects
+android/ ios/            Capacitor native projects (ios/App/OddAtlasWidget: the WidgetKit extension)
 .github/                 CI (schema validation, tests, build, e2e, Android), Firebase deploy, templates
 ```
 

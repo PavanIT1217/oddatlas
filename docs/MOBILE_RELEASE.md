@@ -16,17 +16,28 @@ node scripts/sim-e2e.mjs --device "iPad Pro 13-inch (M5)" --out sim-shots-ipad
 ```
 
 `sim-e2e.mjs` builds the app for the simulator, installs it fresh and drives it through `oddatlas://` app links
-(launch → today's transmission → places → list → expedition → guess game), screenshotting each screen and
+(launch → Today → places → Explore → Atlas → expedition → guess game → Play), screenshotting each screen and
 failing on any WebView console error. Debug builds accept `-OddAtlasOpenURL <link>` as a launch argument for this
 (iOS otherwise asks "Open in OddAtlas?" for every `simctl openurl`). Android: `npx cap run android` or install
 `android/app/build/outputs/apk/debug/app-debug.apk` on the Pixel 9 emulator and use
 `adb shell am start -a android.intent.action.VIEW -d oddatlas://place/uluru com.webappslab.oddatlas`.
 
+## Home Screen widget (iOS)
+
+`ios/App/OddAtlasWidget` is a WidgetKit extension (`com.webappslab.oddatlas.widget`, iOS 17+, the app's minimum)
+showing today's mystery over its satellite view (small, medium, large, Lock Screen). It picks the same place as the
+app: `npm run build` writes `WidgetData.json` (the daily-pick pool in app order + the keyed tile URL; git-ignored)
+and the Swift code hashes the UTC date the same way. To see it without the Home Screen:
+
+```bash
+node scripts/widget-snapshots.mjs --out sim-shots   # renders widget-*.png inside the booted simulator
+```
+
 ## Store assets
 
 ```bash
 npm run icons                       # app icon (resources/icon-source.svg) → web, iOS and Android icons + splash
-node scripts/store-screenshots.mjs  # → ~/oddatlas-signing/app-store/*.jpg and play-store/*.png
+node scripts/store-screenshots.mjs  # sim-shots/ + sim-shots-ipad/ (+ widget renders) → ~/oddatlas-signing/app-store/*.jpg and play-store/*.png
 ```
 
 App Store: 6 iPhone 6.9" (1320 × 2868) and 6 iPad 13" (2064 × 2752) screenshots, JPEG (App Store Connect rejects

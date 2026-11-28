@@ -15,7 +15,7 @@ location is used once on request and never stored or sent)
 **Marketing URL:** https://oddatlas.web.app/
 **Copyright:** 2026 Pavan Kota
 **Keywords (iOS, 100 chars):** weird,mystery,satellite,map,geography,earth,abandoned,unexplained,quiz,geoglyph,atlas,travel,odd
-**Promotional text (iOS, 170 chars):** A new mystery every day: a 4 km figure nobody admits drawing, a lake said to turn animals to stone, a town on fire for 60 years. Guess, explore, and log them all.
+**Promotional text (iOS, 170 chars):** A new mystery every day, seen from orbit: a 4 km figure nobody admits drawing, a lake said to turn animals to stone. Spin the globe, guess, collect them all.
 
 ## Full description
 
@@ -23,40 +23,42 @@ The planet is stranger than you think.
 
 OddAtlas is a hand-checked atlas of the oddest places on Earth that you can see from above: a 40 km bullseye in the Sahara, a crater that has been burning since 1971, a 4 km outback figure nobody has ever admitted drawing, a glacier that bleeds, a red lake said to turn animals to stone, and 128 more.
 
-EVERY PLACE STARTS WITH A QUESTION
-Why is there a perfect ring in the desert? How did 1,200 people fit on an island the size of two football pitches? Each place opens with its mystery, then reveals the answer — and tells you honestly whether science has explained it, is still arguing, or has no idea.
-
 A NEW MYSTERY EVERY DAY
-Each day brings an incoming transmission: one question, one place, the same for everyone. Reveal it and the map flies there in satellite view.
+Open the app to today's mystery, full screen over the place itself, seen from orbit: one question, the same for everyone. Reveal it to fly in and read the story. Keep your streak going.
 
-GUESS THE ANOMALY
-A daily five-target quiz: you see the satellite view, you pick what it is. Share your score as a row of squares.
+A WHOLE PLANET TO EXPLORE
+Spin a 3D satellite globe and tap any place. Each one opens with its mystery, then tells you what you're looking at, why it's strange, how big it really is, and honestly whether science has explained it, is still arguing, or has no idea.
+
+GUESS THE PLACE
+The Daily Scan: five satellite views, four answers each. Share your score as a row of squares.
 
 EXPEDITIONS
-Guided tours that fly from stop to stop: Cold War relics, pink and blood-red water, things that look man-made but aren't, ghost towns, lines on the land, border weirdness, and the places nobody can explain.
+Guided journeys that fly from stop to stop: Cold War relics, pink and blood-red water, things that look man-made but aren't, ghost towns, lines on the land, border weirdness, and the places nobody can explain.
 
 SEE IT TO SCALE
-Lay Central Park, Manhattan or a football pitch next to any place, at true scale, to feel how big it really is.
+Lay Central Park, Manhattan or a football pitch on any place, at true scale, to feel how big it really is.
 
-YOUR FIELD LOG
-Every place you open is logged. Scan jumps to somewhere you haven't been yet, and "next signals" suggest what to look at after.
+COLLECT THEM ALL
+Every place you open joins your Atlas. Surprise Me takes you somewhere you haven't been yet.
+
+WIDGETS
+Today's mystery on your Home Screen and Lock Screen.
 
 ALSO
 • 133 places in 62 countries, each checked against real satellite imagery, with sources
-• Search and filter by class, mystery status and tag
-• Nearest anomaly to you (your location is used once and never stored)
+• Search and filter by kind, country and how much science knows
+• The nearest strange place to you (your location is used once and never stored)
 • Add your own finds from a Google Maps link, and suggest them for the shared atlas
-• Export and import your atlas
-• Dark mission-control look, with a daylight theme
+• Light and dark appearance, Dynamic Type, iPhone and iPad
 • No account, no ads, no tracking
 
 ## What's new (1.0)
 
-First release: 133 strange places in 62 countries, a daily mystery, Guess the anomaly, guided expeditions, true-scale
-comparisons and a field log.
+First release: 133 strange places in 62 countries on a 3D satellite globe, a daily mystery, the Daily Scan guessing
+game, guided expeditions, true-scale comparisons, your own Atlas, and Home Screen and Lock Screen widgets.
 
 ## Review notes
 
-No account or sign-in. Everything works offline except map tiles. "Nearest anomaly to me" (menu) asks for location
-once. Places a user adds are stored on the device; "Submit to the shared atlas" opens a pre-filled GitHub issue in
+No account or sign-in. Everything works offline except map imagery. "Nearest place to me" (the arrow button on
+Explore) asks for location once. Places a user adds are stored on the device; "Submit to the shared atlas" opens a pre-filled GitHub issue in
 the browser.

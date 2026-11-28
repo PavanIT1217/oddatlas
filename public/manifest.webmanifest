@@ -1,14 +1,14 @@
 {
   "name": "OddAtlas — strange places on Earth",
   "short_name": "OddAtlas",
-  "description": "A catalogue of strange, surprising places on Earth you can browse on a satellite map and keep adding to.",
+  "description": "The strangest places on Earth on a 3D satellite globe: a daily mystery, a guessing game and guided expeditions.",
   "id": "/",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
   "orientation": "any",
-  "background_color": "#050b14",
-  "theme_color": "#050b14",
+  "background_color": "#000000",
+  "theme_color": "#000000",
   "categories": [
     "travel",
     "education",
@@ -51,11 +51,11 @@
   ],
   "shortcuts": [
     {
-      "name": "Today’s transmission",
+      "name": "Today’s mystery",
       "url": "/?today=1"
     },
     {
-      "name": "Guess the anomaly",
+      "name": "Daily Scan",
       "url": "/?play=guess"
     }
   ]

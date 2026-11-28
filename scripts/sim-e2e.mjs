@@ -12,7 +12,8 @@ const arg = (name, dflt) => {
   const i = process.argv.indexOf(`--${name}`);
   return i > 0 ? process.argv[i + 1] : dflt;
 };
-const DEVICE = arg('device', 'iPhone 17 Pro Max');
+// Use a simulator that is NOT signed into an Apple Account: iOS may pop an "Apple Account Verification" prompt over the app.
+const DEVICE = arg('device', 'iPhone 16 Pro Max');
 const OUT = arg('out', 'sim-shots');
 const BUNDLE = 'com.webappslab.oddatlas';
 const DERIVED = arg('derived', '/tmp/oddatlas-sim-build');

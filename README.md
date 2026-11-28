@@ -141,10 +141,27 @@ android/ ios/            Capacitor native projects
 .github/                 CI (schema validation, tests, build, e2e, Android), Firebase deploy, templates
 ```
 
+## Map imagery licence
+
+Map and satellite tiles come from **Esri's ArcGIS Location Platform** under its free tier, with an API key
+(`VITE_ARCGIS_API_KEY`): World Imagery for satellite and the Static Basemap Tiles service (arcgis/dark-gray and
+arcgis/light-gray) for the map. "Powered by Esri" and the data sources are credited in the map's attribution control.
+Esri's keyless public endpoints are *not* licensed for a public app like this one, so `vite build` refuses to make a
+production bundle without the key (`.env.local` locally, the `ARCGIS_API_KEY` secret in CI; the key itself is kept in
+`~/oddatlas-signing/secrets/`). The key is a "public application" key with only the basemap privileges.
+
+**The key expires on 27 November 2027** (Esri's maximum is one year). Before then: in the ArcGIS portal, open the
+credential "OddAtlas basemaps - web, iOS and Android", generate a new key in the second slot, update `.env.local` and
+the `ARCGIS_API_KEY` secret, redeploy the site and ship app updates, then invalidate the old key.
+
+Link-preview images (`public/og/`) use **Sentinel-2 cloudless 2016 by EOX** (CC BY 4.0), which may be stored in
+images; the credit is drawn on each image. "Open in Google Maps" links go to Google Maps; sources link to Wikipedia.
+
 ## Attribution
 
-Map data © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors. Imagery © Esri, Maxar,
-Earthstar Geographics and the GIS User Community. "Open in Google Maps" links go to Google Maps.
+Map tiles and imagery: Powered by Esri — Esri, Maxar, Earthstar Geographics, TomTom, Garmin, FAO, NOAA, USGS,
+© OpenStreetMap contributors and the GIS User Community. Preview images: Sentinel-2 cloudless – s2maps.eu by EOX IT
+Services GmbH (contains modified Copernicus Sentinel data 2016 & 2017).
 
 ## Deployment
 

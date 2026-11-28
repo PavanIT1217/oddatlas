@@ -11,7 +11,7 @@ Everything secret — signing keys, passwords, store listing files and screensho
 
 ```bash
 npm test && npm run build && npm run e2e                     # unit + web end-to-end (Chrome)
-node scripts/sim-e2e.mjs                                      # native iOS app, iPhone 17 Pro Max simulator
+node scripts/sim-e2e.mjs                                      # native iOS app, iPhone 16 Pro Max simulator (not signed into an Apple Account)
 node scripts/sim-e2e.mjs --device "iPad Pro 13-inch (M5)" --out sim-shots-ipad
 ```
 

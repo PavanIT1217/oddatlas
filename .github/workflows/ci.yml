@@ -40,6 +40,9 @@ jobs:
       - run: npm run typecheck
       - run: npm test
       - run: npm run build
+        env:
+          VITE_ARCGIS_API_KEY: ${{ secrets.ARCGIS_API_KEY }}
+          ODDATLAS_ALLOW_KEYLESS: '1' # CI builds are never shipped; forks have no secrets
       - name: End-to-end (Chrome)
         run: npm run e2e
         env:
@@ -62,6 +65,9 @@ jobs:
           cache: gradle
       - run: npm ci
       - run: npm run build
+        env:
+          VITE_ARCGIS_API_KEY: ${{ secrets.ARCGIS_API_KEY }}
+          ODDATLAS_ALLOW_KEYLESS: '1'
       - run: npx cap sync android
       - name: Assemble debug APK
         working-directory: android

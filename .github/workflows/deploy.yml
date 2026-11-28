@@ -31,6 +31,9 @@ jobs:
       - run: npm ci
       - run: npm test
       - run: npm run build
+        env:
+          # Licensed Esri tiles (no keyless fallback: the build fails without it).
+          VITE_ARCGIS_API_KEY: ${{ secrets.ARCGIS_API_KEY }}
       - uses: FirebaseExtended/action-hosting-deploy@v0
         with:
           repoToken: ${{ secrets.GITHUB_TOKEN }}

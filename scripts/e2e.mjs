@@ -271,6 +271,22 @@ await test('desktop: list and map side by side, Scan in the top bar', { viewport
   await shot(page, '06-desktop');
 });
 
+// ── Licensed map tiles ─────────────────────────────────────────
+await test('map and satellite tiles come from the licensed Esri services (when built with a key)', { path: '?place=richat-structure' }, async (page) => {
+  await page.waitForSelector('#card:not([hidden])');
+  await page.waitForTimeout(3000);
+  const hosts = await page.evaluate(() => [...new Set(performance.getEntriesByType('resource').map((e) => new URL(e.name).host))]);
+  const keyed = hosts.includes('ibasemaps-api.arcgis.com');
+  if (!keyed) {
+    console.log('    (built without VITE_ARCGIS_API_KEY: skipping licence check)');
+    return;
+  }
+  expect(!hosts.includes('server.arcgisonline.com') && !hosts.includes('tile.openstreetmap.org'), `unlicensed hosts used: ${hosts.join(', ')}`);
+  const loaded = await page.evaluate(() => [...document.querySelectorAll('.leaflet-tile-loaded')].filter((i) => i.src.includes('ibasemaps-api')).length);
+  expect(loaded > 0, 'no satellite tile finished loading');
+  expect((await text(page, '.leaflet-control-attribution')).includes('Powered by Esri'), 'Esri attribution shown');
+});
+
 // ── Offline-friendly: no third-party font requests ─────────────
 await test('fonts are bundled (no Google Fonts requests)', {}, async (page) => {
   const fontHosts = await page.evaluate(() => performance.getEntriesByType('resource').map((e) => new URL(e.name).host).filter((h) => h.includes('fonts.g')));

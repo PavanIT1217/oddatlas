@@ -2,7 +2,7 @@ import L from 'leaflet';
 import { dayNumber } from '../core/discover';
 import type { Place } from '../core/place';
 import { type Round, guessRounds, resultLine } from '../core/play';
-import { SATELLITE_URL, SATELLITE_ATTRIBUTION } from '../map/mapView';
+import { satelliteLayer } from '../map/mapView';
 import { shareText } from '../platform/files';
 import { SITE } from '../core/site';
 import { byId, h, svgIcon, toast } from './dom';
@@ -60,7 +60,7 @@ export class GuessGame {
     );
     this.map?.remove();
     this.map = L.map(mapEl, { zoomControl: false, attributionControl: true, center: [round.answer.lat, round.answer.lng], zoom: round.answer.zoom, minZoom: 3 });
-    L.tileLayer(SATELLITE_URL, { maxZoom: 19, maxNativeZoom: 18, attribution: SATELLITE_ATTRIBUTION }).addTo(this.map);
+    satelliteLayer().addTo(this.map);
     L.control.zoom({ position: 'topright' }).addTo(this.map);
     requestAnimationFrame(() => this.map?.invalidateSize());
     // Keyboard users start on the first answer; on touch screens a focus ring would look like a hint.

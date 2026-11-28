@@ -27,6 +27,7 @@
           "pattern": "^https://www\\.google\\.com/maps/@-?\\d{1,2}(?:\\.\\d+)?,-?\\d{1,3}(?:\\.\\d+)?,\\d{1,2}z$"
         },
         "zoom": { "type": "integer", "minimum": 2, "maximum": 21 },
+        "relief": { "type": "boolean", "description": "Defined by its height or depth: offer the 3D fly-around" },
         "tags": {
           "type": "array",
           "maxItems": 12,

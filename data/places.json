@@ -15,6 +15,7 @@
     "era": "Formed over ~100 million years",
     "googleMapsUrl": "https://www.google.com/maps/@21.124,-11.4017,11z",
     "zoom": 11,
+    "relief": true,
     "tags": [
       "desert",
       "circular",
@@ -123,6 +124,7 @@
     "era": "Mined 1957–2001",
     "googleMapsUrl": "https://www.google.com/maps/@62.52759,113.99361,15z",
     "zoom": 15,
+    "relief": true,
     "tags": [
       "mine",
       "pit",
@@ -664,6 +666,7 @@
     "era": "Mined since 1906",
     "googleMapsUrl": "https://www.google.com/maps/@40.523,-112.15,14z",
     "zoom": 14,
+    "relief": true,
     "tags": [
       "mine",
       "copper",
@@ -718,6 +721,7 @@
     "era": "Sandstone laid down ~100 million years ago",
     "googleMapsUrl": "https://www.google.com/maps/@38.958,100.06,14z",
     "zoom": 14,
+    "relief": true,
     "tags": [
       "colour",
       "geology",
@@ -800,6 +804,7 @@
     "era": "Sandstone ~550 million years old",
     "googleMapsUrl": "https://www.google.com/maps/@-25.3444,131.0369,13z",
     "zoom": 13,
+    "relief": true,
     "tags": [
       "desert",
       "sacred",
@@ -827,6 +832,7 @@
     "era": "Formed ~40 million years ago",
     "googleMapsUrl": "https://www.google.com/maps/@44.5902,-104.7146,15z",
     "zoom": 15,
+    "relief": true,
     "tags": [
       "geology",
       "columns",
@@ -881,6 +887,7 @@
     "era": "Limestone uplifted over ~2 million years",
     "googleMapsUrl": "https://www.google.com/maps/@9.9167,124.1667,14z",
     "zoom": 14,
+    "relief": true,
     "tags": [
       "hills",
       "geology",
@@ -907,6 +914,7 @@
     "era": "Limestone ~200 million years old",
     "googleMapsUrl": "https://www.google.com/maps/@-18.72,44.815,15z",
     "zoom": 15,
+    "relief": true,
     "tags": [
       "karst",
       "geology",
@@ -934,6 +942,7 @@
     "era": "Trees died ~600–700 years ago",
     "googleMapsUrl": "https://www.google.com/maps/@-24.7593,15.2924,16z",
     "zoom": 16,
+    "relief": true,
     "tags": [
       "desert",
       "dunes",
@@ -986,6 +995,7 @@
     "era": "Dunes turned to stone ~190 million years ago",
     "googleMapsUrl": "https://www.google.com/maps/@36.9959,-112.0063,18z",
     "zoom": 18,
+    "relief": true,
     "tags": [
       "desert",
       "sandstone",
@@ -1012,6 +1022,7 @@
     "era": "Sandstone ~2 billion years old",
     "googleMapsUrl": "https://www.google.com/maps/@5.1433,-60.7625,12z",
     "zoom": 12,
+    "relief": true,
     "tags": [
       "tepui",
       "cliffs",
@@ -1198,6 +1209,7 @@
     "era": "Lava lake active since at least 1906",
     "googleMapsUrl": "https://www.google.com/maps/@13.6,40.67,15z",
     "zoom": 15,
+    "relief": true,
     "tags": [
       "volcanic",
       "lava",
@@ -1357,6 +1369,7 @@
     "era": "Disaster of 21 August 1986",
     "googleMapsUrl": "https://www.google.com/maps/@6.4383,10.2986,15z",
     "zoom": 15,
+    "relief": true,
     "tags": [
       "volcanic",
       "disaster",
@@ -1383,6 +1396,7 @@
     "era": "Described in 1870",
     "googleMapsUrl": "https://www.google.com/maps/@15.3183,-61.2967,17z",
     "zoom": 17,
+    "relief": true,
     "tags": [
       "volcanic",
       "hot-spring",
@@ -1462,6 +1476,7 @@
     "era": "Mined 1955–1982, flooding since",
     "googleMapsUrl": "https://www.google.com/maps/@46.0172,-112.5103,14z",
     "zoom": 14,
+    "relief": true,
     "tags": [
       "mining",
       "toxic",
@@ -1673,6 +1688,7 @@
     "era": "Impact ~50,000 years ago",
     "googleMapsUrl": "https://www.google.com/maps/@35.0275,-111.0225,15z",
     "zoom": 15,
+    "relief": true,
     "tags": [
       "impact",
       "desert",
@@ -1699,6 +1715,7 @@
     "era": "Impact ~120,000 years ago",
     "googleMapsUrl": "https://www.google.com/maps/@-19.1719,127.7953,15z",
     "zoom": 15,
+    "relief": true,
     "tags": [
       "impact",
       "desert",
@@ -1725,6 +1742,7 @@
     "era": "Impact ~1.4 million years ago",
     "googleMapsUrl": "https://www.google.com/maps/@61.2775,-73.66,13z",
     "zoom": 13,
+    "relief": true,
     "tags": [
       "impact",
       "arctic",
@@ -1777,6 +1795,7 @@
     "era": "Impact ~50,000 years ago",
     "googleMapsUrl": "https://www.google.com/maps/@19.9767,76.5086,14z",
     "zoom": 14,
+    "relief": true,
     "tags": [
       "impact",
       "lake",
@@ -1803,6 +1822,7 @@
     "era": "Opening since the 1960s",
     "googleMapsUrl": "https://www.google.com/maps/@67.58,134.77,14z",
     "zoom": 14,
+    "relief": true,
     "tags": [
       "permafrost",
       "climate",
@@ -1829,6 +1849,7 @@
     "era": "Dug by hand 1871–1914",
     "googleMapsUrl": "https://www.google.com/maps/@-28.7383,24.7583,16z",
     "zoom": 16,
+    "relief": true,
     "tags": [
       "mining",
       "diamonds",
@@ -2408,6 +2429,7 @@
     "era": "Operational since 1966",
     "googleMapsUrl": "https://www.google.com/maps/@38.7442,-104.8461,16z",
     "zoom": 16,
+    "relief": true,
     "tags": [
       "military",
       "cold-war",
@@ -3525,6 +3547,963 @@
     ],
     "sources": [
       "https://en.wikipedia.org/wiki/Sajama_Lines"
+    ],
+    "dateAdded": "2026-11-28"
+  },
+  {
+    "id": "guitar-forest",
+    "name": "Guitar-Shaped Forest",
+    "lat": -33.8672,
+    "lng": -63.9878,
+    "country": "Argentina",
+    "category": "art",
+    "hook": "Why is there a kilometre-long guitar made of trees in the Argentine pampas?",
+    "description": "A guitar outlined by about 7,000 cypress and eucalyptus trees on a farm in southern Córdoba province, with a star-shaped sound hole and a neck of eucalyptus rows.",
+    "whyStrange": "Farmer Pedro Martín Ureta planted it in memory of his wife Graciela, who had dreamed of a guitar-shaped field before she died in 1977. He is said never to have flown over it to see it himself.",
+    "status": "explained",
+    "scale": "Over 1 km long — about ten football pitches end to end",
+    "sizeKm": 1.1,
+    "era": "Planted from the late 1970s",
+    "googleMapsUrl": "https://www.google.com/maps/@-33.8672,-63.9878,16z",
+    "zoom": 16,
+    "tags": [
+      "art",
+      "trees",
+      "love-story",
+      "visible-from-space"
+    ],
+    "sources": [
+      "https://www.atlasobscura.com/places/guitar-forest",
+      "https://news.mongabay.com/2014/04/nasa-photographs-the-amazing-guitar-forest/"
+    ],
+    "dateAdded": "2026-11-28"
+  },
+  {
+    "id": "panda-solar-plant",
+    "name": "Panda Power Plant",
+    "lat": 39.976,
+    "lng": 113.485,
+    "country": "China",
+    "category": "installation",
+    "hook": "Why are two giant pandas waving at satellites over northern China?",
+    "description": "A solar farm near Datong, Shanxi, laid out so that its dark and light panels draw two smiling giant pandas when seen from above.",
+    "whyStrange": "Panda Green Energy built it in 2017 to get young people interested in renewable energy. Two kinds of panel — dark monocrystalline and lighter thin-film — act as the black and white fur.",
+    "status": "explained",
+    "scale": "The site covers about 1 km² (248 acres)",
+    "sizeKm": 1.2,
+    "era": "Connected to the grid in 2017",
+    "googleMapsUrl": "https://www.google.com/maps/@39.976,113.485,16z",
+    "zoom": 16,
+    "tags": [
+      "solar",
+      "energy",
+      "china",
+      "visible-from-space"
+    ],
+    "sources": [
+      "https://gem.wiki/Shanxi_Datong_Jingneng_Panda_solar_farm",
+      "https://www.pv-tech.org/news/panda-green-energy-completes-first-panda-shaped-pv-power-plant"
+    ],
+    "dateAdded": "2026-11-28"
+  },
+  {
+    "id": "coca-cola-arica",
+    "name": "Coca-Cola Logo of Arica",
+    "lat": -18.5292,
+    "lng": -70.25,
+    "country": "Chile",
+    "category": "geoglyph",
+    "hook": "Who wrote a giant soft-drink logo on a hillside in the driest desert on Earth?",
+    "description": "The Coca-Cola script logo laid out on a bare Atacama hillside just south of Arica, beside the Pan-American Highway.",
+    "whyStrange": "It was built in 1986 for the brand’s 100th birthday from about 70,000 empty glass bottles, and holds the Guinness record for the largest Coca-Cola logo. In 2011 the “100 años” beneath it became “125”.",
+    "status": "explained",
+    "scale": "50 m tall and 120 m wide — longer than a football pitch",
+    "sizeKm": 0.12,
+    "era": "Made in 1986",
+    "googleMapsUrl": "https://www.google.com/maps/@-18.5292,-70.25,18z",
+    "zoom": 18,
+    "tags": [
+      "advertising",
+      "desert",
+      "atacama",
+      "record"
+    ],
+    "sources": [
+      "https://www.guinnessworldrecords.com/world-records/107068-largest-coca-cola-logo",
+      "https://www.atlasobscura.com/places/worlds-largest-coca-cola-logo"
+    ],
+    "dateAdded": "2026-11-28"
+  },
+  {
+    "id": "readymix-logo",
+    "name": "Readymix Logo Geoglyph",
+    "lat": -32.2165,
+    "lng": 125.36,
+    "country": "Australia",
+    "category": "geoglyph",
+    "hook": "Why is a concrete company’s logo scraped into the Nullarbor Plain?",
+    "description": "The outline of the Readymix company logo, bulldozed into the scrub of the Nullarbor near Caiguna, Western Australia. Half a century of regrowth has faded it to faint tracks.",
+    "whyStrange": "It was made in 1965 and was in the Guinness Book of Records as the largest sign of its kind. It is often called the first advertisement visible from space — but company staff say it was really a landing marker for their aircraft.",
+    "status": "debated",
+    "scale": "About 3.2 km by 1.6 km — each letter 240 m tall",
+    "sizeKm": 3.2,
+    "era": "Bulldozed in 1965",
+    "googleMapsUrl": "https://www.google.com/maps/@-32.2165,125.36,15z",
+    "zoom": 15,
+    "tags": [
+      "advertising",
+      "outback",
+      "nullarbor",
+      "visible-from-space"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/Readymix_logo_geoglyph"
+    ],
+    "dateAdded": "2026-11-28"
+  },
+  {
+    "id": "sandy-island",
+    "name": "Sandy Island (the island that wasn’t)",
+    "lat": -19.22,
+    "lng": 159.93,
+    "country": "Coral Sea (Pacific Ocean)",
+    "category": "other",
+    "hook": "Why did maps show an island here for over a century?",
+    "description": "Open ocean between Australia and New Caledonia, where nautical charts, world atlases and Google Earth all showed a 24 km-long island called Sandy Island.",
+    "whyStrange": "In November 2012 Australian scientists aboard RV Southern Surveyor sailed to the spot and found water about 1,400 m deep. The “island” was a charting error that had been copied from map to map since the late 1800s.",
+    "status": "explained",
+    "scale": "The phantom island was drawn 24 km long — the length of Manhattan and a half",
+    "sizeKm": 24,
+    "era": "Charted from the 1870s, undiscovered in 2012",
+    "googleMapsUrl": "https://www.google.com/maps/@-19.22,159.93,11z",
+    "zoom": 11,
+    "tags": [
+      "phantom-island",
+      "maps",
+      "ocean",
+      "mystery"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/Sandy_Island,_New_Caledonia"
+    ],
+    "dateAdded": "2026-11-28"
+  },
+  {
+    "id": "hans-island",
+    "name": "Hans Island",
+    "lat": 80.8265,
+    "lng": -66.457,
+    "country": "Canada / Denmark (Greenland)",
+    "category": "other",
+    "hook": "Why did two friendly countries fight a 49-year “Whisky War” over this rock?",
+    "description": "A barren 1.3 km² island in the middle of the Kennedy Channel between Canada’s Ellesmere Island and Greenland.",
+    "whyStrange": "The 1973 boundary treaty skipped it. From 1984, Canadian and Danish visitors took turns planting flags and leaving bottles of Canadian whisky and Danish schnapps for each other. In 2022 the two countries split it down a natural gully — giving Canada a land border with Denmark.",
+    "status": "explained",
+    "scale": "1.3 km² — about the size of 180 football pitches",
+    "sizeKm": 1.2,
+    "era": "Split in June 2022",
+    "googleMapsUrl": "https://www.google.com/maps/@80.8265,-66.457,13z",
+    "zoom": 13,
+    "tags": [
+      "border",
+      "arctic",
+      "whisky-war",
+      "dispute"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/Hans_Island"
+    ],
+    "dateAdded": "2026-11-28"
+  },
+  {
+    "id": "haskell-free-library",
+    "name": "Haskell Free Library and Opera House",
+    "lat": 45.0057,
+    "lng": -72.0978,
+    "country": "United States / Canada",
+    "category": "structure",
+    "hook": "Where can you read a book in Canada after walking in through the USA?",
+    "description": "A Victorian library and opera house built across the border between Derby Line, Vermont, and Stanstead, Quebec. A black line on the floor marks the boundary.",
+    "whyStrange": "The front door is in the United States, most of the books are in Canada, and in the opera house the audience sits in the USA while the stage is in Canada. It was built on purpose across the line so both towns could share it.",
+    "status": "explained",
+    "scale": "One building, two countries — the border runs through the reading room",
+    "sizeKm": 0.05,
+    "era": "Built 1901–1904",
+    "googleMapsUrl": "https://www.google.com/maps/@45.0057,-72.0978,18z",
+    "zoom": 18,
+    "tags": [
+      "border",
+      "library",
+      "usa",
+      "canada"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/Haskell_Free_Library_and_Opera_House"
+    ],
+    "dateAdded": "2026-11-28"
+  },
+  {
+    "id": "point-roberts",
+    "name": "Point Roberts",
+    "lat": 48.986,
+    "lng": -123.057,
+    "country": "United States",
+    "category": "other",
+    "hook": "Why do American kids here cross an international border twice to get to school?",
+    "description": "The tip of a Canadian peninsula south of Vancouver that dips below the 49th parallel — and so belongs to the United States.",
+    "whyStrange": "When the 1846 Oregon Treaty set the border along the 49th parallel, nobody carved out this 13 km² sliver. Its roughly 1,000 residents can reach the rest of the USA by land only by driving 40 km through Canada.",
+    "status": "explained",
+    "scale": "About 13 km² — an American island on land",
+    "sizeKm": 4,
+    "era": "Cut off by the Oregon Treaty, 1846",
+    "googleMapsUrl": "https://www.google.com/maps/@48.986,-123.057,13z",
+    "zoom": 13,
+    "tags": [
+      "border",
+      "exclave",
+      "usa",
+      "canada"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/Point_Roberts,_Washington"
+    ],
+    "dateAdded": "2026-11-28"
+  },
+  {
+    "id": "llivia",
+    "name": "Llívia",
+    "lat": 42.464,
+    "lng": 1.981,
+    "country": "Spain",
+    "category": "other",
+    "hook": "How did a Spanish town end up stranded inside France?",
+    "description": "A small Catalan town in the Cerdanya valley, completely surrounded by French territory, about 2 km from the Spanish border.",
+    "whyStrange": "The 1659 Treaty of the Pyrenees gave France 33 “villages” of the area. Llívia argued it was a town, not a village — and stayed Spanish. A neutral road still links it to Spain.",
+    "status": "explained",
+    "scale": "About 13 km² of Spain inside France",
+    "sizeKm": 4,
+    "era": "Stranded by the Treaty of the Pyrenees, 1659",
+    "googleMapsUrl": "https://www.google.com/maps/@42.464,1.981,13z",
+    "zoom": 13,
+    "tags": [
+      "border",
+      "exclave",
+      "spain",
+      "france"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/Ll%C3%ADvia"
+    ],
+    "dateAdded": "2026-11-28"
+  },
+  {
+    "id": "northwest-angle",
+    "name": "Northwest Angle",
+    "lat": 49.33,
+    "lng": -95.08,
+    "country": "United States",
+    "category": "other",
+    "hook": "Why does Minnesota have a chunk that you can only drive to through Canada?",
+    "description": "A piece of Minnesota jutting into the Lake of the Woods — the northernmost point of the contiguous United States, cut off from the rest of the country by water and Canada.",
+    "whyStrange": "The 1783 Treaty of Paris drew the border using an inaccurate map that got the lake’s geography wrong. Visitors arriving by road check in with border officials by videophone in a small booth.",
+    "status": "explained",
+    "scale": "The northernmost bump on the map of the lower 48 states",
+    "sizeKm": 30,
+    "era": "Created by a map error in 1783",
+    "googleMapsUrl": "https://www.google.com/maps/@49.33,-95.08,10z",
+    "zoom": 10,
+    "tags": [
+      "border",
+      "exclave",
+      "map-error",
+      "usa"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/Northwest_Angle"
+    ],
+    "dateAdded": "2026-11-28"
+  },
+  {
+    "id": "north-sentinel-island",
+    "name": "North Sentinel Island",
+    "lat": 11.5775,
+    "lng": 92.2444,
+    "country": "India (Andaman Islands)",
+    "category": "other",
+    "hook": "Who lives on the island that nobody is allowed to visit?",
+    "description": "A forested island ringed by coral reef in the Andaman Sea, home to the Sentinelese — one of the last peoples on Earth with no peaceful contact with the outside world.",
+    "whyStrange": "The islanders have rejected every visit, including with arrows at a helicopter after the 2004 tsunami. India forbids anyone to approach, to protect them from violence and from diseases they have no immunity to. Even their language is unknown.",
+    "status": "explained",
+    "scale": "About 60 km² — a little larger than Manhattan",
+    "sizeKm": 7,
+    "era": "Inhabited for perhaps tens of thousands of years",
+    "googleMapsUrl": "https://www.google.com/maps/@11.5775,92.2444,13z",
+    "zoom": 13,
+    "tags": [
+      "forbidden",
+      "uncontacted",
+      "island",
+      "mystery"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/North_Sentinel_Island"
+    ],
+    "dateAdded": "2026-11-28"
+  },
+  {
+    "id": "ilha-da-queimada-grande",
+    "name": "Snake Island (Ilha da Queimada Grande)",
+    "lat": -24.4861,
+    "lng": -46.675,
+    "country": "Brazil",
+    "category": "other",
+    "hook": "Why has Brazil banned people from this small green island?",
+    "description": "A rocky island 33 km off the coast of São Paulo state, covered in forest and home to the critically endangered golden lancehead pit viper — found nowhere else on Earth.",
+    "whyStrange": "Rising seas cut the island off thousands of years ago, and its snakes evolved a powerful venom to kill birds instantly. The Brazilian Navy bars visitors; only approved scientists may land.",
+    "status": "explained",
+    "scale": "About 43 hectares — roughly 60 football pitches",
+    "sizeKm": 1.6,
+    "era": "Isolated by rising seas around 11,000 years ago",
+    "googleMapsUrl": "https://www.google.com/maps/@-24.4861,-46.675,15z",
+    "zoom": 15,
+    "tags": [
+      "forbidden",
+      "snakes",
+      "island",
+      "wildlife"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/Ilha_da_Queimada_Grande"
+    ],
+    "dateAdded": "2026-11-28"
+  },
+  {
+    "id": "poveglia",
+    "name": "Poveglia",
+    "lat": 45.3819,
+    "lng": 12.3311,
+    "country": "Italy",
+    "category": "abandoned",
+    "hook": "What happened on the island in Venice’s lagoon that nobody may enter?",
+    "description": "A small island between Venice and the Lido, split by a canal, with an octagonal fort beside it and the ruins of a quarantine station and hospital under the trees.",
+    "whyStrange": "For centuries ships’ passengers were quarantined here, and it later housed a hospital until 1968. Legends of plague pits and hauntings made it “the most haunted island in the world”; it is closed to the public.",
+    "status": "explained",
+    "scale": "About 7 hectares, plus the octagon",
+    "sizeKm": 0.6,
+    "era": "Quarantine station from 1793; abandoned since 1968",
+    "googleMapsUrl": "https://www.google.com/maps/@45.3819,12.3311,16z",
+    "zoom": 16,
+    "tags": [
+      "forbidden",
+      "abandoned",
+      "venice",
+      "legend"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/Poveglia"
+    ],
+    "dateAdded": "2026-11-28"
+  },
+  {
+    "id": "zone-rouge-douaumont",
+    "name": "Zone Rouge (Fort Douaumont)",
+    "lat": 49.2163,
+    "lng": 5.4385,
+    "country": "France",
+    "category": "fortification",
+    "hook": "Why is part of France still closed off more than a century after a war?",
+    "description": "Fort Douaumont near Verdun, its roof still pocked by shell holes, in the middle of France’s “red zone” — land so wrecked by World War I that the state declared it unfit for people.",
+    "whyStrange": "About 1,200 km² was sealed off after 1918. Unexploded shells, arsenic and lead still poison parts of it, and around 100 km² remains closed. Farmers nearby still plough up tonnes of shells every year.",
+    "status": "explained",
+    "scale": "The red zone was once 1,200 km² — bigger than Greater London",
+    "sizeKm": 0.4,
+    "era": "Battle of Verdun, 1916",
+    "googleMapsUrl": "https://www.google.com/maps/@49.2163,5.4385,17z",
+    "zoom": 17,
+    "tags": [
+      "forbidden",
+      "war",
+      "ww1",
+      "verdun"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/Zone_rouge",
+      "https://en.wikipedia.org/wiki/Fort_Douaumont"
+    ],
+    "dateAdded": "2026-11-28"
+  },
+  {
+    "id": "yamantau",
+    "name": "Mount Yamantau",
+    "lat": 54.255,
+    "lng": 58.102,
+    "country": "Russia",
+    "category": "installation",
+    "hook": "What is Russia building inside this mountain?",
+    "description": "The highest peak of the southern Urals, beside the closed town of Mezhgorye, whose roads and works disappear into the mountainside.",
+    "whyStrange": "US officials have long believed a huge underground complex was dug here from the late Cold War onward. Russia has offered different explanations — a mine, a store for food or state treasures — but has never said what it is.",
+    "status": "unexplained",
+    "scale": "The mountain rises 1,640 m; the complex is said to span hundreds of km²",
+    "sizeKm": 10,
+    "era": "Works reported since the 1970s–80s",
+    "googleMapsUrl": "https://www.google.com/maps/@54.255,58.102,12z",
+    "zoom": 12,
+    "relief": true,
+    "tags": [
+      "secret",
+      "cold-war",
+      "bunker",
+      "russia"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/Mount_Yamantau"
+    ],
+    "dateAdded": "2026-11-28"
+  },
+  {
+    "id": "mount-weather",
+    "name": "Mount Weather",
+    "lat": 39.063,
+    "lng": -77.889,
+    "country": "United States",
+    "category": "installation",
+    "hook": "Where would the US government go if Washington were wiped out?",
+    "description": "A cluster of buildings on a Virginia ridge 77 km from Washington, D.C. — the surface part of a bunker known as High Point Special Facility.",
+    "whyStrange": "It is FEMA’s emergency operations centre and a hideaway for the continuity of the US government; congressional leaders were taken here on 11 September 2001. Almost everything about the underground part is classified.",
+    "status": "explained",
+    "scale": "The visible campus is about 1 km across",
+    "sizeKm": 1,
+    "era": "Bunker in use since the 1950s",
+    "googleMapsUrl": "https://www.google.com/maps/@39.063,-77.889,16z",
+    "zoom": 16,
+    "tags": [
+      "secret",
+      "bunker",
+      "cold-war",
+      "usa"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/Mount_Weather_Emergency_Operations_Center"
+    ],
+    "dateAdded": "2026-11-28"
+  },
+  {
+    "id": "namib-fairy-circles",
+    "name": "Fairy Circles of the Namib",
+    "lat": -24.1356,
+    "lng": 15.8352,
+    "country": "Namibia",
+    "category": "landform",
+    "hook": "What makes millions of perfect bare circles in the Namib grass?",
+    "description": "Grassland between red dunes, dotted with bare discs a few metres across, each ringed by taller grass — repeating for hundreds of kilometres.",
+    "whyStrange": "Local legend calls them the footprints of the gods. Scientists still argue: one camp blames sand termites eating the roots, another says the grasses arrange themselves this way while competing for scarce water.",
+    "status": "debated",
+    "scale": "Each circle 2–35 m across; millions of them",
+    "sizeKm": 0.4,
+    "era": "Each circle lives for decades",
+    "googleMapsUrl": "https://www.google.com/maps/@-24.1356,15.8352,17z",
+    "zoom": 17,
+    "tags": [
+      "mystery",
+      "desert",
+      "namibia",
+      "pattern"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/Fairy_circle_(arid_grass_formation)"
+    ],
+    "dateAdded": "2026-11-28"
+  },
+  {
+    "id": "mima-mounds",
+    "name": "Mima Mounds",
+    "lat": 46.906,
+    "lng": -123.0515,
+    "country": "United States",
+    "category": "landform",
+    "hook": "What made thousands of evenly spaced bumps on this prairie?",
+    "description": "A prairie near Olympia, Washington, covered in low round mounds up to about 2 m tall, spaced almost as if planted.",
+    "whyStrange": "Theories have included glaciers, earthquakes, wind, and generations of pocket gophers piling up soil. The gopher idea has gained support, but no explanation is settled.",
+    "status": "debated",
+    "scale": "Thousands of mounds, each up to 2 m tall and 9 m wide",
+    "sizeKm": 1,
+    "era": "Formed since the last ice age",
+    "googleMapsUrl": "https://www.google.com/maps/@46.906,-123.0515,17z",
+    "zoom": 17,
+    "tags": [
+      "mystery",
+      "prairie",
+      "pattern",
+      "usa"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/Mima_mounds"
+    ],
+    "dateAdded": "2026-11-28"
+  },
+  {
+    "id": "carolina-bays",
+    "name": "Carolina Bays",
+    "lat": 34.68,
+    "lng": -78.55,
+    "country": "United States",
+    "category": "landform",
+    "hook": "Why are half a million oval lakes all pointing the same way?",
+    "description": "Shallow oval depressions and lakes scattered across the coastal plain of the Carolinas — like White Lake here — all with their long axes aligned north-west to south-east.",
+    "whyStrange": "When aerial photos revealed them in the 1930s, some proposed a swarm of meteorite impacts. Most geologists now think wind and water shaped them over thousands of years, but the alignment still fuels debate.",
+    "status": "debated",
+    "scale": "Up to 11 km long; perhaps 500,000 of them",
+    "sizeKm": 8,
+    "era": "Shaped over the last 100,000+ years",
+    "googleMapsUrl": "https://www.google.com/maps/@34.68,-78.55,12z",
+    "zoom": 12,
+    "tags": [
+      "mystery",
+      "lakes",
+      "pattern",
+      "usa"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/Carolina_bays"
+    ],
+    "dateAdded": "2026-11-28"
+  },
+  {
+    "id": "tiger-bush",
+    "name": "Tiger Bush of Niger",
+    "lat": 13.37,
+    "lng": 2.075,
+    "country": "Niger",
+    "category": "landform",
+    "hook": "Who painted tiger stripes across the Sahel?",
+    "description": "Plateaus near Niamey where shrubs and trees grow in long dark bands separated by bare ground, like a tiger’s coat seen from above.",
+    "whyStrange": "No one planted it: on gentle slopes, rain runs off the bare strips and soaks in where plants already grow, so the vegetation organises itself into stripes that slowly creep uphill.",
+    "status": "explained",
+    "scale": "Bands tens of metres apart over thousands of km²",
+    "sizeKm": 3,
+    "era": "Ongoing",
+    "googleMapsUrl": "https://www.google.com/maps/@13.37,2.075,15z",
+    "zoom": 15,
+    "tags": [
+      "pattern",
+      "sahel",
+      "vegetation",
+      "self-organisation"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/Tiger_bush"
+    ],
+    "dateAdded": "2026-11-28"
+  },
+  {
+    "id": "visocica-pyramid",
+    "name": "Visočica (the “Bosnian Pyramid”)",
+    "lat": 43.977,
+    "lng": 18.176,
+    "country": "Bosnia and Herzegovina",
+    "category": "landform",
+    "hook": "Is this hill really the world’s largest pyramid?",
+    "description": "A steep, roughly triangular wooded hill above the town of Visoko, crowned by the remains of a medieval royal town.",
+    "whyStrange": "Since 2005 a businessman has promoted it as an ancient man-made pyramid, drawing crowds of tourists. Geologists say it is a natural hill shaped by erosion, and the European Association of Archaeologists called the claim a cruel hoax.",
+    "status": "explained",
+    "scale": "The hill rises 213 m above the valley",
+    "sizeKm": 1.5,
+    "era": "Claims made in 2005",
+    "googleMapsUrl": "https://www.google.com/maps/@43.977,18.176,15z",
+    "zoom": 15,
+    "relief": true,
+    "tags": [
+      "hoax",
+      "pyramid",
+      "hill",
+      "pseudoscience"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/Bosnian_pyramid_claims"
+    ],
+    "dateAdded": "2026-11-28"
+  },
+  {
+    "id": "vredefort-crater",
+    "name": "Vredefort Impact Structure",
+    "lat": -26.98,
+    "lng": 27.35,
+    "country": "South Africa",
+    "category": "crater",
+    "hook": "What are these curved ridges south of Johannesburg?",
+    "description": "An arc of ridged hills tens of kilometres across — all that remains of the largest confirmed impact crater on Earth.",
+    "whyStrange": "About 2 billion years ago an asteroid perhaps 10–15 km wide struck here. The original crater may have been up to 300 km across; erosion has removed most of it, leaving the rebounded centre.",
+    "status": "explained",
+    "scale": "Originally up to 300 km across — wider than Belgium",
+    "sizeKm": 250,
+    "era": "About 2.02 billion years ago",
+    "googleMapsUrl": "https://www.google.com/maps/@-26.98,27.35,10z",
+    "zoom": 10,
+    "relief": true,
+    "tags": [
+      "impact",
+      "crater",
+      "unesco",
+      "ancient"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/Vredefort_impact_structure"
+    ],
+    "dateAdded": "2026-11-28"
+  },
+  {
+    "id": "pyramiden",
+    "name": "Pyramiden",
+    "lat": 78.6561,
+    "lng": 16.325,
+    "country": "Norway (Svalbard)",
+    "category": "abandoned",
+    "hook": "Why is there a Soviet town frozen in time near the North Pole?",
+    "description": "A Soviet coal-mining town on Svalbard with apartment blocks, a cultural palace, a swimming pool and the world’s northernmost Lenin statue.",
+    "whyStrange": "About 1,000 people lived here until the mine closed in 1998 and the town was abandoned in months. Polar desert preserves everything as it was left; a few caretakers and a hotel now serve visitors.",
+    "status": "explained",
+    "scale": "A whole town on a few city blocks",
+    "sizeKm": 1,
+    "era": "Abandoned in 1998",
+    "googleMapsUrl": "https://www.google.com/maps/@78.6561,16.325,16z",
+    "zoom": 16,
+    "relief": true,
+    "tags": [
+      "ghost-town",
+      "soviet",
+      "arctic",
+      "frozen-in-time"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/Pyramiden"
+    ],
+    "dateAdded": "2026-11-28"
+  },
+  {
+    "id": "kangbashi",
+    "name": "Kangbashi, Ordos",
+    "lat": 39.605,
+    "lng": 109.785,
+    "country": "China",
+    "category": "structure",
+    "hook": "Why did China build a city for a million people that stood empty?",
+    "description": "A planned district of Ordos in Inner Mongolia with grand avenues, museums, an opera house and rows of apartment towers.",
+    "whyStrange": "It was built from 2004 on the back of a coal boom, but for years only a fraction of the homes were occupied and it became famous as China’s ghost city. It has slowly filled since.",
+    "status": "explained",
+    "scale": "Planned for about a million people",
+    "sizeKm": 10,
+    "era": "Built from 2004",
+    "googleMapsUrl": "https://www.google.com/maps/@39.605,109.785,14z",
+    "zoom": 14,
+    "tags": [
+      "ghost-city",
+      "planned-city",
+      "china",
+      "boom"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/Kangbashi_District"
+    ],
+    "dateAdded": "2026-11-28"
+  },
+  {
+    "id": "forest-city-johor",
+    "name": "Forest City",
+    "lat": 1.338,
+    "lng": 103.597,
+    "country": "Malaysia",
+    "category": "artificial-island",
+    "hook": "Who lives in this new city built on artificial islands?",
+    "description": "Reclaimed islands off southern Malaysia, opposite Singapore, with high-rise towers, a shopping mall and a golf course.",
+    "whyStrange": "A Chinese developer began it in 2016 planning homes for 700,000 people. Sales stalled, and only a small fraction of the flats are lived in, making it one of the world’s best-known modern ghost cities.",
+    "status": "explained",
+    "scale": "Four islands planned to cover 30 km²",
+    "sizeKm": 4,
+    "era": "Started in 2016",
+    "googleMapsUrl": "https://www.google.com/maps/@1.338,103.597,14z",
+    "zoom": 14,
+    "tags": [
+      "ghost-city",
+      "artificial-island",
+      "malaysia",
+      "development"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/Forest_City,_Johor"
+    ],
+    "dateAdded": "2026-11-28"
+  },
+  {
+    "id": "oradour-sur-glane",
+    "name": "Oradour-sur-Glane",
+    "lat": 45.93,
+    "lng": 1.0368,
+    "country": "France",
+    "category": "abandoned",
+    "hook": "Why has this French village been left in ruins since 1944?",
+    "description": "The roofless houses, church and tram lines of a village in the Limousin, kept exactly as they were left — with a new village built beside it.",
+    "whyStrange": "On 10 June 1944 a Waffen-SS unit killed 643 of the villagers and burned the village. President de Gaulle ordered the ruins kept forever as a memorial.",
+    "status": "explained",
+    "scale": "A whole village of ruins, about 500 m across",
+    "sizeKm": 0.5,
+    "era": "Destroyed on 10 June 1944",
+    "googleMapsUrl": "https://www.google.com/maps/@45.93,1.0368,17z",
+    "zoom": 17,
+    "tags": [
+      "memorial",
+      "ww2",
+      "ruins",
+      "france"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/Oradour-sur-Glane_massacre"
+    ],
+    "dateAdded": "2026-11-28"
+  },
+  {
+    "id": "wittenoom",
+    "name": "Wittenoom",
+    "lat": -22.238,
+    "lng": 118.335,
+    "country": "Australia",
+    "category": "abandoned",
+    "hook": "Why was this town wiped off the map of Australia?",
+    "description": "Faint street grids and foundations in the red Pilbara, below the gorges where blue asbestos was mined.",
+    "whyStrange": "Blue asbestos mining from the 1940s to 1966 is linked to more than 2,000 deaths. The town was officially removed from maps and road signs, and after the last residents left the government demolished what remained.",
+    "status": "explained",
+    "scale": "Asbestos tailings cover thousands of hectares nearby",
+    "sizeKm": 2,
+    "era": "Mining 1943–1966; degazetted 2007",
+    "googleMapsUrl": "https://www.google.com/maps/@-22.238,118.335,15z",
+    "zoom": 15,
+    "tags": [
+      "ghost-town",
+      "asbestos",
+      "outback",
+      "toxic"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/Wittenoom,_Western_Australia"
+    ],
+    "dateAdded": "2026-11-28"
+  },
+  {
+    "id": "lut-desert-kaluts",
+    "name": "Lut Desert Kaluts",
+    "lat": 30.3,
+    "lng": 58.07,
+    "country": "Iran",
+    "category": "landform",
+    "hook": "Is this the hottest place on the planet’s surface?",
+    "description": "Ranks of giant wind-carved ridges called kaluts, stretching for over 100 km across the Dasht-e Lut, like a fleet of ships sailing north.",
+    "whyStrange": "Satellites measured a ground temperature of 70.7 °C in the Lut in 2005, among the highest ever recorded on Earth. The kaluts are yardangs: strong winds carve soft sediment into these parallel ridges.",
+    "status": "explained",
+    "scale": "The yardang field is about 150 km long",
+    "sizeKm": 150,
+    "era": "Carved over thousands of years",
+    "googleMapsUrl": "https://www.google.com/maps/@30.3,58.07,12z",
+    "zoom": 12,
+    "relief": true,
+    "tags": [
+      "extreme",
+      "desert",
+      "hottest",
+      "unesco"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/Lut_Desert"
+    ],
+    "dateAdded": "2026-11-28"
+  },
+  {
+    "id": "badwater-basin",
+    "name": "Badwater Basin",
+    "lat": 36.235,
+    "lng": -116.81,
+    "country": "United States",
+    "category": "landform",
+    "hook": "Where is the lowest, hottest place in North America?",
+    "description": "A vast white salt flat in Death Valley, 86 m below sea level, cracked into hexagons of salt.",
+    "whyStrange": "It is the lowest point in North America, and nearby Furnace Creek holds the record for the highest air temperature ever measured: 56.7 °C in July 1913. Rare rains briefly flood the pan into a shallow lake.",
+    "status": "explained",
+    "scale": "The salt pan covers about 500 km²",
+    "sizeKm": 20,
+    "era": "Lowest point in North America",
+    "googleMapsUrl": "https://www.google.com/maps/@36.235,-116.81,12z",
+    "zoom": 12,
+    "relief": true,
+    "tags": [
+      "extreme",
+      "salt",
+      "death-valley",
+      "hottest"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/Badwater_Basin"
+    ],
+    "dateAdded": "2026-11-28"
+  },
+  {
+    "id": "la-rinconada",
+    "name": "La Rinconada",
+    "lat": -14.6325,
+    "lng": -69.4458,
+    "country": "Peru",
+    "category": "other",
+    "hook": "Who lives at 5,100 metres, on the edge of a glacier?",
+    "description": "A gold-mining town of tens of thousands of people beneath a glacier in the Peruvian Andes — the highest permanent settlement on Earth.",
+    "whyStrange": "Many miners work under an old system called cachorreo: 30 days without pay, then one day to keep whatever ore they can carry. There is no sewage system, and the air holds half the oxygen of sea level.",
+    "status": "explained",
+    "scale": "At 5,100 m — higher than Everest Base Camp",
+    "sizeKm": 2,
+    "era": "Gold rush since the 2000s",
+    "googleMapsUrl": "https://www.google.com/maps/@-14.6325,-69.4458,15z",
+    "zoom": 15,
+    "relief": true,
+    "tags": [
+      "extreme",
+      "highest",
+      "gold",
+      "andes"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/La_Rinconada,_Peru"
+    ],
+    "dateAdded": "2026-11-28"
+  },
+  {
+    "id": "oymyakon",
+    "name": "Oymyakon",
+    "lat": 63.4608,
+    "lng": 142.7858,
+    "country": "Russia",
+    "category": "other",
+    "hook": "How do people live in the coldest village on Earth?",
+    "description": "A small Yakutian village of wooden houses beside a river, in a valley that traps freezing air.",
+    "whyStrange": "It is the coldest permanently inhabited place in the world: −67.7 °C was recorded in 1933. Schools close only below about −52 °C, and cars are left running all day so they don’t freeze.",
+    "status": "explained",
+    "scale": "A village of about 500 people",
+    "sizeKm": 1.5,
+    "era": "Record cold in February 1933",
+    "googleMapsUrl": "https://www.google.com/maps/@63.4608,142.7858,15z",
+    "zoom": 15,
+    "tags": [
+      "extreme",
+      "coldest",
+      "siberia",
+      "village"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/Oymyakon"
+    ],
+    "dateAdded": "2026-11-28"
+  },
+  {
+    "id": "mawsynram",
+    "name": "Mawsynram",
+    "lat": 25.2989,
+    "lng": 91.5814,
+    "country": "India",
+    "category": "other",
+    "hook": "Where does it rain more than anywhere else on Earth?",
+    "description": "A village on the edge of the Khasi Hills in Meghalaya, above the plains of Bangladesh.",
+    "whyStrange": "Moist monsoon winds from the Bay of Bengal hit the hills here and dump about 11.9 metres of rain a year — the wettest place on Earth according to Guinness. Villagers walk under full-body bamboo rain covers called knups.",
+    "status": "explained",
+    "scale": "About 11,900 mm of rain a year — ten times London’s",
+    "sizeKm": 1,
+    "era": "Record wettest place on Earth",
+    "googleMapsUrl": "https://www.google.com/maps/@25.2989,91.5814,15z",
+    "zoom": 15,
+    "relief": true,
+    "tags": [
+      "extreme",
+      "wettest",
+      "monsoon",
+      "india"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/Mawsynram"
+    ],
+    "dateAdded": "2026-11-28"
+  },
+  {
+    "id": "tianducheng",
+    "name": "Tianducheng (“Paris of the East”)",
+    "lat": 30.3852,
+    "lng": 120.2435,
+    "country": "China",
+    "category": "structure",
+    "hook": "Why is the Eiffel Tower in a suburb of Hangzhou?",
+    "description": "A housing estate built in Parisian style, centred on a 108 m Eiffel Tower replica with Haussmann-style blocks and fountains around it.",
+    "whyStrange": "Built from 2007 for 10,000 residents, it stood largely empty for years and became famous as a ghost copy of Paris. It has since filled up, and couples come for wedding photos under the tower.",
+    "status": "explained",
+    "scale": "A one-third-scale Eiffel Tower, 108 m tall",
+    "sizeKm": 1.5,
+    "era": "Built from 2007",
+    "googleMapsUrl": "https://www.google.com/maps/@30.3852,120.2435,17z",
+    "zoom": 17,
+    "tags": [
+      "replica",
+      "paris",
+      "china",
+      "copycat"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/Tianducheng"
+    ],
+    "dateAdded": "2026-11-28"
+  },
+  {
+    "id": "thames-town",
+    "name": "Thames Town",
+    "lat": 31.036,
+    "lng": 121.1905,
+    "country": "China",
+    "category": "structure",
+    "hook": "Why is there an English market town in Shanghai?",
+    "description": "A district of Songjiang with cobbled streets, Tudor and Victorian houses, a Gothic church and a pub — copied from English towns.",
+    "whyStrange": "It was one of Shanghai’s “One City, Nine Towns” projects of the 2000s, each built in a European style. Few people moved in; today it is mostly a backdrop for wedding photos.",
+    "status": "explained",
+    "scale": "About 1 km² of mock England",
+    "sizeKm": 1,
+    "era": "Completed in 2006",
+    "googleMapsUrl": "https://www.google.com/maps/@31.036,121.1905,16z",
+    "zoom": 16,
+    "tags": [
+      "replica",
+      "england",
+      "china",
+      "copycat"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/Thames_Town"
+    ],
+    "dateAdded": "2026-11-28"
+  },
+  {
+    "id": "hallstatt-china",
+    "name": "Hallstatt, Guangdong",
+    "lat": 23.1775,
+    "lng": 114.3268,
+    "country": "China",
+    "category": "structure",
+    "hook": "Why does an Austrian village have a twin in southern China?",
+    "description": "A full-size copy of the lakeside village of Hallstatt, with its church tower, market square and pastel houses, beside a lake in Boluo County, Huizhou.",
+    "whyStrange": "A mining company secretly surveyed the real Hallstatt before building the copy, which opened in 2012. Villagers in Austria were upset at first — then sent their mayor to the opening, and Chinese tourism to the original boomed.",
+    "status": "explained",
+    "scale": "A village-sized copy, about 500 m across",
+    "sizeKm": 0.5,
+    "era": "Opened in 2012",
+    "googleMapsUrl": "https://www.google.com/maps/@23.1775,114.3268,17z",
+    "zoom": 17,
+    "tags": [
+      "replica",
+      "austria",
+      "china",
+      "copycat"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/Hallstatt_(China)"
     ],
     "dateAdded": "2026-11-28"
   }

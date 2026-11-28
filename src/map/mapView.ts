@@ -11,6 +11,10 @@ import { type TileSource, isDark, satellite, streets } from './tiles';
 // MapLibre 6 runs its tile worker from a separate module file; Vite ships it as an asset.
 maplibregl.setWorkerUrl(workerUrl);
 
+/** Open elevation tiles (Mapzen Terrain Tiles on AWS Open Data) for the 3D view; credits in /credits.html. */
+const TERRAIN_URL = 'https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png';
+const TERRAIN_ATTRIBUTION = 'Elevation: <a href="/credits.html" target="_blank" rel="noopener">Mapzen, USGS, NOAA, Copernicus &amp; others</a>';
+
 /** Zoom at which the globe fills most of the element (its diameter is ~290 px at zoom 1.2). */
 export const globeZoom = (el: HTMLElement) => {
   const d = Math.min(el.clientWidth || innerWidth, el.clientHeight || innerHeight) * 0.92;
@@ -45,7 +49,15 @@ export function baseStyle(opts: { globe: boolean; streets?: boolean }): StyleSpe
   }
   if (opts.globe) {
     style.projection = { type: 'globe' };
-    style.sky = { 'atmosphere-blend': ['interpolate', ['linear'], ['zoom'], 0, 1, 5, 1, 7, 0] };
+    style.sky = {
+      'sky-color': '#4a86c5',
+      'horizon-color': '#c9e2f5',
+      'fog-color': '#d6e8f5',
+      'sky-horizon-blend': 0.6,
+      'horizon-fog-blend': 0.7,
+      'fog-ground-blend': 0.85,
+      'atmosphere-blend': ['interpolate', ['linear'], ['zoom'], 0, 1, 5, 1, 7, 0],
+    };
   }
   return style;
 }
@@ -98,10 +110,12 @@ export class MapView {
       renderWorldCopies: false,
       dragRotate: false,
       pitchWithRotate: false,
+      maxPitch: 76,
       fadeDuration: 0,
     });
     this.map.touchZoomRotate.disableRotation();
     this.map.keyboard.disableRotation();
+    this.map.touchPitch.disable();
     this.attributionEl = attribution(el, satellite.attribution);
     this.loaded = new Promise((r) => this.map.once('load', () => r()));
     void this.loaded.then(() => {
@@ -209,6 +223,7 @@ export class MapView {
 
   /** Highlight a place, switch to satellite and fly to its suggested zoom, clear of `inset`. */
   focus(p: Place, opts: { fly?: boolean; inset?: Inset } = {}): void {
+    this.exit3D(false);
     this.selectedId = p.id;
     this.hideScale();
     this.reindex();
@@ -233,6 +248,7 @@ export class MapView {
    * rectangle with a label, and zoom so both fit.
    */
   showScale(p: Place, ref: ScaleRef, inset: Inset = { left: 0, right: 0, bottom: 0 }): void {
+    this.exit3D(false);
     this.hideScale();
     const k = 111.32 * Math.cos((p.lat * Math.PI) / 180);
     const dLat = ref.h / 2 / 110.574;
@@ -275,6 +291,7 @@ export class MapView {
   }
 
   clearSelection(): void {
+    this.exit3D();
     this.hideScale();
     if (this.selectedId === null) return;
     this.selectedId = null;
@@ -319,6 +336,73 @@ export class MapView {
   }
 
   private drift = 0;
+  private in3D = false;
+  private orbitToken = 0;
+
+  get is3D(): boolean {
+    return this.in3D;
+  }
+
+  /**
+   * Tilt into real 3D terrain around a place (cliffs, pits, volcanoes) and slowly circle it. Dragging
+   * with two fingers (or right-drag) looks around; any touch stops the orbit.
+   */
+  enter3D(p: Place, inset: Inset): void {
+    this.hideScale();
+    this.stopDrift();
+    this.useSatellite(true);
+    this.in3D = true;
+    this.el.classList.add('three-d');
+    const go = () => {
+      if (!this.in3D) return;
+      if (!this.map.getSource('terrain'))
+        this.map.addSource('terrain', { type: 'raster-dem', tiles: [TERRAIN_URL], tileSize: 256, encoding: 'terrarium', maxzoom: 15 });
+      this.map.setTerrain({ source: 'terrain', exaggeration: 1.35 });
+      this.attributionEl.innerHTML = `${satellite.attribution} | ${TERRAIN_ATTRIBUTION}`;
+      this.map.dragRotate.enable();
+      this.map.touchZoomRotate.enableRotation();
+      this.map.touchPitch.enable();
+      this.map.easeTo({ center: [p.lng, p.lat], zoom: mlZoom(p.zoom) - 0.4, pitch: 64, bearing: this.map.getBearing() - 35, padding: pad(inset), duration: 2400, essential: true });
+      this.map.once('moveend', () => this.orbit());
+    };
+    if (this.map.isStyleLoaded()) go();
+    else void this.loaded.then(go);
+  }
+
+  /** Slowly circle the centre until the user touches the map. */
+  private orbit(): void {
+    if (!this.in3D || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const token = ++this.orbitToken;
+    const stop = () => {
+      this.orbitToken++;
+      this.el.removeEventListener('pointerdown', stop);
+      this.el.removeEventListener('wheel', stop);
+    };
+    this.el.addEventListener('pointerdown', stop, { once: true });
+    this.el.addEventListener('wheel', stop, { once: true });
+    let last = performance.now();
+    const tick = (t: number) => {
+      if (token !== this.orbitToken || !this.in3D) return;
+      this.map.setBearing(this.map.getBearing() - ((t - last) / 1000) * 7);
+      last = t;
+      requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  }
+
+  exit3D(animate = true): void {
+    if (!this.in3D) return;
+    this.in3D = false;
+    this.orbitToken++;
+    this.el.classList.remove('three-d');
+    this.map.setTerrain(null);
+    this.map.dragRotate.disable();
+    this.map.touchZoomRotate.disableRotation();
+    this.map.touchPitch.disable();
+    this.attributionEl.innerHTML = this.satelliteOn ? satellite.attribution : streets(isDark()).attribution;
+    if (animate) this.map.easeTo({ pitch: 0, bearing: 0, duration: 900 });
+    else this.map.jumpTo({ pitch: 0, bearing: 0 });
+  }
 
   /**
    * Today's backdrop: the place seen from a little higher than usual, kept clear of the text at the

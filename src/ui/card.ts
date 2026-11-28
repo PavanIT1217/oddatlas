@@ -12,6 +12,8 @@ export interface CardActions {
   onNext(): void;
   onPick(id: string): void;
   onScale(p: Place): void;
+  /** Toggle the 3D fly-around (places with relief). */
+  on3D(p: Place): void;
   onSubmit(p: Place): void;
   /** The sheet changed height: the map should keep the place in the visible part. */
   onResize(): void;
@@ -129,6 +131,7 @@ export class Card {
           'div',
           { class: 'actions' },
           action('Next', 'i-dice', () => this.actions.onNext(), 'action primary next-btn'),
+          p.relief ? action('3D', 'i-cube', () => this.actions.on3D(p), 'action three-d-btn') : null,
           scaleBtn,
           action('Share', 'i-share', () => this.actions.onShare(p)),
           h('a', { class: 'action', href: p.googleMapsUrl, target: '_blank', rel: 'noopener' }, svgIcon('i-pin'), h('span', {}, 'Maps')),
@@ -179,6 +182,14 @@ export class Card {
       if (this.detent === 'peek') this.detent = 'half';
       this.applyDetent(false);
     }
+  }
+
+  /** Mark the 3D button as on / off. */
+  set3D(on: boolean): void {
+    const b = this.el.querySelector('.three-d-btn');
+    b?.setAttribute('aria-pressed', String(on));
+    const label = b?.querySelector('span');
+    if (label) label.textContent = on ? 'Exit 3D' : '3D';
   }
 
   /** Mark the Compare button as on / off. */

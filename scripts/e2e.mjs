@@ -252,6 +252,26 @@ await test('compare scale draws a true-scale reference on the place', { path: '?
   await page.waitForSelector('.scale-label', { state: 'detached' });
 });
 
+await test('3D fly-around on a place with relief, with elevation credits', { path: '?place=bingham-canyon-mine' }, async (page) => {
+  await page.waitForSelector('#card:not([hidden])');
+  await page.locator('.three-d-btn').click();
+  await page.waitForSelector('#map.three-d');
+  await page.waitForTimeout(4000);
+  expect((await page.locator('.three-d-btn').getAttribute('aria-pressed')) === 'true', 'button pressed');
+  expect((await text(page, '.map-attribution')).includes('Mapzen'), 'elevation credited');
+  const tiles = await page.evaluate(() => performance.getEntriesByType('resource').filter((e) => e.name.includes('elevation-tiles-prod')).length);
+  expect(tiles > 0, 'elevation tiles requested');
+  await shot(page, '12-3d');
+  await page.locator('.three-d-btn').click();
+  await page.waitForSelector('#map:not(.three-d)');
+  expect(!(await text(page, '.map-attribution')).includes('Mapzen'), 'credit removed with the terrain');
+});
+
+await test('places without relief have no 3D button', { path: '?place=marree-man' }, async (page) => {
+  await page.waitForSelector('#card:not([hidden])');
+  expect((await page.locator('.three-d-btn').count()) === 0, 'no 3D for flat places');
+});
+
 // ── Clean URLs, prerendered pages, sharing ─────────────────────
 await test('prerendered /place/<id>/ page opens that place; the address bar follows selection', { path: 'place/lun-ekranoplan/' }, async (page) => {
   await page.waitForSelector('#card:not([hidden])');

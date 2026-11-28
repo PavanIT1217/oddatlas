@@ -20,16 +20,17 @@ an installable PWA and iOS / Android apps (Capacitor), with a Home Screen widget
 
 ## Features
 
-- **133 places in 62 countries**, each checked against satellite imagery and linked to a source. Every place opens
+- **168 places in 68 countries**, each checked against satellite imagery and linked to a source. Every place opens
   with a **teaser question**, then the reveal, and says whether it's **explained, debated or unexplained**, how big
   it is (with a human-scale comparison) and when it formed or was built.
 - **Today:** the daily mystery, the same for everyone, full screen over the place itself; reveal it to fly in. Day streak.
 - **Explore:** a 3D satellite globe (MapLibre GL); places open in a draggable sheet (peek / half / full).
   **Surprise me** jumps to a place you haven't found yet; **nearest to me**; satellite or street map.
 - **Play:** the **Daily Scan** (five full-screen satellite views, four answers each, shareable result, free play)
-  and eight guided **expeditions** (Cold War relics, pink and blood-red water, ghost towns, unsolved…).
+  and fourteen guided **expeditions** (messages from the sky, map glitches, forbidden places, Earth's extremes, copycats…).
 - **Compare scale:** lay a football pitch, Central Park, Manhattan or Greater London on a place at true scale.
 - **Atlas:** your progress, search, filters (how much is known, kind) and a grid of satellite thumbnails.
+- **3D fly-around** for 30 places defined by their height or depth (cliffs, pits, volcanoes), on open elevation data.
 - **Widget (iOS):** today's mystery on the Home Screen and Lock Screen.
 - **Add your own places** from a Google Maps link, export/import your atlas, and submit finds to the shared atlas
   as a pre-filled GitHub issue. Remove anything with undo.

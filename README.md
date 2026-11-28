@@ -67,11 +67,17 @@ The shared catalogue lives in [`data/places.json`](data/places.json) and is vali
      "lng": -11.4017,
      "country": "Mauritania",
      "category": "landform",
+     "hook": "Why is there a 40 km bullseye in the middle of the Sahara?",
      "description": "Two or three sentences, in your own words, describing what you see.",
      "whyStrange": "One or two sentences on what makes it surprising.",
+     "status": "explained",
+     "scale": "40 km across — wider than Greater London",
+     "sizeKm": 40,
+     "era": "Formed over ~100 million years",
      "googleMapsUrl": "https://www.google.com/maps/@21.124,-11.4017,11z",
      "zoom": 11,
      "tags": ["desert", "circular", "geology"],
+     "sources": ["https://en.wikipedia.org/wiki/Richat_Structure"],
      "dateAdded": "2026-10-15"
    }
    ```
@@ -85,6 +91,12 @@ The shared catalogue lives in [`data/places.json`](data/places.json) and is vali
    | `googleMapsUrl` | exactly `https://www.google.com/maps/@LAT,LNG,ZOOMz`, matching `lat`/`lng`/`zoom` |
    | `zoom` | 2–21, the level at which the feature is best seen |
    | `tags` | up to 12 unique kebab-case tags |
+   | `hook` | 10–140 characters: the teaser question shown before the reveal (end it with `?`) |
+   | `status` | `explained`, `debated` (experts disagree) or `unexplained` (no accepted explanation) |
+   | `scale` | a human-scale comparison, e.g. "1.2 km wide — the Burj Khalifa would fit inside" |
+   | `sizeKm` | the feature's characteristic width in km (drives the in-app scale overlay) |
+   | `era` | when it formed or was built |
+   | `sources` | 1–5 `https` links, most authoritative first (Wikipedia is fine) |
    | `dateAdded` | `YYYY-MM-DD` |
 
 3. Run `npm run validate` (it also checks for duplicate ids, mismatched Maps links and entries within
@@ -93,11 +105,13 @@ The shared catalogue lives in [`data/places.json`](data/places.json) and is vali
 
 ## How the seed data was checked
 
-Each of the 26 seed places was located from published coordinates or the OpenStreetMap feature, then
-checked by rendering the Esri World Imagery tiles around the exact coordinate and confirming the feature
-sits under the crosshair. Candidates that couldn't be confirmed in the imagery (for example faded
-geoglyphs) were left out. The Nazca hummingbird is too small for the available imagery resolution;
-its position comes from the OpenStreetMap-mapped geoglyph.
+Each place was located from published coordinates (Wikipedia geodata or the OpenStreetMap feature) and
+then checked by rendering the Esri World Imagery tiles around the exact coordinate, at the place's own
+zoom, and confirming the feature sits under the crosshair. Candidates that couldn't be confirmed in the
+imagery were left out — for example faded geoglyphs, offshore sea forts outside Esri's coverage, and
+features too small for the available resolution. Coordinates were moved onto the visible feature where
+the published point marked a region rather than the thing itself (Zhangye Danxia, Tsingy, Dean's Blue
+Hole, the beached Lun ekranoplan and others). Every entry links to at least one source.
 
 ## Project structure
 

@@ -14,6 +14,16 @@ export const CATEGORIES = [
 
 export type Category = (typeof CATEGORIES)[number];
 
+/** How well science / history explains a place — the curiosity dial. */
+export const STATUSES = ['explained', 'debated', 'unexplained'] as const;
+export type Status = (typeof STATUSES)[number];
+
+export const STATUS_LABEL: Record<Status, string> = {
+  explained: 'Explained',
+  debated: 'Debated',
+  unexplained: 'Unexplained',
+};
+
 export interface Place {
   id: string;
   name: string;
@@ -28,7 +38,22 @@ export interface Place {
   tags: string[];
   /** ISO date, YYYY-MM-DD */
   dateAdded: string;
+  /** One-line teaser question shown before the reveal, e.g. "Why is there a bullseye in the Sahara?" */
+  hook?: string;
+  /** Is the strangeness solved, argued over, or still a mystery? */
+  status?: Status;
+  /** Human-scale comparison, e.g. "40 km across — wider than Greater London". */
+  scale?: string;
+  /** Characteristic width of the feature in km (drives the scale overlay). */
+  sizeKm?: number;
+  /** When it formed or was built, e.g. "c. 100 million years ago" or "1951–1957". */
+  era?: string;
+  /** Reading links (https), most authoritative first. */
+  sources?: string[];
 }
+
+/** Fields every place in the shared catalogue (data/places.json) must have. */
+export const SEED_REQUIRED = ['hook', 'status', 'scale', 'sizeKm', 'era', 'sources'] as const;
 
 export const CATEGORY_LABEL: Record<Category, string> = {
   geoglyph: 'Geoglyph',

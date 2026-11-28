@@ -145,13 +145,17 @@
           </div>
           <button id="use-map-center" class="btn small ghost" type="button">Use current map centre</button>
           <label class="field"><span>Name</span><input name="name" required maxlength="100" /></label>
+          <label class="field"><span>Teaser question <small>(optional — shown before the answer)</small></span><input name="hook" maxlength="140" placeholder="Why is there a bullseye in the Sahara?" /></label>
           <div class="grid2">
             <label class="field"><span>Country</span><input name="country" required maxlength="60" /></label>
             <label class="field"><span>Category</span><select name="category" class="select" required></select></label>
           </div>
           <label class="field"><span>Short description <small>(2–3 sentences)</small></span><textarea name="description" rows="3" required maxlength="600"></textarea></label>
           <label class="field"><span>Why it's strange</span><textarea name="whyStrange" rows="3" required maxlength="600"></textarea></label>
-          <label class="field"><span>Tags <small>(comma separated)</small></span><input name="tags" placeholder="desert, circular, mystery" /></label>
+          <div class="grid2">
+            <label class="field"><span>Status</span><select name="status" class="select"><option value="">Not sure</option><option value="explained">Explained</option><option value="debated">Debated</option><option value="unexplained">Unexplained</option></select></label>
+            <label class="field"><span>Tags <small>(comma separated)</small></span><input name="tags" placeholder="desert, circular, mystery" /></label>
+          </div>
           <p id="form-errors" class="form-errors" role="alert" hidden></p>
         </div>
         <footer class="dialog-foot">
@@ -177,7 +181,7 @@
       <form method="dialog">
         <header class="dialog-head"><h2 id="about-title">About OddAtlas</h2></header>
         <div class="dialog-body">
-          <p>OddAtlas is a hand-curated catalogue of strange places on Earth that you can see from above. Every seed entry was checked against satellite imagery.</p>
+          <p>OddAtlas is a hand-curated catalogue of strange places on Earth that you can see from above. Every entry in the shared catalogue was checked against satellite imagery and links to a source.</p>
           <p>Add your own finds — they're saved on this device. Export your catalogue as JSON to back it up or share it, or propose a place for everyone by opening a pull request that edits <code>data/places.json</code> on <a href="https://github.com/PavanIT1217/oddatlas" rel="noopener">GitHub</a>.</p>
           <p class="small">Map © <a href="https://www.openstreetmap.org/copyright" rel="noopener">OpenStreetMap</a> contributors. Imagery © Esri, Maxar, Earthstar Geographics and the GIS user community. <a href="./privacy.html">Privacy</a></p>
         </div>

@@ -1,4 +1,4 @@
-import { CATEGORIES, CATEGORY_LABEL, type Category, type Place, googleMapsUrl, roundCoord, slugify } from '../core/place';
+import { CATEGORIES, CATEGORY_LABEL, type Category, type Place, type Status, googleMapsUrl, roundCoord, slugify } from '../core/place';
 import { parseGoogleMapsUrl } from '../data/googleMaps';
 import { validatePlace } from '../data/validate';
 import { byId, h } from './dom';
@@ -55,6 +55,8 @@ export class PlaceForm {
       this.set('zoom', String(p.zoom));
       this.set('tags', p.tags.join(', '));
       this.set('gmaps', p.googleMapsUrl);
+      this.set('hook', p.hook ?? '');
+      this.set('status', p.status ?? '');
     } else {
       this.set('category', 'other');
     }
@@ -100,7 +102,11 @@ export class PlaceForm {
     const zoom = Math.round(Number(this.get('zoom')));
     const name = this.get('name');
     const tags = [...new Set(this.get('tags').split(',').map(slugify).filter((t) => t && t !== 'place'))].slice(0, 12);
+    const hook = this.get('hook');
+    const status = this.get('status') as Status | '';
     const place: Place = {
+      // Keep fields the form doesn't edit (scale, era, sources…) when editing a catalogue place.
+      ...this.editing,
       id: this.editing?.id ?? this.hooks.uniqueId(slugify(name)),
       name,
       lat,
@@ -113,7 +119,11 @@ export class PlaceForm {
       zoom,
       tags,
       dateAdded: this.editing?.dateAdded ?? new Date().toISOString().slice(0, 10),
+      hook: hook || undefined,
+      status: status || undefined,
     };
+    if (!place.hook) delete place.hook;
+    if (!place.status) delete place.status;
     const errs = validatePlace(place);
     if (this.get('lat') === '' || this.get('lng') === '') errs.unshift('coordinates are required — paste a link or use the map centre');
     if (errs.length) {

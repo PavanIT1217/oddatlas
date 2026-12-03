@@ -1,5 +1,5 @@
 /** The public website. Share links always point here, also from the native apps (whose origin is localhost). */
-export const SITE = 'https://oddatlas.web.app/';
+export const SITE = 'https://oddatlas.webappslab.com/';
 export const REPO = 'https://github.com/PavanIT1217/oddatlas';
 
 /** Catalogue places have their own prerendered page; places people add only exist in their browser. */

@@ -94,9 +94,9 @@ import { placeIdFromUrl, placeUrl, suggestUrl } from '../src/core/site';
 
 describe('site URLs', () => {
   it('builds and parses place links', () => {
-    expect(placeUrl('richat-structure', true)).toBe('https://oddatlas.web.app/place/richat-structure/');
-    expect(placeUrl('my-spot', false)).toBe('https://oddatlas.web.app/?place=my-spot');
-    expect(placeIdFromUrl(new URL('https://oddatlas.web.app/place/uluru/'))).toBe('uluru');
+    expect(placeUrl('richat-structure', true)).toBe('https://oddatlas.webappslab.com/place/richat-structure/');
+    expect(placeUrl('my-spot', false)).toBe('https://oddatlas.webappslab.com/?place=my-spot');
+    expect(placeIdFromUrl(new URL('https://oddatlas.webappslab.com/place/uluru/'))).toBe('uluru');
     expect(placeIdFromUrl(new URL('https://x.test/?place=uluru'))).toBe('uluru');
     expect(placeIdFromUrl(new URL('https://x.test/'))).toBeNull();
   });
@@ -118,6 +118,8 @@ describe('app links', () => {
     expect(parseAppLink('oddatlas://today')).toEqual({ kind: 'today' });
     expect(parseAppLink('oddatlas://play/guess')).toEqual({ kind: 'guess' });
     expect(parseAppLink('oddatlas://expedition/ghost-towns')).toEqual({ kind: 'expedition', id: 'ghost-towns' });
+    expect(parseAppLink('https://oddatlas.webappslab.com/place/marree-man/')).toEqual({ kind: 'place', id: 'marree-man' });
+    // links shared by builds before the custom domain
     expect(parseAppLink('https://oddatlas.web.app/place/marree-man/')).toEqual({ kind: 'place', id: 'marree-man' });
     expect(parseAppLink('oddatlas://')).toEqual({ kind: 'home' });
     expect(parseAppLink('not a url')).toBeNull();

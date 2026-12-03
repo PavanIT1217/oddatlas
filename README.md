@@ -5,7 +5,7 @@
 
 **An atlas of the strangest places on Earth, seen from orbit: a daily mystery, a satellite quiz, guided expeditions.**
 Geoglyphs, bizarre landforms, abandoned structures, pink lakes, burning craters and mysterious
-installations — every one visible from above. Live: **https://oddatlas.web.app/**
+installations — every one visible from above. Live: **https://oddatlas.webappslab.com/**
 
 Vite + TypeScript + MapLibre GL (a 3D satellite globe on licensed Esri imagery), no backend. Ships as a website,
 an installable PWA and iOS / Android apps (Capacitor), with a Home Screen widget on iOS.
@@ -55,7 +55,10 @@ npm run deploy       # build and deploy to Firebase Hosting (CI does this on eve
 
 ## Hosting
 
-The website is on **Firebase Hosting** (project `oddatlas`): https://oddatlas.web.app. Pushing to `main`
+The website is on **Firebase Hosting** (project `oddatlas`) at **https://oddatlas.webappslab.com** (a CNAME
+`oddatlas` → `oddatlas.web.app` in the webappslab.com DNS). The default `oddatlas.web.app` / `.firebaseapp.com`
+addresses still serve the site and send visitors to the same path on the custom domain, so links shared by older
+app builds keep working. Pushing to `main`
 runs `.github/workflows/deploy.yml`, which tests, builds and deploys with the `FIREBASE_SERVICE_ACCOUNT_ODDATLAS`
 secret (a service account with *Firebase Hosting Admin*; its key is kept outside the repo in
 `~/oddatlas-signing/secrets/`). Every catalogue place gets a prerendered page at `/place/<id>/` with its own

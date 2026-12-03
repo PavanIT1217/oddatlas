@@ -3,7 +3,7 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { defineConfig, type Plugin } from 'vitest/config';
 
-export const SITE = 'https://oddatlas.web.app/';
+export const SITE = 'https://oddatlas.webappslab.com/';
 
 interface SeedPlace {
   id: string;

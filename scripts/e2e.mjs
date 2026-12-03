@@ -278,7 +278,7 @@ await test('prerendered /place/<id>/ page opens that place; the address bar foll
   expect((await text(page, '#card h2')) === 'Lun-class Ekranoplan', 'opened from the path');
   expect((await page.title()).includes('Ekranoplan'), 'title');
   const og = await page.locator('meta[property="og:image"]').getAttribute('content');
-  expect(og === 'https://oddatlas.web.app/og/lun-ekranoplan.jpg', `og:image ${og}`);
+  expect(og === 'https://oddatlas.webappslab.com/og/lun-ekranoplan.jpg', `og:image ${og}`);
   await page.locator('.grabber').click();
   await page.locator('.related-item').first().click();
   await page.waitForFunction(() => /^\/place\/[a-z0-9-]+\/$/.test(location.pathname) && !location.pathname.includes('lun-ekranoplan'));

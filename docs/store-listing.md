@@ -9,10 +9,10 @@ The submitted text and images live in `~/oddatlas-signing/app-store/` and `~/odd
 **Category:** Travel (secondary: Education)
 **Age rating:** 4+ / Everyone — no objectionable content, no user-to-user contact, no purchases
 **Price:** Free · no ads · no in-app purchases
-**Privacy:** https://oddatlas.web.app/privacy.html — Data Not Collected (places and the field log stay on the device;
+**Privacy:** https://oddatlas.webappslab.com/privacy.html — Data Not Collected (places and the field log stay on the device;
 location is used once on request and never stored or sent)
 **Support URL:** https://github.com/PavanIT1217/oddatlas/issues
-**Marketing URL:** https://oddatlas.web.app/
+**Marketing URL:** https://oddatlas.webappslab.com/
 **Copyright:** 2026 Pavan Kota
 **Keywords (iOS, 100 chars):** weird,mystery,satellite,map,geography,earth,abandoned,unexplained,quiz,geoglyph,atlas,travel,odd
 **Promotional text (iOS, 170 chars):** A new mystery every day, seen from orbit: a 4 km figure nobody admits drawing, a lake said to turn animals to stone. Spin the globe, guess, collect them all.

@@ -13,7 +13,7 @@ export type Route =
 
 /**
  * App links: oddatlas://place/<id>, oddatlas://today, oddatlas://play/guess, oddatlas://list,
- * oddatlas://play, oddatlas://explore, oddatlas://expedition/<id> — and the same paths on https://oddatlas.web.app.
+ * oddatlas://play, oddatlas://explore, oddatlas://expedition/<id> — and the same paths on https://oddatlas.webappslab.com.
  */
 export function parseAppLink(href: string): Route | null {
   let u: URL;

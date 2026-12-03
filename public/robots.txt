@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://oddatlas.web.app/sitemap.xml
+Sitemap: https://oddatlas.webappslab.com/sitemap.xml

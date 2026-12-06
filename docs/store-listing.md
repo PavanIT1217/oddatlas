@@ -45,7 +45,7 @@ WIDGETS
 Today's mystery on your Home Screen and Lock Screen.
 
 ALSO
-• 168 places in 68 countries, each checked against real satellite imagery, with sources
+• 206 places in 82 countries, each checked against real satellite imagery, with sources
 • Search and filter by kind, country and how much science knows
 • The nearest strange place to you (your location is used once and never stored)
 • Add your own finds from a Google Maps link, and suggest them for the shared atlas

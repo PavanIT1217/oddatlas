@@ -4506,5 +4506,1045 @@
       "https://en.wikipedia.org/wiki/Hallstatt_(China)"
     ],
     "dateAdded": "2026-11-28"
+  },
+  {
+    "id": "kalgoorlie-super-pit",
+    "name": "Super Pit, Kalgoorlie",
+    "lat": -30.7766,
+    "lng": 121.504,
+    "country": "Australia",
+    "category": "installation",
+    "hook": "Why does a mining town sit on the edge of a 3.5 km hole?",
+    "description": "The Fimiston Open Pit, known as the Super Pit: a terraced gold mine about 3.5 km long, 1.5 km wide and over 600 m deep, pressed right up against the houses of Kalgoorlie.",
+    "whyStrange": "It began as dozens of separate underground mines on the \"Golden Mile\". In the 1990s they were bought up and merged into one open pit, which swallowed the old shafts and keeps growing towards the town.",
+    "status": "explained",
+    "scale": "3.5 km long — deep enough to hide two Eiffel Towers stacked",
+    "sizeKm": 3.5,
+    "era": "Opened in 1989",
+    "googleMapsUrl": "https://www.google.com/maps/@-30.7766,121.504,14z",
+    "zoom": 14,
+    "relief": true,
+    "tags": [
+      "mine",
+      "gold",
+      "pit",
+      "australia"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/Fimiston_Open_Pit"
+    ],
+    "dateAdded": "2026-12-06"
+  },
+  {
+    "id": "prora",
+    "name": "Prora",
+    "lat": 54.44,
+    "lng": 13.575,
+    "country": "Germany",
+    "category": "abandoned",
+    "hook": "Why is there a single 4.5 km building along a German beach?",
+    "description": "Eight identical six-storey blocks lined up for 4.5 km behind the beach on the island of Rügen, designed to house 20,000 holidaymakers at once.",
+    "whyStrange": "It was built in 1936–39 as a Nazi 'Strength Through Joy' resort and never received a single tourist: the war stopped it. It became barracks, then sat empty for decades; some blocks are now flats and a youth hostel.",
+    "status": "explained",
+    "scale": "4.5 km long — one building as long as 45 football pitches",
+    "sizeKm": 4.5,
+    "era": "Built 1936–1939",
+    "googleMapsUrl": "https://www.google.com/maps/@54.44,13.575,12z",
+    "zoom": 12,
+    "tags": [
+      "nazi-era",
+      "resort",
+      "unfinished",
+      "germany"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/Prora"
+    ],
+    "dateAdded": "2026-12-06"
+  },
+  {
+    "id": "pamukkale",
+    "name": "Pamukkale",
+    "lat": 37.9214,
+    "lng": 29.1206,
+    "country": "Turkey",
+    "category": "landform",
+    "hook": "Why does a Turkish hillside look covered in snow in midsummer?",
+    "description": "Brilliant white terraces of travertine stepping down a hillside in western Turkey, with shallow turquoise pools on every ledge and the ruins of Hierapolis above.",
+    "whyStrange": "Hot springs rich in calcium carbonate pour over the edge; as the water cools and loses carbon dioxide it leaves a crust of white stone, building the terraces a few millimetres at a time.",
+    "status": "explained",
+    "scale": "A white cliff about 2.7 km long and 160 m high",
+    "sizeKm": 2.7,
+    "era": "Formed over thousands of years",
+    "googleMapsUrl": "https://www.google.com/maps/@37.9214,29.1206,15z",
+    "zoom": 15,
+    "tags": [
+      "travertine",
+      "hot-spring",
+      "white",
+      "turkey"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/Pamukkale"
+    ],
+    "dateAdded": "2026-12-06"
+  },
+  {
+    "id": "paricutin",
+    "name": "Parícutin",
+    "lat": 19.4933,
+    "lng": -102.2511,
+    "country": "Mexico",
+    "category": "landform",
+    "hook": "Why does a farmer's cornfield have a volcano in it?",
+    "description": "A steep cinder cone about 424 m high, its lava fields spreading over what were the fields and villages of Michoacán.",
+    "whyStrange": "On 20 February 1943 a farmer saw the ground in his cornfield crack open and smoke. Within a day there was a 50 m cone; within a year, 336 m. It erupted for nine years and buried two towns, the first volcano scientists watched from birth to death.",
+    "status": "explained",
+    "scale": "424 m tall — grew out of a flat field",
+    "sizeKm": 1.5,
+    "era": "Born on 20 February 1943",
+    "googleMapsUrl": "https://www.google.com/maps/@19.4933,-102.2511,14z",
+    "zoom": 14,
+    "relief": true,
+    "tags": [
+      "volcano",
+      "cinder-cone",
+      "lava",
+      "mexico"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/Par%C3%ADcutin"
+    ],
+    "dateAdded": "2026-12-06"
+  },
+  {
+    "id": "carhenge",
+    "name": "Carhenge",
+    "lat": 42.1422,
+    "lng": -102.8578,
+    "country": "United States",
+    "category": "art",
+    "hook": "Why is there a Stonehenge made of cars in Nebraska?",
+    "description": "A ring of 39 vintage American cars, painted grey, standing on end and stacked into lintels in a field outside Alliance, Nebraska.",
+    "whyStrange": "Jim Reinders built it in 1987 as a memorial to his father, after studying Stonehenge in England. He copied its layout and proportions — the \"heel stone\" is a 1962 Cadillac.",
+    "status": "explained",
+    "scale": "About 30 m across — the same size as Stonehenge",
+    "sizeKm": 0.03,
+    "era": "Built in 1987",
+    "googleMapsUrl": "https://www.google.com/maps/@42.1422,-102.8578,18z",
+    "zoom": 18,
+    "tags": [
+      "cars",
+      "replica",
+      "stonehenge",
+      "art"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/Carhenge"
+    ],
+    "dateAdded": "2026-12-06"
+  },
+  {
+    "id": "cadillac-ranch",
+    "name": "Cadillac Ranch",
+    "lat": 35.1872,
+    "lng": -101.9871,
+    "country": "United States",
+    "category": "art",
+    "hook": "Why are ten Cadillacs buried nose-down in a Texas field?",
+    "description": "Ten old Cadillacs, from 1949 to 1963, half-buried nose-first in a row beside Interstate 40 near Amarillo, thick with layers of spray paint.",
+    "whyStrange": "An art group called Ant Farm built it in 1974 to show the rise and fall of the tail fin. Visitors are encouraged to spray it — the paint is now centimetres thick.",
+    "status": "explained",
+    "scale": "A row about 50 m long",
+    "sizeKm": 0.05,
+    "era": "Built in 1974",
+    "googleMapsUrl": "https://www.google.com/maps/@35.1872,-101.9871,18z",
+    "zoom": 18,
+    "tags": [
+      "cars",
+      "art",
+      "route-66",
+      "texas"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/Cadillac_Ranch"
+    ],
+    "dateAdded": "2026-12-06"
+  },
+  {
+    "id": "ryugyong-hotel",
+    "name": "Ryugyong Hotel",
+    "lat": 39.0367,
+    "lng": 125.7308,
+    "country": "North Korea",
+    "category": "abandoned",
+    "hook": "Why has the tallest building in North Korea never had a guest?",
+    "description": "A 330 m, 105-storey pyramid of three wings that dominates the Pyongyang skyline, finished outside with glass and LED panels.",
+    "whyStrange": "Construction began in 1987 and stopped in 1992 when money ran out; for 16 years it stood as a bare concrete shell. The outside was finished in 2011, but the hotel has never opened.",
+    "status": "explained",
+    "scale": "330 m tall — taller than the Eiffel Tower",
+    "sizeKm": 0.3,
+    "era": "Begun in 1987, still unopened",
+    "googleMapsUrl": "https://www.google.com/maps/@39.0367,125.7308,17z",
+    "zoom": 17,
+    "tags": [
+      "skyscraper",
+      "unfinished",
+      "north-korea",
+      "pyramid"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/Ryugyong_Hotel"
+    ],
+    "dateAdded": "2026-12-06"
+  },
+  {
+    "id": "mount-taranaki",
+    "name": "Mount Taranaki",
+    "lat": -39.2963,
+    "lng": 174.0634,
+    "country": "New Zealand",
+    "category": "other",
+    "hook": "Why is there a perfect circle of forest around this volcano?",
+    "description": "A snow-capped volcanic cone in New Zealand ringed by an almost perfect circle of dark forest, sharply cut off from the bright green farmland around it.",
+    "whyStrange": "The circle is a national park boundary: in 1881 everything within a 6-mile radius of the summit was protected. Farmers cleared everything outside it, leaving a line you can see from orbit.",
+    "status": "explained",
+    "scale": "A circle of forest about 19 km across",
+    "sizeKm": 19,
+    "era": "Park drawn in 1881",
+    "googleMapsUrl": "https://www.google.com/maps/@-39.2963,174.0634,11z",
+    "zoom": 11,
+    "relief": true,
+    "tags": [
+      "volcano",
+      "circle",
+      "forest",
+      "visible-from-space"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/Mount_Taranaki",
+      "https://en.wikipedia.org/wiki/Egmont_National_Park"
+    ],
+    "dateAdded": "2026-12-06"
+  },
+  {
+    "id": "fordlandia",
+    "name": "Fordlândia",
+    "lat": -3.8297,
+    "lng": -55.4964,
+    "country": "Brazil",
+    "category": "abandoned",
+    "hook": "Why is there an American suburb in the Amazon?",
+    "description": "A town of clapboard houses, a water tower and a sawmill on the Tapajós River, deep in the Brazilian rainforest.",
+    "whyStrange": "Henry Ford built it in 1928 to grow rubber for car tyres, complete with Midwestern houses, golf and a ban on alcohol. The trees caught blight, the workers rioted, and Ford sold it at a huge loss in 1945. A few thousand people live there now.",
+    "status": "explained",
+    "scale": "A town about 1.5 km across",
+    "sizeKm": 1.5,
+    "era": "Founded in 1928",
+    "googleMapsUrl": "https://www.google.com/maps/@-3.8297,-55.4964,15z",
+    "zoom": 15,
+    "tags": [
+      "company-town",
+      "amazon",
+      "henry-ford",
+      "brazil"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/Fordl%C3%A2ndia"
+    ],
+    "dateAdded": "2026-12-06"
+  },
+  {
+    "id": "humberstone",
+    "name": "Humberstone",
+    "lat": -20.208,
+    "lng": -69.795,
+    "country": "Chile",
+    "category": "abandoned",
+    "hook": "Who laid out a grid of streets in the driest desert on Earth?",
+    "description": "An empty company town of houses, a theatre, a swimming pool made from a ship's hull and the rusting saltpetre works beside it, in the Atacama Desert.",
+    "whyStrange": "It was one of hundreds of nitrate towns that boomed while saltpetre was the world's fertiliser and gunpowder. When Germany invented synthetic nitrate, the industry collapsed; Humberstone closed in 1960 and is now a UNESCO site.",
+    "status": "explained",
+    "scale": "A town about 1 km across",
+    "sizeKm": 1,
+    "era": "Founded in 1872, closed in 1960",
+    "googleMapsUrl": "https://www.google.com/maps/@-20.208,-69.795,16z",
+    "zoom": 16,
+    "tags": [
+      "ghost-town",
+      "mining",
+      "desert",
+      "chile"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/Humberstone_and_Santa_Laura_Saltpeter_Works"
+    ],
+    "dateAdded": "2026-12-06"
+  },
+  {
+    "id": "ani-ruins",
+    "name": "Ani",
+    "lat": 40.5075,
+    "lng": 43.5728,
+    "country": "Turkey",
+    "category": "abandoned",
+    "hook": "What happened to the \"city of 1,001 churches\"?",
+    "description": "The ruins of a walled medieval city on a triangular plateau, its cathedral and churches scattered over empty grassland above a gorge that is the border with Armenia.",
+    "whyStrange": "In the 11th century Ani was the capital of an Armenian kingdom and rivalled Constantinople, with perhaps 100,000 people. Invasions, an earthquake in 1319 and shifting trade routes emptied it completely.",
+    "status": "explained",
+    "scale": "The walled plateau is about 1.5 km across",
+    "sizeKm": 1.5,
+    "era": "Peak around 1000 AD, empty by the 1700s",
+    "googleMapsUrl": "https://www.google.com/maps/@40.5075,43.5728,15z",
+    "zoom": 15,
+    "tags": [
+      "ruins",
+      "medieval",
+      "border",
+      "armenia"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/Ani"
+    ],
+    "dateAdded": "2026-12-06"
+  },
+  {
+    "id": "sigiriya",
+    "name": "Sigiriya",
+    "lat": 7.957,
+    "lng": 80.7603,
+    "country": "Sri Lanka",
+    "category": "structure",
+    "hook": "Why did a king build his palace on top of a 180 m rock?",
+    "description": "A sheer column of rock rising out of the jungle in central Sri Lanka, with the ruins of a palace on its flat summit, terraced gardens and moats around its foot.",
+    "whyStrange": "King Kashyapa moved his capital here in the 5th century after seizing the throne from his father. Visitors climbed up between the paws of a giant lion carved in the rock; only the paws survive.",
+    "status": "explained",
+    "scale": "About 180 m tall — the summit is the size of a city block",
+    "sizeKm": 0.4,
+    "era": "Built in the 5th century",
+    "googleMapsUrl": "https://www.google.com/maps/@7.957,80.7603,16z",
+    "zoom": 16,
+    "relief": true,
+    "tags": [
+      "palace",
+      "rock",
+      "ruins",
+      "sri-lanka"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/Sigiriya"
+    ],
+    "dateAdded": "2026-12-06"
+  },
+  {
+    "id": "naarden",
+    "name": "Naarden",
+    "lat": 52.2953,
+    "lng": 5.1622,
+    "country": "Netherlands",
+    "category": "fortification",
+    "hook": "Why is this Dutch town a perfect double star?",
+    "description": "A fortified town ringed by two rows of star-shaped ramparts and moats, with six bastions, 20 km from Amsterdam.",
+    "whyStrange": "After Spanish troops massacred its people in 1572, Naarden was rebuilt as a fortress designed so cannon could fire along every wall. It stayed in military use until 1926 and is still almost intact.",
+    "status": "explained",
+    "scale": "About 1 km across — a whole town inside the star",
+    "sizeKm": 1,
+    "era": "Rebuilt in the 1600s",
+    "googleMapsUrl": "https://www.google.com/maps/@52.2953,5.1622,15z",
+    "zoom": 15,
+    "tags": [
+      "star-fort",
+      "moat",
+      "netherlands",
+      "fortress"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/Naarden"
+    ],
+    "dateAdded": "2026-12-06"
+  },
+  {
+    "id": "neuf-brisach",
+    "name": "Neuf-Brisach",
+    "lat": 48.0178,
+    "lng": 7.5283,
+    "country": "France",
+    "category": "fortification",
+    "hook": "Why is this French town a perfect octagon?",
+    "description": "A small town with a chessboard of streets inside an eight-pointed star of ramparts, close to the Rhine and the German border.",
+    "whyStrange": "Louis XIV's engineer Vauban designed it from scratch in 1698 after France lost a fortress across the Rhine. It was his last and most perfect work and is now a UNESCO site.",
+    "status": "explained",
+    "scale": "About 1.5 km across, including the outer works",
+    "sizeKm": 1.5,
+    "era": "Built 1698–1703",
+    "googleMapsUrl": "https://www.google.com/maps/@48.0178,7.5283,15z",
+    "zoom": 15,
+    "tags": [
+      "star-fort",
+      "vauban",
+      "octagon",
+      "france"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/Neuf-Brisach"
+    ],
+    "dateAdded": "2026-12-06"
+  },
+  {
+    "id": "trinity-site",
+    "name": "Trinity Site",
+    "lat": 33.6773,
+    "lng": -106.4754,
+    "country": "United States",
+    "category": "installation",
+    "hook": "What happened inside this fenced circle in the New Mexico desert?",
+    "description": "A fenced oval in the desert of White Sands Missile Range, with a stone obelisk at its centre.",
+    "whyStrange": "On 16 July 1945 the first nuclear bomb was exploded here, from a steel tower. The heat fused the sand into green glass called trinitite. The site opens to visitors only on a few days a year.",
+    "status": "explained",
+    "scale": "About 300 m across inside the fence",
+    "sizeKm": 0.3,
+    "era": "16 July 1945",
+    "googleMapsUrl": "https://www.google.com/maps/@33.6773,-106.4754,16z",
+    "zoom": 16,
+    "tags": [
+      "nuclear",
+      "test-site",
+      "desert",
+      "manhattan-project"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/Trinity_(nuclear_test)"
+    ],
+    "dateAdded": "2026-12-06"
+  },
+  {
+    "id": "moruroa",
+    "name": "Moruroa",
+    "lat": -21.8333,
+    "lng": -138.8833,
+    "country": "France (French Polynesia)",
+    "category": "installation",
+    "hook": "Why is this tropical atoll off limits?",
+    "description": "A ring of coral reef and sandy islets around a lagoon in the Tuamotu Islands of French Polynesia, with a military base on its rim.",
+    "whyStrange": "France tested nuclear weapons here from 1966 to 1996 — 193 explosions, first in the air, then in shafts drilled under the reef. The atoll is cracked and still watched for collapse; only the military may land.",
+    "status": "explained",
+    "scale": "About 28 km long",
+    "sizeKm": 28,
+    "era": "Nuclear tests 1966–1996",
+    "googleMapsUrl": "https://www.google.com/maps/@-21.8333,-138.8833,11z",
+    "zoom": 11,
+    "tags": [
+      "nuclear",
+      "atoll",
+      "test-site",
+      "pacific"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/Moruroa"
+    ],
+    "dateAdded": "2026-12-06"
+  },
+  {
+    "id": "chuquicamata",
+    "name": "Chuquicamata",
+    "lat": -22.29,
+    "lng": -68.9,
+    "country": "Chile",
+    "category": "installation",
+    "hook": "How big can a hole dug by people get?",
+    "description": "One of the largest open-pit mines on Earth: a copper pit in the Atacama about 4.3 km long, 3 km wide and over 1 km deep.",
+    "whyStrange": "It has been mined since 1910. The pit and its waste heaps grew so large that the town of Chuquicamata, next to it, was buried and evacuated in 2007; the mine is now moving underground.",
+    "status": "explained",
+    "scale": "4.3 km long, more than 1 km deep",
+    "sizeKm": 4.3,
+    "era": "Mined since 1910",
+    "googleMapsUrl": "https://www.google.com/maps/@-22.29,-68.9,13z",
+    "zoom": 13,
+    "relief": true,
+    "tags": [
+      "mine",
+      "copper",
+      "pit",
+      "desert"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/Chuquicamata"
+    ],
+    "dateAdded": "2026-12-06"
+  },
+  {
+    "id": "djenne-mosque",
+    "name": "Great Mosque of Djenné",
+    "lat": 13.9053,
+    "lng": -4.5554,
+    "country": "Mali",
+    "category": "structure",
+    "hook": "How does a building made of mud stand for a century?",
+    "description": "The largest mud-brick building in the world: a mosque of sun-dried earth with three towers bristling with palm-wood poles, on a raised platform in the town of Djenné.",
+    "whyStrange": "Rain washes some of it away every year. Each spring the whole town turns out for a festival to replaster it with fresh mud, climbing the wooden poles that stick out of the walls as built-in scaffolding.",
+    "status": "explained",
+    "scale": "About 75 m across",
+    "sizeKm": 0.075,
+    "era": "Rebuilt in 1907",
+    "googleMapsUrl": "https://www.google.com/maps/@13.9053,-4.5554,17z",
+    "zoom": 17,
+    "tags": [
+      "mud-brick",
+      "mosque",
+      "mali",
+      "unesco"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/Great_Mosque_of_Djenn%C3%A9"
+    ],
+    "dateAdded": "2026-12-06"
+  },
+  {
+    "id": "arkaim",
+    "name": "Arkaim",
+    "lat": 52.6497,
+    "lng": 59.5717,
+    "country": "Russia",
+    "category": "geoglyph",
+    "hook": "Who built a perfect double ring in the Russian steppe?",
+    "description": "The faint outline of a circular Bronze Age settlement in the southern Urals: two concentric rings of walls around a central square, about 160 m across.",
+    "whyStrange": "It was found in 1987, just before a reservoir would have flooded it. Archaeologists see a fortified town of the Sintashta culture; others have claimed it was an observatory or a spiritual centre, and it draws pilgrims.",
+    "status": "debated",
+    "scale": "About 160 m across",
+    "sizeKm": 0.16,
+    "era": "Around 2000 BC",
+    "googleMapsUrl": "https://www.google.com/maps/@52.6497,59.5717,16z",
+    "zoom": 16,
+    "tags": [
+      "bronze-age",
+      "circle",
+      "steppe",
+      "russia"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/Arkaim"
+    ],
+    "dateAdded": "2026-12-06"
+  },
+  {
+    "id": "blythe-intaglios",
+    "name": "Blythe Intaglios",
+    "lat": 33.8005,
+    "lng": -114.5318,
+    "country": "United States",
+    "category": "geoglyph",
+    "hook": "Who drew a 50 m giant in the California desert?",
+    "description": "Giant human and animal figures scraped into the desert pavement near the Colorado River, the largest about 50 m tall. Fences now protect them.",
+    "whyStrange": "They were made by removing dark surface stones to expose lighter soil. They are probably the work of the Mojave and Quechan peoples and were unknown to outsiders until a pilot spotted them in 1932.",
+    "status": "debated",
+    "scale": "The largest figure is about 50 m tall",
+    "sizeKm": 0.05,
+    "era": "Probably 450–2,000 years old",
+    "googleMapsUrl": "https://www.google.com/maps/@33.8005,-114.5318,17z",
+    "zoom": 17,
+    "tags": [
+      "geoglyph",
+      "desert",
+      "california",
+      "figures"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/Blythe_Intaglios"
+    ],
+    "dateAdded": "2026-12-06"
+  },
+  {
+    "id": "serpent-mound",
+    "name": "Serpent Mound",
+    "lat": 39.0255,
+    "lng": -83.4302,
+    "country": "United States",
+    "category": "geoglyph",
+    "hook": "Why is there a 400 m snake coiling across an Ohio hill?",
+    "description": "A low earthwork in the shape of a snake with a coiled tail and an open mouth around an oval, winding along a ridge above a creek.",
+    "whyStrange": "Who built it and when is still argued: it has been dated both to around 300 BC and to around 1070 AD. The head lines up with the summer solstice sunset, and the ridge sits in an ancient impact structure.",
+    "status": "debated",
+    "scale": "About 400 m long, and less than 1 m high",
+    "sizeKm": 0.4,
+    "era": "300 BC or 1070 AD",
+    "googleMapsUrl": "https://www.google.com/maps/@39.0255,-83.4302,17z",
+    "zoom": 17,
+    "tags": [
+      "earthwork",
+      "serpent",
+      "effigy",
+      "ohio"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/Serpent_Mound"
+    ],
+    "dateAdded": "2026-12-06"
+  },
+  {
+    "id": "poverty-point",
+    "name": "Poverty Point",
+    "lat": 32.6355,
+    "lng": -91.4072,
+    "country": "United States",
+    "category": "structure",
+    "hook": "Who built giant concentric rings in Louisiana 3,400 years ago?",
+    "description": "Six concentric C-shaped ridges more than 1 km across, opening onto a bayou, with several large mounds nearby, in northeastern Louisiana.",
+    "whyStrange": "It was built by hunter-gatherers, not farmers, which makes it one of the largest earthworks ever made without agriculture. Its purpose — town, trading centre or ceremonial site — is still uncertain.",
+    "status": "debated",
+    "scale": "The rings are about 1.2 km across",
+    "sizeKm": 1.2,
+    "era": "Around 1700–1100 BC",
+    "googleMapsUrl": "https://www.google.com/maps/@32.6355,-91.4072,15z",
+    "zoom": 15,
+    "tags": [
+      "earthwork",
+      "rings",
+      "ancient",
+      "louisiana"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/Poverty_Point"
+    ],
+    "dateAdded": "2026-12-06"
+  },
+  {
+    "id": "deception-island",
+    "name": "Deception Island",
+    "lat": -62.95,
+    "lng": -60.63,
+    "country": "Antarctica",
+    "category": "landform",
+    "hook": "Why can ships sail into the middle of this Antarctic island?",
+    "description": "A horseshoe-shaped island in the South Shetlands that is really the flooded caldera of an active volcano, with a narrow entrance called Neptune's Bellows.",
+    "whyStrange": "It is one of the safest harbours in Antarctica — and an active volcano. Eruptions in 1967 and 1969 destroyed the research stations, and visitors still bathe in geothermally warmed shallows.",
+    "status": "explained",
+    "scale": "About 12 km across",
+    "sizeKm": 12,
+    "era": "Last eruption in 1970",
+    "googleMapsUrl": "https://www.google.com/maps/@-62.95,-60.63,11z",
+    "zoom": 11,
+    "relief": true,
+    "tags": [
+      "volcano",
+      "caldera",
+      "island",
+      "antarctica"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/Deception_Island"
+    ],
+    "dateAdded": "2026-12-06"
+  },
+  {
+    "id": "bouvet-island",
+    "name": "Bouvet Island",
+    "lat": -54.4208,
+    "lng": 3.3464,
+    "country": "Norway",
+    "category": "other",
+    "hook": "Where is the most remote island on Earth?",
+    "description": "A small volcanic island almost entirely covered by a glacier, in the South Atlantic. The nearest land, Queen Maud Land in Antarctica, is 1,700 km away.",
+    "whyStrange": "It was sighted in 1739 but so hard to find that it was lost for decades. Norway claimed it in 1927. Nobody lives there; in 1964 an abandoned lifeboat was found on it, and no one knows whose it was.",
+    "status": "explained",
+    "scale": "About 9 km across",
+    "sizeKm": 9,
+    "era": "Discovered in 1739",
+    "googleMapsUrl": "https://www.google.com/maps/@-54.4208,3.3464,11z",
+    "zoom": 11,
+    "tags": [
+      "island",
+      "remote",
+      "glacier",
+      "volcano"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/Bouvet_Island"
+    ],
+    "dateAdded": "2026-12-06"
+  },
+  {
+    "id": "tristan-da-cunha",
+    "name": "Edinburgh of the Seven Seas",
+    "lat": -37.0675,
+    "lng": -12.3105,
+    "country": "United Kingdom (Tristan da Cunha)",
+    "category": "other",
+    "hook": "Where is the most remote inhabited town on Earth?",
+    "description": "The only settlement on Tristan da Cunha: a village of about 250 people on a narrow strip of flat land under a 2,000 m volcano in the South Atlantic.",
+    "whyStrange": "The nearest town is on St Helena, 2,400 km away, and there is no airport — the trip from Cape Town takes about a week by ship. In 1961 the volcano erupted next to the village and everyone was evacuated to England; most came back.",
+    "status": "explained",
+    "scale": "A village about 1 km across",
+    "sizeKm": 1,
+    "era": "Settled in 1816",
+    "googleMapsUrl": "https://www.google.com/maps/@-37.0675,-12.3105,15z",
+    "zoom": 15,
+    "tags": [
+      "remote",
+      "island",
+      "village",
+      "atlantic"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/Edinburgh_of_the_Seven_Seas",
+      "https://en.wikipedia.org/wiki/Tristan_da_Cunha"
+    ],
+    "dateAdded": "2026-12-06"
+  },
+  {
+    "id": "jungholz",
+    "name": "Jungholz",
+    "lat": 47.572,
+    "lng": 10.45,
+    "country": "Austria",
+    "category": "other",
+    "hook": "How is an Austrian village attached to Austria by a single point?",
+    "description": "A small village in the Tyrol entirely surrounded by Germany, linked to the rest of Austria only at the summit of the mountain Sorgschrofen.",
+    "whyStrange": "Its border touches Austria at one point and nowhere else, so all roads in pass through Germany. For years it used German currency and German postcodes while being part of Austria.",
+    "status": "explained",
+    "scale": "About 7 km² — linked to its country by a point",
+    "sizeKm": 3,
+    "era": "Border set in 1844",
+    "googleMapsUrl": "https://www.google.com/maps/@47.572,10.45,14z",
+    "zoom": 14,
+    "tags": [
+      "border",
+      "exclave",
+      "austria",
+      "germany"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/Jungholz"
+    ],
+    "dateAdded": "2026-12-06"
+  },
+  {
+    "id": "busingen",
+    "name": "Büsingen am Hochrhein",
+    "lat": 47.6964,
+    "lng": 8.6906,
+    "country": "Germany",
+    "category": "other",
+    "hook": "Why does a German town use Swiss francs?",
+    "description": "A German town on the Rhine completely surrounded by Switzerland, separated from Germany by a strip of Swiss land just 700 m wide.",
+    "whyStrange": "It is legally in Germany but in the Swiss customs area: people pay in francs, it has both German and Swiss postcodes and phone numbers, and its football club plays in the Swiss league.",
+    "status": "explained",
+    "scale": "About 7.6 km²",
+    "sizeKm": 3,
+    "era": "An exclave since 1805",
+    "googleMapsUrl": "https://www.google.com/maps/@47.6964,8.6906,13z",
+    "zoom": 13,
+    "tags": [
+      "border",
+      "exclave",
+      "germany",
+      "switzerland"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/B%C3%BCsingen_am_Hochrhein"
+    ],
+    "dateAdded": "2026-12-06"
+  },
+  {
+    "id": "campione-ditalia",
+    "name": "Campione d'Italia",
+    "lat": 45.9686,
+    "lng": 8.9711,
+    "country": "Italy",
+    "category": "other",
+    "hook": "Why is there a piece of Italy inside Switzerland?",
+    "description": "A small Italian town on the shore of Lake Lugano, entirely surrounded by Switzerland, known for its giant casino.",
+    "whyStrange": "It belonged to a monastery in Milan for a thousand years and was never handed over when the Swiss took the land around it. Until 2020 it used Swiss francs and was outside the EU customs area.",
+    "status": "explained",
+    "scale": "About 2.6 km²",
+    "sizeKm": 1.6,
+    "era": "An exclave since 1798",
+    "googleMapsUrl": "https://www.google.com/maps/@45.9686,8.9711,15z",
+    "zoom": 15,
+    "tags": [
+      "border",
+      "exclave",
+      "italy",
+      "switzerland"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/Campione_d'Italia"
+    ],
+    "dateAdded": "2026-12-06"
+  },
+  {
+    "id": "kentucky-bend",
+    "name": "Kentucky Bend",
+    "lat": 36.5113,
+    "lng": -89.4925,
+    "country": "United States",
+    "category": "other",
+    "hook": "Why does Kentucky own a loop of land you can only reach through Tennessee?",
+    "description": "A teardrop-shaped piece of Kentucky inside a bend of the Mississippi, cut off from the rest of the state by Missouri across the river and Tennessee to the south.",
+    "whyStrange": "Surveyors drew the state line before anyone knew how the river curved. The 1812 New Madrid earthquakes also changed the river. About a dozen people live there, and the children go to school in Tennessee.",
+    "status": "explained",
+    "scale": "About 7 km across",
+    "sizeKm": 7,
+    "era": "Border drawn in 1780",
+    "googleMapsUrl": "https://www.google.com/maps/@36.5113,-89.4925,12z",
+    "zoom": 12,
+    "tags": [
+      "border",
+      "exclave",
+      "river",
+      "kentucky"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/Kentucky_Bend"
+    ],
+    "dateAdded": "2026-12-06"
+  },
+  {
+    "id": "kaali-crater",
+    "name": "Kaali Crater",
+    "lat": 58.3728,
+    "lng": 22.6694,
+    "country": "Estonia",
+    "category": "crater",
+    "hook": "Did a meteorite fall on Estonia within human memory?",
+    "description": "A round crater lake 110 m across, ringed by trees, on the island of Saaremaa, with eight smaller craters nearby.",
+    "whyStrange": "It was made by a meteorite that broke up over the island a few thousand years ago, when people already lived there. Some believe the event is remembered in Baltic and Scandinavian myths about the sun falling.",
+    "status": "explained",
+    "scale": "110 m across",
+    "sizeKm": 0.11,
+    "era": "Formed 3,500–7,500 years ago",
+    "googleMapsUrl": "https://www.google.com/maps/@58.3728,22.6694,17z",
+    "zoom": 17,
+    "tags": [
+      "meteorite",
+      "crater",
+      "lake",
+      "estonia"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/Kaali_crater"
+    ],
+    "dateAdded": "2026-12-06"
+  },
+  {
+    "id": "tenoumer-crater",
+    "name": "Tenoumer Crater",
+    "lat": 22.9183,
+    "lng": -10.4078,
+    "country": "Mauritania",
+    "category": "crater",
+    "hook": "What left a near-perfect ring in the Mauritanian desert?",
+    "description": "A circular crater about 1.9 km across with a rim 110 m high, standing alone in the sands of the western Sahara.",
+    "whyStrange": "For years it was debated whether it was a volcano or an impact. Shocked rocks and melted glass show it was a meteorite, about 21,000 years ago.",
+    "status": "explained",
+    "scale": "1.9 km across",
+    "sizeKm": 1.9,
+    "era": "About 21,000 years ago",
+    "googleMapsUrl": "https://www.google.com/maps/@22.9183,-10.4078,13z",
+    "zoom": 13,
+    "relief": true,
+    "tags": [
+      "impact",
+      "crater",
+      "desert",
+      "sahara"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/Tenoumer_crater"
+    ],
+    "dateAdded": "2026-12-06"
+  },
+  {
+    "id": "gosses-bluff",
+    "name": "Gosses Bluff",
+    "lat": -23.82,
+    "lng": 132.307,
+    "country": "Australia",
+    "category": "crater",
+    "hook": "What made a ring of hills in the middle of Australia?",
+    "description": "A ring of hills about 5 km across rising out of flat desert west of Alice Springs — the eroded core of an ancient impact crater.",
+    "whyStrange": "A comet or asteroid struck here about 142 million years ago, leaving a crater perhaps 22 km wide; erosion has stripped it back to its hard central uplift. For the Western Arrernte people it is Tnorala, a site where a baby fell from the sky.",
+    "status": "explained",
+    "scale": "About 5 km across — once a 22 km crater",
+    "sizeKm": 5,
+    "era": "About 142 million years ago",
+    "googleMapsUrl": "https://www.google.com/maps/@-23.82,132.307,12z",
+    "zoom": 12,
+    "relief": true,
+    "tags": [
+      "impact",
+      "crater",
+      "desert",
+      "australia"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/Gosses_Bluff_crater"
+    ],
+    "dateAdded": "2026-12-06"
+  },
+  {
+    "id": "lake-bosumtwi",
+    "name": "Lake Bosumtwi",
+    "lat": 6.5017,
+    "lng": -1.4083,
+    "country": "Ghana",
+    "category": "crater",
+    "hook": "Why is there a perfectly round lake in the Ghanaian forest?",
+    "description": "A round lake about 8 km across in a crater 10.5 km wide, surrounded by forested hills, south-east of Kumasi.",
+    "whyStrange": "A meteorite struck here about 1.07 million years ago; it is the youngest large impact crater known. The lake has no outlet, and tradition forbids metal boats, so fishermen paddle planks of wood.",
+    "status": "explained",
+    "scale": "8 km across — the size of a small city",
+    "sizeKm": 8,
+    "era": "About 1.07 million years ago",
+    "googleMapsUrl": "https://www.google.com/maps/@6.5017,-1.4083,11z",
+    "zoom": 11,
+    "tags": [
+      "impact",
+      "crater",
+      "lake",
+      "ghana"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/Lake_Bosumtwi"
+    ],
+    "dateAdded": "2026-12-06"
+  },
+  {
+    "id": "kawah-ijen",
+    "name": "Kawah Ijen",
+    "lat": -8.0583,
+    "lng": 114.2417,
+    "country": "Indonesia",
+    "category": "water",
+    "hook": "Why does this crater glow blue at night and hold a lake of acid?",
+    "description": "A volcanic crater in east Java holding a turquoise lake of almost pure acid; at night, sulphur gas burns with electric-blue flames on its shores.",
+    "whyStrange": "The lake is the largest acidic crater lake in the world, with a pH near zero. Miners climb into the crater to break off solid sulphur and carry loads of up to 90 kg out by hand.",
+    "status": "explained",
+    "scale": "The lake is about 1 km across",
+    "sizeKm": 1,
+    "era": "Active volcano",
+    "googleMapsUrl": "https://www.google.com/maps/@-8.0583,114.2417,15z",
+    "zoom": 15,
+    "relief": true,
+    "tags": [
+      "volcano",
+      "acid",
+      "lake",
+      "blue-fire"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/Ijen"
+    ],
+    "dateAdded": "2026-12-06"
+  },
+  {
+    "id": "ol-doinyo-lengai",
+    "name": "Ol Doinyo Lengai",
+    "lat": -2.7636,
+    "lng": 35.9136,
+    "country": "Tanzania",
+    "category": "landform",
+    "hook": "Why does this volcano erupt lava that turns white?",
+    "description": "A steep volcanic cone in the East African Rift, near Lake Natron, its slopes streaked white and grey.",
+    "whyStrange": "It is the only active volcano on Earth that erupts natrocarbonatite: black lava at around 500 °C, cool and runny enough to flow like water, that turns white within days in the air.",
+    "status": "explained",
+    "scale": "About 2,960 m high",
+    "sizeKm": 4,
+    "era": "Active volcano",
+    "googleMapsUrl": "https://www.google.com/maps/@-2.7636,35.9136,14z",
+    "zoom": 14,
+    "relief": true,
+    "tags": [
+      "volcano",
+      "lava",
+      "rift",
+      "tanzania"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/Ol_Doinyo_Lengai"
+    ],
+    "dateAdded": "2026-12-06"
+  },
+  {
+    "id": "nyiragongo",
+    "name": "Nyiragongo",
+    "lat": -1.5208,
+    "lng": 29.2497,
+    "country": "DR Congo",
+    "category": "landform",
+    "hook": "Is this the largest lake of lava on Earth?",
+    "description": "A volcano above the city of Goma whose 1.2 km summit crater has often held a lake of boiling lava.",
+    "whyStrange": "Its lava is unusually runny and can flow at up to 60 km/h. When the crater wall fractured in 1977 and again in 2002 and 2021, lava drained out towards Goma and its million people.",
+    "status": "explained",
+    "scale": "The crater is about 1.2 km across",
+    "sizeKm": 1.2,
+    "era": "Active volcano",
+    "googleMapsUrl": "https://www.google.com/maps/@-1.5208,29.2497,15z",
+    "zoom": 15,
+    "relief": true,
+    "tags": [
+      "volcano",
+      "lava-lake",
+      "congo",
+      "rift"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/Mount_Nyiragongo"
+    ],
+    "dateAdded": "2026-12-06"
+  },
+  {
+    "id": "vinicunca",
+    "name": "Rainbow Mountain (Vinicunca)",
+    "lat": -13.8691,
+    "lng": -71.3027,
+    "country": "Peru",
+    "category": "landform",
+    "hook": "Why is this Andean mountain striped like a rainbow?",
+    "description": "A ridge more than 5,000 m high in the Peruvian Andes, banded red, gold, turquoise and lavender.",
+    "whyStrange": "The stripes are layers of sediment coloured by different minerals — iron oxides, chlorite, limonite. Snow and ice covered it until the 2010s; as they melted the colours appeared, and the tourists followed.",
+    "status": "explained",
+    "scale": "A ridge about 5,200 m high",
+    "sizeKm": 1,
+    "era": "Uncovered in the 2010s",
+    "googleMapsUrl": "https://www.google.com/maps/@-13.8691,-71.3027,16z",
+    "zoom": 16,
+    "relief": true,
+    "tags": [
+      "mountain",
+      "colour",
+      "andes",
+      "peru"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/Vinicunca"
+    ],
+    "dateAdded": "2026-12-06"
+  },
+  {
+    "id": "silbury-hill",
+    "name": "Silbury Hill",
+    "lat": 51.4157,
+    "lng": -1.8574,
+    "country": "United Kingdom",
+    "category": "structure",
+    "hook": "Why did people pile up a 30 m hill and bury nothing in it?",
+    "description": "A chalk mound 30 m high and 160 m wide, flat-topped and grassy, near Avebury — the largest prehistoric man-made mound in Europe.",
+    "whyStrange": "It took an estimated 18 million hours of labour around 2400 BC. Tunnels dug in 1776, 1849 and 1968 looked for a burial or treasure and found nothing. Nobody knows what it was for.",
+    "status": "unexplained",
+    "scale": "30 m high — as tall as a ten-storey building",
+    "sizeKm": 0.16,
+    "era": "Around 2400 BC",
+    "googleMapsUrl": "https://www.google.com/maps/@51.4157,-1.8574,17z",
+    "zoom": 17,
+    "tags": [
+      "neolithic",
+      "mound",
+      "wiltshire",
+      "prehistoric"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/Silbury_Hill"
+    ],
+    "dateAdded": "2026-12-06"
   }
 ]

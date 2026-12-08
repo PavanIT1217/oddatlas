@@ -82,5 +82,35 @@
     "title": "Copycats",
     "blurb": "Paris, Hallstatt and an English town — rebuilt in China — plus a fake village and a fake mountain range.",
     "stops": ["tianducheng", "thames-town", "hallstatt-china", "kijong-dong", "huangyangtan-terrain-model", "the-world-islands"]
+  },
+  {
+    "id": "fire-mountains",
+    "title": "Fire Mountains",
+    "blurb": "A volcano born in a cornfield, lakes of lava and acid, and lava that turns white.",
+    "stops": ["paricutin", "nyiragongo", "erta-ale", "ol-doinyo-lengai", "kawah-ijen", "dallol", "deception-island", "mount-taranaki", "surtsey"]
+  },
+  {
+    "id": "impact",
+    "title": "Impact!",
+    "blurb": "Scars left by rocks from space, from a 110 m pond to a 100 km ring.",
+    "stops": ["kaali-crater", "barringer-crater", "tenoumer-crater", "wolfe-creek-crater", "pingualuit-crater", "lake-bosumtwi", "lonar-lake", "gosses-bluff", "aorounga-crater", "manicouagan", "vredefort-crater"]
+  },
+  {
+    "id": "star-forts",
+    "title": "Star Forts",
+    "blurb": "Towns built as geometry, so that cannon could sweep every wall.",
+    "stops": ["naarden", "bourtange", "neuf-brisach", "palmanova", "goryokaku", "fort-jefferson"]
+  },
+  {
+    "id": "ancient-earthworks",
+    "title": "Ancient Earthworks",
+    "blurb": "Snakes, rings, giants and a hill with nothing inside, shaped by hand thousands of years ago.",
+    "stops": ["serpent-mound", "poverty-point", "silbury-hill", "stonehenge", "arkaim", "blythe-intaglios", "uffington-white-horse", "cerne-abbas-giant"]
+  },
+  {
+    "id": "stranded-territory",
+    "title": "Stranded Territory",
+    "blurb": "Towns cut off inside another country or state — one joined to its own by a single point.",
+    "stops": ["jungholz", "busingen", "campione-ditalia", "llivia", "kentucky-bend", "point-roberts", "northwest-angle", "baarle-hertog"]
   }
 ]

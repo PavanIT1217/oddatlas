@@ -157,7 +157,7 @@ await test('Atlas: thumbnails, mystery filter, search across fields, picking ope
 
 await test('the search pill on Explore opens the Atlas search', {}, async (page) => {
   await page.locator('.tabbar [data-tab="explore"]').click();
-  expect((await text(page, '#search-pill')).includes('Search 1'), 'pill shows the count');
+  expect(/Search \d+ places/.test(await text(page, '#search-pill')), 'pill shows the count');
   await page.locator('#search-pill').click();
   expect((await page.evaluate(() => [document.body.dataset.tab, document.activeElement?.id])).join() === 'atlas,q', 'Atlas with search focused');
 });
